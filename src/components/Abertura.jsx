@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from 'react';
    Coloque o vídeo em:  public/abertura/abertura.mp4
    (sem o arquivo, aparece só o fundo escuro com o título.)
    Aparece uma vez por visita (ao fechar e abrir o navegador, volta).
+   Fluxo: vídeo mudo em loop → clique → o vídeo recomeça COM SOM e, quando
+   termina, o site abre. Um novo clique (ou Esc/Enter) pula o resto.
    ============================================================ */
 const VIDEO = '/abertura/abertura.mp4';
 const CHAVE = 'fde-abertura-vista';
@@ -19,8 +21,20 @@ export function deveAbrirAbertura() {
 export default function Abertura({ aoFim }) {
   const [saindo, setSaindo] = useState(false);
   const [temVideo, setTemVideo] = useState(true);
+  const [tocando, setTocando] = useState(false);
   const video = useRef(null);
   const fim = useRef(false);
+
+  const iniciar = () => {
+    const v = video.current;
+    // Sem vídeo, ou clicou de novo durante a reprodução: entra direto
+    if (!temVideo || !v || tocando) return entrar();
+    v.loop = false;
+    v.muted = false;
+    v.currentTime = 0;
+    setTocando(true);
+    v.play().catch(() => { v.muted = true; v.play().catch(entrar); }); // se o navegador barrar o som, segue mudo
+  };
 
   const entrar = () => {
     if (fim.current) return;
@@ -31,7 +45,7 @@ export default function Abertura({ aoFim }) {
   };
 
   useEffect(() => {
-    const tecla = (e) => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); entrar(); } };
+    const tecla = (e) => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); iniciar(); } };
     window.addEventListener('keydown', tecla);
     const antes = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -39,12 +53,12 @@ export default function Abertura({ aoFim }) {
   }, []);
 
   return (
-    <div className={`abertura ${saindo ? 'abertura-saindo' : ''}`} role="dialog" aria-label="Tela inicial" onClick={entrar}>
+    <div className={`abertura ${saindo ? 'abertura-saindo' : ''}`} role="dialog" aria-label="Tela inicial" onClick={iniciar}>
       {temVideo && (
-        <video ref={video} className="abertura-video" src={VIDEO} autoPlay muted loop playsInline onError={() => setTemVideo(false)} />
+        <video ref={video} className="abertura-video" src={VIDEO} autoPlay muted loop playsInline onEnded={entrar} onError={() => setTemVideo(false)} />
       )}
       <div className="abertura-vinheta" />
-      <div className="abertura-conteudo">
+      <div className={`abertura-conteudo ${tocando ? 'abertura-oculto' : ''}`}>
         <div className="legenda mb-3">Sistema de RPG · Fórmula do Ego 1.0</div>
         <h1 className="marca text-[clamp(52px,16vw,120px)] leading-[0.98]">Fórmula<br />do <span className="text-placar glow-placar">Ego</span></h1>
         <i className="faixa" />
