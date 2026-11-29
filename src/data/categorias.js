@@ -13,10 +13,10 @@ export const CATEGORIAS = [
     ],
     evolucao: [
       { nivel: 1, ganhos: 'Criação de personagem + 1 nível de ótica' },
-      { nivel: 2, ganhos: '+2 pontos de perícia' },
-      { nivel: 3, ganhos: '+1 habilidade de categoria + 1 ponto de perícia' },
-      { nivel: 4, ganhos: '+2 pontos de perícia' },
-      { nivel: 5, ganhos: '+2 pontos de perícia + 1 habilidade de categoria + 1 nível de ótica' },
+      { nivel: 2, ganhos: '+2 Pontos de Chama' },
+      { nivel: 3, ganhos: '+1 habilidade de categoria' },
+      { nivel: 4, ganhos: '+2 Pontos de Chama + 2 pontos de perícia distribuíveis' },
+      { nivel: 5, ganhos: '+2 Pontos de Chama + 1 nível de ótica' },
     ],
   },
   {
@@ -29,11 +29,11 @@ export const CATEGORIAS = [
       { id: 'afortunado', nome: 'Afortunado', descricao: 'A sorte guia sua evolução — coincidências perfeitas.' },
     ],
     evolucao: [
-      { nivel: 1, ganhos: 'Criação de personagem + 1 ponto de chama' },
-      { nivel: 2, ganhos: '+1 ponto de chama' },
-      { nivel: 3, ganhos: '+1 nível de ótica + 1 habilidade de categoria' },
-      { nivel: 4, ganhos: '+2 pontos de chama + 1 nível de ótica' },
-      { nivel: 5, ganhos: '+2 pontos de chama + 2 pontos de perícia distribuíveis' },
+      { nivel: 1, ganhos: 'Criação de personagem + 1 ponto de perícia' },
+      { nivel: 2, ganhos: '+2 pontos de perícia + 1 nível de ótica' },
+      { nivel: 3, ganhos: '+1 habilidade de categoria + 1 ponto de perícia' },
+      { nivel: 4, ganhos: '+2 pontos de perícia + 1 nível de ótica' },
+      { nivel: 5, ganhos: '+2 pontos de perícia + 1 habilidade de categoria' },
     ],
   },
 ];
