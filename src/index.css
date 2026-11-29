@@ -280,3 +280,10 @@ label:has(> input[type="checkbox"]:checked), label:has(> input[type="radio"]:che
 @keyframes num-sobe { 0% { transform: scale(1.5); color: var(--color-placar); } 100% { transform: none; } }
 @keyframes num-desce { 0% { transform: scale(.7); color: var(--color-perigo); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .num-sobe, .num-desce { animation: none; } }
+
+.abertura-pular {
+  position: absolute; z-index: 2; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 18px); padding: 10px 18px; min-height: 42px;
+  background: rgba(0, 0, 0, .6); color: var(--color-texto); border: 1px solid var(--color-linha-forte); border-radius: 3px;
+  font-size: 14px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; animation: entra .4s ease-out .3s both;
+}
+.abertura-pular:hover { border-color: var(--color-placar); color: var(--color-placar); }

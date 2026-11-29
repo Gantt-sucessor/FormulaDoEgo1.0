@@ -64,6 +64,7 @@ export default function Abertura({ aoFim }) {
         <i className="faixa" />
         <button type="button" className="abertura-iniciar" autoFocus>Clique para iniciar</button>
       </div>
+      {tocando && <button type="button" className="abertura-pular" onClick={(e) => { e.stopPropagation(); entrar(); }}>Pular abertura ›</button>}
     </div>
   );
 }
