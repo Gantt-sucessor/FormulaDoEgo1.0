@@ -4,17 +4,16 @@ import { useEffect, useRef, useState } from 'react';
    TELA DE ABERTURA — vídeo de fundo até o jogador clicar para entrar.
    Coloque o vídeo em:  public/abertura/abertura.mp4
    (sem o arquivo, aparece só o fundo escuro com o título.)
-   Aparece uma vez por visita (ao fechar e abrir o navegador, volta).
+   Aparece a cada carregamento ou recarregamento da página.
    Fluxo: vídeo mudo em loop → clique → o vídeo recomeça COM SOM e, quando
    termina, o site abre. Um novo clique (ou Esc/Enter) pula o resto.
    ============================================================ */
 const VIDEO = '/abertura/abertura.mp4';
-const CHAVE = 'fde-abertura-vista';
 
 export function deveAbrirAbertura() {
   try {
-    if (window.location.pathname.startsWith('/publica/')) return false;
-    return sessionStorage.getItem(CHAVE) !== '1';
+    // Aparece a cada carregamento/recarregamento da página (menos na ficha pública compartilhada)
+    return !window.location.pathname.startsWith('/publica/');
   } catch { return false; }
 }
 
@@ -39,7 +38,6 @@ export default function Abertura({ aoFim }) {
   const entrar = () => {
     if (fim.current) return;
     fim.current = true;
-    try { sessionStorage.setItem(CHAVE, '1'); } catch { /* sem armazenamento: só não lembra */ }
     setSaindo(true);
     setTimeout(aoFim, 600);
   };

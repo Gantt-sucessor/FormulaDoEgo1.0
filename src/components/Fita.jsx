@@ -70,7 +70,7 @@ export function Fita({ historico, aoRolarAvulso, abrirSinal }) {
   return (
     <>
       <button type="button" onClick={() => setAberta((a) => !a)} aria-expanded={aberta} aria-controls="painel-fita"
-        className="btn btn-primario fixed bottom-[calc(env(safe-area-inset-bottom)+72px)] right-3 z-40 sm:bottom-4 sm:right-4 shadow-[0_0_30px_rgba(215,51,42,0.55)]">
+        className="btn btn-primario fixed bottom-[calc(env(safe-area-inset-bottom)+72px)] right-3 z-40 sm:bottom-4 sm:right-4 shadow-[0_6px_18px_rgba(0,0,0,0.5)]">
         🎲 Rolagens{historico.length > 0 && <span className="rounded bg-black/40 px-1.5">{historico.length}</span>}
       </button>
       {aberta && (

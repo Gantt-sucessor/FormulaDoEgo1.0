@@ -27,7 +27,7 @@ export function Hexagono({ atributos, onChange, somenteLeitura = false }) {
       <svg viewBox="0 0 300 300" className="mx-auto block w-full max-w-[320px]" role="img" aria-label="Hexágono de atributos">
         <polygon className="hex-outline" points={pontos.map((p) => `${p.x},${p.y}`).join(' ')} />
         {pontos.map((p) => <line key={p.id} className="hex-spoke" x1={CX} y1={CY} x2={p.x} y2={p.y} />)}
-        <polygon points={poligono} fill="rgba(255,204,51,0.18)" stroke="#ffcc33" strokeWidth="1.5" />
+        <polygon points={poligono} fill="rgba(156,188,255,0.16)" stroke="#9cbcff" strokeWidth="1.5" />
         {pontos.map((p) => (
           <g key={p.id} className={`hex-node ${val(p.id) !== 0 ? 'cheio' : ''}`}>
             <circle cx={p.x} cy={p.y} r="27" />
