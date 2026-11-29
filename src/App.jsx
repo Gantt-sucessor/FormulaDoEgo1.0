@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { AuthProvider, useAuth } from './lib/auth.jsx';
 import { RouterProvider, casar, useRouter } from './lib/router.jsx';
 import { ToastProvider } from './lib/toast.jsx';
@@ -8,6 +9,7 @@ import Ficha from './pages/Ficha.jsx';
 import Sala from './pages/Sala.jsx';
 import Mestre from './pages/Mestre.jsx';
 import FichaPublica from './pages/FichaPublica.jsx';
+import Abertura, { deveAbrirAbertura } from './components/Abertura.jsx';
 
 function Rotas() {
   const { caminho } = useRouter();
@@ -32,8 +34,10 @@ function Rotas() {
 }
 
 export default function App() {
+  const [abertura, setAbertura] = useState(deveAbrirAbertura);
   return (
     <ToastProvider>
+      {abertura && <Abertura aoFim={() => setAbertura(false)} />}
       <AuthProvider>
         <RouterProvider>
           <Rotas />

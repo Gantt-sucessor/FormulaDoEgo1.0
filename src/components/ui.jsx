@@ -18,10 +18,13 @@ export function Secao({ titulo, tag, children, id, className = '' }) {
 export const Passo = ({ children }) => <p className="mb-3 text-[14px] text-suave">{children}</p>;
 
 export function Contador({ valor, onMenos, onMais, max, min = 0, rotulo, formato }) {
+  // Pulso ao mudar o número (não anima na primeira exibição)
+  const [est, setEst] = useState({ v: valor, e: '', n: 0 });
+  if (est.v !== valor) setEst({ v: valor, e: typeof valor === 'number' && typeof est.v === 'number' ? (valor > est.v ? 'num-sobe' : 'num-desce') : '', n: est.n + 1 });
   return (
     <span className="contador">
       <button type="button" aria-label={`${rotulo || ''} menos`} onClick={onMenos} disabled={valor <= min}>−</button>
-      <span>{formato ? formato(valor) : valor}</span>
+      <span key={est.n} className={est.e}>{formato ? formato(valor) : valor}</span>
       <button type="button" aria-label={`${rotulo || ''} mais`} onClick={onMais} disabled={max !== undefined && valor >= max}>+</button>
     </span>
   );
@@ -51,7 +54,7 @@ export function IconeArma({ id, nome, tamanho = 40 }) {
   const estilo = { width: tamanho, height: tamanho };
   if (!caminho || falhou) {
     return (
-      <span className="inline-flex shrink-0 items-center justify-center rounded-full border border-linha-forte bg-black font-bold text-ciano" style={estilo} aria-hidden>
+      <span className="inline-flex shrink-0 items-center justify-center rounded-full border border-linha-forte bg-black font-bold text-placar" style={estilo} aria-hidden>
         {(nome || '?').charAt(0).toUpperCase()}
       </span>
     );

@@ -59,7 +59,7 @@ export function CartaoUso({ item, f, atualizar, registrar, toast, existe, aberto
   };
 
   return (
-    <article className={`rounded border p-4 ${ativo ? 'border-ciano bg-ciano/5' : usada ? 'border-ouro/40 bg-black/40 opacity-70' : 'border-linha bg-black/40'}`}>
+    <article className={`rounded border p-4 ${ativo ? 'border-placar bg-placar/5' : usada ? 'border-ouro/40 bg-black/40 opacity-70' : 'border-linha bg-black/40'}`}>
       <header className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <h4 className="text-[16px] font-bold uppercase tracking-[0.16em]">{h.nome}</h4>
         <SeloTipo h={h} />
@@ -67,7 +67,7 @@ export function CartaoUso({ item, f, atualizar, registrar, toast, existe, aberto
         <span className="legenda ml-auto">{rotuloOrigem}</span>
       </header>
       {ativo && (
-        <p className="mt-2 flex flex-wrap items-center gap-2 text-[14px] font-semibold text-ciano">
+        <p className="mt-2 flex flex-wrap items-center gap-2 text-[14px] font-semibold text-placar">
           ● Ativo{contagem(ativo) ? ` — ${contagem(ativo)}` : ativo.duracao ? ` — ${ativo.duracao}` : ''}
           <button type="button" className="btn btn-mini btn-fantasma ml-auto" onClick={encerrar}>Encerrar</button>
         </p>
@@ -76,15 +76,15 @@ export function CartaoUso({ item, f, atualizar, registrar, toast, existe, aberto
       {h.requisito && <p className="mt-2 text-[14px] text-suave">{h.requisito}</p>}
       <div className="mt-3"><StatLinha h={h} /></div>
       <details key={String(aberto)} open={aberto} className="mt-4 border-t border-linha pt-3">
-        <summary className="cursor-pointer text-[14px] text-ciano">texto da habilidade</summary>
+        <summary className="cursor-pointer text-[14px] text-placar">texto da habilidade</summary>
         {h.frase && <p className="mt-3"><span className="frase">“{h.frase}”</span></p>}
         <div className="mt-3"><TextoLivro texto={texto ?? h.texto} /></div>
         {depois}
       </details>
       {nota && modsPrevistos.length === 0 && <p className="mt-3 text-[13px] text-mudo">{nota}</p>}
       {modsPrevistos.length > 0 && (
-        <div className="mt-4 rounded border border-ciano/30 bg-ciano/5 p-3 text-[14px]">
-          <div className="legenda mb-1 !text-ciano">⚡ Bônus automático ao usar</div>
+        <div className="mt-4 rounded border border-placar/30 bg-placar/5 p-3 text-[14px]">
+          <div className="legenda mb-1 !text-placar">⚡ Bônus automático ao usar</div>
           <ul className="space-y-0.5 text-suave">{modsPrevistos.map((m, i) => <li key={i}>{descreverMod(m)}</li>)}</ul>
         </div>
       )}
@@ -93,7 +93,7 @@ export function CartaoUso({ item, f, atualizar, registrar, toast, existe, aberto
           <legend className="campo-label">Escolha {mesEscolha.escolha.qtd} perícia{mesEscolha.escolha.qtd > 1 ? 's' : ''}</legend>
           <div className="flex flex-wrap gap-2">
             {mesEscolha.escolha.entre.map((id) => (
-              <button key={id} type="button" aria-pressed={escolha.includes(id)} className={`chip cursor-pointer ${escolha.includes(id) ? '!border-ciano !text-ciano' : ''}`} onClick={() => alternarEscolha(id)}>{nomePericia(id)}</button>
+              <button key={id} type="button" aria-pressed={escolha.includes(id)} className={`chip cursor-pointer ${escolha.includes(id) ? '!border-placar !text-placar' : ''}`} onClick={() => alternarEscolha(id)}>{nomePericia(id)}</button>
             ))}
           </div>
         </fieldset>

@@ -60,9 +60,9 @@ export function Turno({ f, atualizar, registrar, toast, somenteMestre = false })
         )}
         <div className="ml-auto flex overflow-hidden rounded border border-linha-forte" role="group" aria-label="Posse de bola">
           <button type="button" aria-pressed={f.comBola} onClick={() => atualizar({ comBola: true })}
-            className={`px-3 py-1.5 text-[14px] font-semibold uppercase tracking-[0.12em] ${f.comBola ? 'bg-ciano text-black' : 'bg-black text-suave'}`}>● Com bola</button>
+            className={`px-3 py-1.5 text-[14px] font-semibold uppercase tracking-[0.12em] ${f.comBola ? 'bg-placar text-black' : 'bg-black text-suave'}`}>● Com bola</button>
           <button type="button" aria-pressed={!f.comBola} onClick={() => atualizar({ comBola: false })}
-            className={`px-3 py-1.5 text-[14px] font-semibold uppercase tracking-[0.12em] ${!f.comBola ? 'bg-azul text-white' : 'bg-black text-suave'}`}>○ Sem bola</button>
+            className={`px-3 py-1.5 text-[14px] font-semibold uppercase tracking-[0.12em] ${!f.comBola ? 'bg-selo text-white' : 'bg-black text-suave'}`}>○ Sem bola</button>
         </div>
       </div>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">

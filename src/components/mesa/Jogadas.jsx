@@ -54,7 +54,7 @@ export function Jogadas({ f, rolar, atualizar, toast, existe, abrirFita }) {
 
   return (
     <Secao titulo="Jogadas" tag="clique para rolar">
-      <div className={`mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 rounded border p-3 ${algumMod ? 'border-ciano bg-ciano/5' : 'border-linha'}`}>
+      <div className={`mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 rounded border p-3 ${algumMod ? 'border-placar bg-placar/5' : 'border-linha'}`}>
         <span className="legenda">Na próxima rolagem</span>
         {[['Vantagens', vant, setVant, 0], ['Desvantagens', desv, setDesv, 0], ['Bônus', bonus, setBonus, -99]].map(([rotulo, v, set, min]) => (
           <span key={rotulo} className="flex items-center gap-2 text-[14px]">
@@ -65,8 +65,8 @@ export function Jogadas({ f, rolar, atualizar, toast, existe, abrirFita }) {
         {algumMod > 0 || algumMod < 0 ? <button type="button" className="btn btn-mini btn-fantasma" onClick={() => { setVant(0); setDesv(0); setBonus(0); }}>zerar</button> : null}
       </div>
       {mods.length > 0 && (
-        <div className="mb-4 rounded border border-ciano/40 bg-ciano/5 p-3 text-[14px]">
-          <div className="legenda mb-1 !text-ciano">⚡ Bônus automáticos ativos</div>
+        <div className="mb-4 rounded border border-placar/40 bg-placar/5 p-3 text-[14px]">
+          <div className="legenda mb-1 !text-placar">⚡ Bônus automáticos ativos</div>
           <ul className="space-y-1 text-suave">
             {mods.map((m, i) => <li key={i}><strong className="text-texto">{m.fonte}:</strong> {descreverMod(m)}</li>)}
           </ul>
@@ -102,7 +102,7 @@ export function Jogadas({ f, rolar, atualizar, toast, existe, abrirFita }) {
                 <button key={j.id} type="button" className={`cartao ${temAuto ? 'cartao-ativo' : ''}`} disabled={!rolavel || !existe} onClick={() => clicar(j)} title={j.anormalidade}>
                   <div className="text-[15px] font-semibold">{j.nome}</div>
                   {temAuto ? (
-                    <div className="mt-0.5 text-[13px] font-semibold text-ciano">
+                    <div className="mt-0.5 text-[13px] font-semibold text-placar">
                       ⚡ {[auto.vantagens && `${auto.vantagens} vant.`, auto.desvantagens && `${auto.desvantagens} desv.`, auto.bonus && sinal(auto.bonus)].filter(Boolean).join(' · ')}
                     </div>
                   ) : null}
@@ -115,7 +115,7 @@ export function Jogadas({ f, rolar, atualizar, toast, existe, abrirFita }) {
         </div>
       ))}
       <details className="mt-2">
-        <summary className="cursor-pointer text-[14px] font-semibold uppercase tracking-[0.14em] text-ciano">Rolagem livre (atributo + perícia)</summary>
+        <summary className="cursor-pointer text-[14px] font-semibold uppercase tracking-[0.14em] text-placar">Rolagem livre (atributo + perícia)</summary>
         <div className="mt-3 grid gap-2 sm:grid-cols-3">
           <label><span className="campo-label">Atributo</span>
             <select className="entrada" value={livreAtr} onChange={(e) => setLivreAtr(e.target.value)}>

@@ -21,7 +21,7 @@ export function ArmaDetalhe({ arma }) {
       <div className="flex items-center gap-4">
         <IconeArma id={arma.id} nome={arma.nome} tamanho={72} />
         <div>
-          <h3 className="text-xl font-bold uppercase tracking-[0.2em] glow-azul">{arma.nome}</h3>
+          <h3 className="text-xl font-bold uppercase tracking-[0.2em] glow-selo">{arma.nome}</h3>
           <Estrelas n={arma.dificuldade} />
           <p className="mt-1 text-[14px] italic text-suave">{arma.tema}</p>
         </div>

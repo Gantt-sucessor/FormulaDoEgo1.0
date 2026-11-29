@@ -28,7 +28,7 @@ export function FiltroMesa({ visiveis, onChange }) {
   return (
     <div className="rounded border border-linha bg-painel/60 p-3">
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" className="legenda !text-ciano" aria-expanded={aberto} onClick={() => setAberto((v) => !v)}>
+        <button type="button" className="legenda !text-placar" aria-expanded={aberto} onClick={() => setAberto((v) => !v)}>
           {aberto ? '▾' : '▸'} O que mostrar na mesa <span className="text-mudo">· {visiveis.length} de {SECOES_MESA.length}</span>
         </button>
         <span className="ml-auto flex flex-wrap gap-1.5" role="group" aria-label="Atalhos">
@@ -42,7 +42,7 @@ export function FiltroMesa({ visiveis, onChange }) {
           {SECOES_MESA.map((s) => {
             const on = visiveis.includes(s.id);
             return (
-              <button key={s.id} type="button" aria-pressed={on} className={`chip cursor-pointer ${on ? '!border-ciano !text-ciano' : ''}`} onClick={() => alternar(s.id)}>
+              <button key={s.id} type="button" aria-pressed={on} className={`chip cursor-pointer ${on ? '!border-placar !text-placar' : ''}`} onClick={() => alternar(s.id)}>
                 {on ? '●' : '○'} {s.rotulo}
               </button>
             );

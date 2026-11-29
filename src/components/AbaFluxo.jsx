@@ -52,7 +52,7 @@ export function AbaFluxo({ ficha, toast }) {
                 const marcado = f.talentos.includes(t.id);
                 const nivel = f.talentosNiveis[t.id] || 1;
                 return (
-                  <article key={t.id} className={`rounded border p-3 ${marcado ? 'border-ciano bg-ciano/5' : 'border-linha bg-black/40'}`}>
+                  <article key={t.id} className={`rounded border p-3 ${marcado ? 'border-placar bg-placar/5' : 'border-linha bg-black/40'}`}>
                     <header className="flex items-center gap-2">
                       <h4 className="text-[15px] font-bold uppercase tracking-[0.14em]">{t.nome}</h4>
                       <button type="button" className={`btn btn-mini ml-auto ${marcado ? 'btn-primario' : ''}`} aria-pressed={marcado} onClick={() => alternarTalento(t.id)}>{marcado ? '✓ Guardado' : 'Guardar'}</button>
@@ -93,7 +93,7 @@ export function AbaFluxo({ ficha, toast }) {
         {aura && (
           <div className="mt-3 rounded border border-linha bg-black/40 p-3 text-[14px]">
             <p className="mb-2 text-suave">{aura.tema}</p>
-            <p><strong className="text-ciano">% necessário:</strong> {aura.percentual_necessario}% · <strong className="text-ciano">Efeitos de Aura:</strong> {aura.efeitos_permitidos} · <strong className="text-ciano">Marcas extras:</strong> {aura.marcas_adicionais}</p>
+            <p><strong className="text-placar">% necessário:</strong> {aura.percentual_necessario}% · <strong className="text-placar">Efeitos de Aura:</strong> {aura.efeitos_permitidos} · <strong className="text-placar">Marcas extras:</strong> {aura.marcas_adicionais}</p>
           </div>
         )}
 
@@ -118,7 +118,7 @@ export function AbaFluxo({ ficha, toast }) {
                   {lista.map((j) => {
                     const marcada = fl.jogadasBonus.includes(j.id);
                     return (
-                      <button key={j.id} type="button" aria-pressed={marcada} className={`chip cursor-pointer ${marcada ? '!border-ciano !text-ciano' : ''}`}
+                      <button key={j.id} type="button" aria-pressed={marcada} className={`chip cursor-pointer ${marcada ? '!border-placar !text-placar' : ''}`}
                         onClick={() => {
                           if (marcada) return setFluxo({ jogadasBonus: fl.jogadasBonus.filter((x) => x !== j.id) });
                           if (fl.jogadasBonus.length >= 3) return toast('Só dá para escolher 3 jogadas no fluxo básico.', 'erro');

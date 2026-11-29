@@ -36,7 +36,7 @@ export function TalentosMesa({ f, atualizar, registrar, toast, existe }) {
                     </select>
                   </label>
                   <details className="mt-3">
-                    <summary className="cursor-pointer text-[14px] text-ciano">ver todos os níveis</summary>
+                    <summary className="cursor-pointer text-[14px] text-placar">ver todos os níveis</summary>
                     <ul className="mt-2 space-y-2 text-[14px] text-suave">
                       {t.niveis.map((n, i) => <li key={i} className={i + 1 === nivel ? 'text-texto' : ''}><strong>Nível {i + 1}:</strong> {n}</li>)}
                     </ul>

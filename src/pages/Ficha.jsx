@@ -102,7 +102,7 @@ export default function Ficha({ id }) {
       <nav className="pb-seguro fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-linha-forte bg-fundo/95 backdrop-blur sm:hidden" role="tablist" aria-label="Partes da ficha">
         {ABAS.map(([k, r, icone]) => (
           <button key={k} type="button" role="tab" aria-selected={aba === k} onClick={() => mudarAba(k)}
-            className={`flex flex-col items-center gap-0.5 py-2 text-[12px] font-semibold uppercase tracking-[0.12em] ${aba === k ? 'text-ciano' : 'text-mudo'}`}>
+            className={`flex flex-col items-center gap-0.5 py-2 text-[12px] font-semibold uppercase tracking-[0.12em] ${aba === k ? 'text-placar' : 'text-mudo'}`}>
             <span className="text-lg leading-none">{icone}</span>{r.replace(' & ', ' & ')}
           </button>
         ))}

@@ -97,7 +97,7 @@ export function AbaPersonagem({ ficha, toast, criarFicha }) {
         </Secao>
         <Secao id="sec-pericias" titulo="Perícias" tag="máx. 5 por perícia">
           <Passo>O livro recomenda 10 pontos na criação; o limite sobe com o nível, a categoria e a tendência — mas a mesa decide.</Passo>
-          {f.tendPericia && <p className="mb-3 rounded border border-ciano/40 bg-ciano/5 p-2 text-[14px]"><strong className="text-ciano">+2 de bônus</strong> em {PERICIAS.find((p) => p.id === f.tendPericia)?.nome} pela sua Tendência — já incluído no total.</p>}
+          {f.tendPericia && <p className="mb-3 rounded border border-placar/40 bg-placar/5 p-2 text-[14px]"><strong className="text-placar">+2 de bônus</strong> em {PERICIAS.find((p) => p.id === f.tendPericia)?.nome} pela sua Tendência — já incluído no total.</p>}
           <Pericias pericias={f.pericias} onChange={(pericias) => atualizar({ pericias })} maximo={pontosPericiaMaximos(f)} />
         </Secao>
       </div>

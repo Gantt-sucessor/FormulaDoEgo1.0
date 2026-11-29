@@ -20,9 +20,9 @@ function ItemFita({ r, destaque }) {
   const hora = new Date(r.hora).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
   const acao = r.detalhe?.tipo === 'acao';
   const abs = r.detalhe?.execucaoAbsoluta?.tipo;
-  const corTotal = abs === 'positiva' ? 'text-ok' : abs === 'negativa' ? 'text-perigo' : 'text-ciano';
+  const corTotal = abs === 'positiva' ? 'text-ok' : abs === 'negativa' ? 'text-perigo' : 'text-placar';
   return (
-    <li className={`rounded border p-3 ${abs === 'positiva' ? 'border-ok bg-ok/10' : abs === 'negativa' ? 'border-perigo bg-perigo/10' : destaque ? 'border-ciano bg-ciano/5' : 'border-linha bg-black/40'} ${destaque && abs === 'positiva' ? 'fx-critico' : ''} ${destaque && abs === 'negativa' ? 'fx-falha' : ''}`}>
+    <li className={`rounded border p-3 ${abs === 'positiva' ? 'border-ok bg-ok/10' : abs === 'negativa' ? 'border-perigo bg-perigo/10' : destaque ? 'border-placar bg-placar/5' : 'border-linha bg-black/40'} ${destaque && abs === 'positiva' ? 'fx-critico' : ''} ${destaque && abs === 'negativa' ? 'fx-falha' : ''}`}>
       <div className="flex items-center gap-2 text-[13px] text-mudo">
         <span>{hora}</span>
         <span className="font-semibold uppercase tracking-[0.14em] text-texto">{r.jogada}</span>
@@ -70,7 +70,7 @@ export function Fita({ historico, aoRolarAvulso, abrirSinal }) {
   return (
     <>
       <button type="button" onClick={() => setAberta((a) => !a)} aria-expanded={aberta} aria-controls="painel-fita"
-        className="btn btn-primario fixed bottom-[calc(env(safe-area-inset-bottom)+72px)] right-3 z-40 sm:bottom-4 sm:right-4 shadow-[0_0_30px_rgba(47,107,255,0.5)]">
+        className="btn btn-primario fixed bottom-[calc(env(safe-area-inset-bottom)+72px)] right-3 z-40 sm:bottom-4 sm:right-4 shadow-[0_0_30px_rgba(215,51,42,0.55)]">
         🎲 Rolagens{historico.length > 0 && <span className="rounded bg-black/40 px-1.5">{historico.length}</span>}
       </button>
       {aberta && (

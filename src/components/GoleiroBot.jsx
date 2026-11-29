@@ -137,10 +137,10 @@ export function GoleiroBot({ campanha, rolagens, aoRolar }) {
           </div>
 
           {ultimo && (
-            <div className="rounded border border-ciano bg-ciano/5 p-2" aria-live="polite">
+            <div className="rounded border border-placar bg-placar/5 p-2" aria-live="polite">
               <div className="flex items-baseline justify-between">
                 <strong className="uppercase tracking-[0.1em]">{ultimo.nome}</strong>
-                <span className="text-2xl font-bold text-ciano">{ultimo.penalti ? `${ultimo.penalti.chute} × ${ultimo.penalti.defesa}` : ultimo.r.resultado}</span>
+                <span className="text-2xl font-bold text-placar">{ultimo.penalti ? `${ultimo.penalti.chute} × ${ultimo.penalti.defesa}` : ultimo.r.resultado}</span>
               </div>
               {ultimo.penalti && <p className="text-[13px] text-suave">Chutador d{ultimo.penalti.facesChute} × Goleiro d{ultimo.penalti.facesBot}{ultimo.penalti.facesBot < ultimo.penalti.facesChute ? ' (dado rebaixado)' : ''}</p>}
               {ultimo.r && <p className="text-[13px] text-suave">{ultimo.r.detalheBase}{ultimo.r.rolagensAtributo.length ? ` + ${ultimo.r.rolagensAtributo.length}d6 [${ultimo.r.rolagensAtributo.join(', ')}]` : ''}{ultimo.r.rolagensVantagem.length ? ` + vantagem [${ultimo.r.rolagensVantagem.join(', ')}]` : ''} + perícia {ultimo.r.valorPericia}{ultimo.r.bonus ? ` ${ultimo.r.bonus > 0 ? '+' : '−'} ${Math.abs(ultimo.r.bonus)}` : ''}</p>}

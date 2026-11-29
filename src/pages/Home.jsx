@@ -22,16 +22,17 @@ export default function Home() {
 
   return (
     <Pagina>
-      <section className="py-8 text-center sm:py-12">
+      <section className="hero-linhas py-10 text-center sm:py-16">
         <div className="legenda mb-3">Sistema de RPG · Fórmula do Ego 1.0</div>
-        <h1 className="text-[clamp(34px,11vw,72px)] font-bold uppercase leading-[1.05] tracking-[0.18em] glow-azul">
-          Fórmula<br />do <span className="text-ciano glow-ciano">Ego</span>
+        <h1 className="marca text-[clamp(48px,15vw,104px)] leading-[0.98]">
+          Fórmula<br />do <span className="text-placar glow-placar">Ego</span>
         </h1>
-        <p className="mx-auto mt-4 max-w-md text-[15px] text-suave">Fichas, mesa e salas ao vivo. Cada rolagem, habilidade e efeito aparece em tempo real para o mestre.</p>
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link para="/ficha/nova" className="btn btn-primario">Nova ficha</Link>
+        <i className="faixa" />
+        <p className="mx-auto mt-5 max-w-md text-[17px] text-suave">Fichas, mesa e salas ao vivo. Cada rolagem, habilidade e efeito aparece em tempo real para o mestre.</p>
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <Link para="/ficha/nova" className="btn btn-primario !px-7 !py-3 !text-[16px]">Criar ficha</Link>
           <Link para="/fichas" className="btn">Entrar numa sala</Link>
-          <Link para="/mestre" className="btn btn-ouro">Painel do mestre</Link>
+          <Link para="/mestre" className="btn btn-fantasma">Painel do mestre</Link>
         </div>
       </section>
       <section className="painel">

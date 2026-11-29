@@ -25,7 +25,7 @@ export function PassivasMesa({ f }) {
             return (
               <div key={g.id}>
                 <button type="button" className="mb-3 flex w-full items-center gap-2 text-left" aria-expanded={aberto} onClick={() => alternar(g.id)}>
-                  <span className="legenda !text-ciano">{aberto ? '▾' : '▸'} {g.rotulo}</span>
+                  <span className="legenda !text-placar">{aberto ? '▾' : '▸'} {g.rotulo}</span>
                   <span className="h-px flex-1 bg-linha" />
                   <span className="legenda">{doGrupo.length}</span>
                 </button>

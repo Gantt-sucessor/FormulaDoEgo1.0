@@ -5,8 +5,8 @@ import { som } from '../lib/som.js';
 
 export function Logo() {
   return (
-    <Link para="/" className="whitespace-nowrap text-[15px] font-bold uppercase tracking-[0.2em] text-texto no-underline sm:tracking-[0.28em]">
-      Fórmula do <span className="text-ciano glow-ciano">Ego</span>
+    <Link para="/" className="marca whitespace-nowrap text-[20px] text-texto no-underline">
+      Fórmula do <span className="text-placar glow-placar">Ego</span>
     </Link>
   );
 }
@@ -16,7 +16,7 @@ function BotaoSom() {
   useEffect(() => som.inscrever(setLigado), []);
   return (
     <button type="button" onClick={() => som.alternar()} aria-pressed={ligado} aria-label={ligado ? 'Desligar sons' : 'Ligar sons'} title={ligado ? 'Sons ligados' : 'Sons desligados'}
-      className={`px-2.5 py-1.5 text-[16px] leading-none ${ligado ? 'text-ciano' : 'text-mudo'}`}>
+      className={`px-2.5 py-1.5 text-[16px] leading-none ${ligado ? 'text-placar' : 'text-mudo'}`}>
       {ligado ? '♪' : '♪̸'}
     </button>
   );
@@ -26,7 +26,7 @@ function NavLink({ para, children }) {
   const { caminho } = useRouter();
   const ativo = para === '/' ? caminho === '/' : caminho.startsWith(para);
   return (
-    <Link para={para} className={`px-2.5 py-1.5 text-[13px] font-semibold uppercase tracking-[0.16em] sm:px-3 ${ativo ? 'text-ciano' : 'text-suave hover:text-texto'}`}>
+    <Link para={para} className={`px-2.5 py-1.5 text-[13px] font-semibold uppercase tracking-[0.16em] sm:px-3 ${ativo ? 'text-placar' : 'text-suave hover:text-texto'}`}>
       {children}
     </Link>
   );
@@ -59,7 +59,7 @@ export function Pagina({ children, larga = false, publica = false }) {
   return (
     <>
       <Topbar publica={publica} />
-      <main className={`mx-auto px-3 pb-24 pt-5 sm:px-5 sm:pb-12 ${larga ? "max-w-[1800px]" : "max-w-3xl"}`}>{children}</main>
+      <main className={`entra mx-auto px-3 pb-24 pt-5 sm:px-5 sm:pb-12 ${larga ? "max-w-[1800px]" : "max-w-3xl"}`}>{children}</main>
     </>
   );
 }

@@ -40,7 +40,7 @@ function CartaoJogador({ row, mestre, aberto, aoAbrir, aoSalvar }) {
           <span className="block break-words text-[16px] font-bold uppercase tracking-[0.1em]">{f.nome}</span>
           <span className="block break-words text-[13px] text-mudo">{row.nome_jogador} · nível {f.nivel}{arma ? ` · ${arma.nome}` : ''}</span>
         </span>
-        <span className="text-ciano">{aberto ? '▾' : '▸'}</span>
+        <span className="text-placar">{aberto ? '▾' : '▸'}</span>
       </button>
       <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
         <Pilula rotulo="Fôlego" valor={folego} max={fMax} />
@@ -96,9 +96,9 @@ function ItemRolagem({ r, dj, destacar }) {
   const avulso = detalhe.tipo === 'avulso';
   const abs = detalhe.execucaoAbsoluta?.tipo;
   const teste = !acao && !avulso && dj !== '' && !Number.isNaN(Number(dj)) ? resolverJogada(r.resultado, Number(dj)) : null;
-  const cor = abs === 'positiva' ? 'text-ok' : abs === 'negativa' ? 'text-perigo' : acao ? 'text-ouro' : 'text-ciano';
+  const cor = abs === 'positiva' ? 'text-ok' : abs === 'negativa' ? 'text-perigo' : acao ? 'text-ouro' : 'text-placar';
   return (
-    <li className={`flex gap-3 rounded border p-2.5 ${abs === 'positiva' ? 'border-ok bg-ok/10' : abs === 'negativa' ? 'border-perigo bg-perigo/10' : destacar ? 'border-ciano bg-ciano/5' : 'border-linha bg-black/40'} ${destacar && abs === 'positiva' ? 'fx-critico' : ''} ${destacar && abs === 'negativa' ? 'fx-falha' : ''}`}>
+    <li className={`flex gap-3 rounded border p-2.5 ${abs === 'positiva' ? 'border-ok bg-ok/10' : abs === 'negativa' ? 'border-perigo bg-perigo/10' : destacar ? 'border-placar bg-placar/5' : 'border-linha bg-black/40'} ${destacar && abs === 'positiva' ? 'fx-critico' : ''} ${destacar && abs === 'negativa' ? 'fx-falha' : ''}`}>
       <div className={`w-14 shrink-0 text-center text-2xl font-bold leading-tight ${cor}`}>{acao ? <span className="text-[13px] uppercase tracking-[0.14em]">Ação</span> : r.resultado}</div>
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline justify-between gap-2">

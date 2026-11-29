@@ -69,7 +69,7 @@ export default function Fichas() {
       <h1 className="titulo-pagina mb-5">{campanha ? campanha.nome : 'Fichas e salas'}</h1>
       {campanha && (
         <div className="painel painel-neon mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div><div className="legenda">Código da sala</div><div className="text-2xl font-bold tracking-[0.3em] text-ciano glow-ciano">{campanha.codigo}</div></div>
+          <div><div className="legenda">Código da sala</div><div className="text-2xl font-bold tracking-[0.3em] text-placar glow-placar">{campanha.codigo}</div></div>
           <div className="flex gap-2">
             <Link para={`/sala/${campanha.codigo}`} className="btn">Abrir sala ao vivo</Link>
             <Link para={`/ficha/nova?codigo=${campanha.codigo}`} className="btn btn-primario">Nova ficha aqui</Link>

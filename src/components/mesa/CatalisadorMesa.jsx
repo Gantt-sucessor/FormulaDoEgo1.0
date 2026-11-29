@@ -32,7 +32,7 @@ export function CatalisadorMesa({ f, atualizar, registrar, toast }) {
           <p className="mb-2 text-[14px] text-suave">Passiva — <strong className="text-texto">{cat.passiva.nome}:</strong> {cat.passiva.texto}</p>
           <div className="mb-1 flex items-center justify-between">
             <span className="legenda"><Termo id="potencial">Potencial</Termo></span>
-            <strong className="text-xl text-ciano">{pot}<span className="text-sm text-mudo">/10</span></strong>
+            <strong className="text-xl text-placar">{pot}<span className="text-sm text-mudo">/10</span></strong>
           </div>
           <div className="barra mb-3"><i style={{ width: `${pot * 10}%` }} /></div>
           <div className="mb-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -50,7 +50,7 @@ export function CatalisadorMesa({ f, atualizar, registrar, toast }) {
           {f.nivel >= NIVEL_MINIMO_HABILIDADE_CATALISADOR
             ? <p className="mt-3 text-[14px] text-suave">Habilidade exclusiva <strong className="text-texto">{cat.habilidade.nome}</strong> está em “Habilidades ativas”.</p>
             : <p className="mt-3 text-[14px] text-mudo">A habilidade exclusiva ({cat.habilidade.nome}) libera no nível {NIVEL_MINIMO_HABILIDADE_CATALISADOR}.</p>}
-          <details className="mt-2"><summary className="cursor-pointer text-[14px] text-ciano">tema do catalisador</summary><TextoLivro texto={cat.tema} /></details>
+          <details className="mt-2"><summary className="cursor-pointer text-[14px] text-placar">tema do catalisador</summary><TextoLivro texto={cat.tema} /></details>
         </div>
       )}
     </Secao>

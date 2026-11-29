@@ -25,11 +25,12 @@ export default function Login() {
 
   return (
     <div className="pt-seguro flex min-h-screen flex-col items-center justify-center px-4 py-10">
-      <div className="mb-8 text-center">
+      <div className="hero-linhas mb-8 text-center">
         <div className="legenda mb-3">Sistema de RPG · versão 1.0</div>
-        <h1 className="text-[clamp(34px,10vw,64px)] font-bold uppercase leading-[1.05] tracking-[0.18em] glow-azul">
-          Fórmula<br />do <span className="text-ciano glow-ciano">Ego</span>
+        <h1 className="marca text-[clamp(48px,14vw,92px)] leading-[0.98]">
+          Fórmula<br />do <span className="text-placar glow-placar">Ego</span>
         </h1>
+        <i className="faixa" />
       </div>
       <form onSubmit={enviar} className="painel painel-neon w-full max-w-sm space-y-4">
         <div className="titulo-caixa">{cadastro ? 'Criar conta' : 'Entrar na arena'}</div>
@@ -38,7 +39,7 @@ export default function Login() {
         <label className="block"><span className="campo-label">Senha</span>
           <input className="entrada" type="password" autoComplete={cadastro ? 'new-password' : 'current-password'} minLength={8} required value={senha} onChange={(e) => setSenha(e.target.value)} /></label>
         <button className="btn btn-primario w-full" disabled={ocupado}>{ocupado ? 'Aguarde…' : cadastro ? 'Criar conta' : 'Entrar'}</button>
-        <button type="button" className="w-full text-center text-[14px] uppercase tracking-[0.14em] text-suave hover:text-ciano" onClick={() => { setCadastro(!cadastro); setMsg(''); }}>
+        <button type="button" className="w-full text-center text-[14px] uppercase tracking-[0.14em] text-suave hover:text-placar" onClick={() => { setCadastro(!cadastro); setMsg(''); }}>
           {cadastro ? 'Já tenho uma conta' : 'Criar conta'}
         </button>
         {msg && <p role="status" className="text-[14px] text-laranja">{msg}</p>}

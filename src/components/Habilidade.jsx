@@ -41,7 +41,7 @@ export function TextoLivro({ texto, className = '' }) {
         <ul className="list-none space-y-2">
           {bullets.map((l, i) => (
             <li key={i} className="relative !ml-0 pl-4">
-              <span className="absolute left-0 text-ciano">▸</span>
+              <span className="absolute left-0 text-placar">▸</span>
               {marcar(l.replace(/^\s*•\s*/, ''))}
             </li>
           ))}
@@ -64,8 +64,8 @@ export function StatLinha({ h }) {
 }
 
 const TIPO_COR = {
-  'sem bola': 'border-azul text-azul',
-  'com bola': 'border-ciano text-ciano',
+  'sem bola': 'border-selo text-perigo',
+  'com bola': 'border-placar text-placar',
   variante: 'border-laranja text-laranja',
   fluxo: 'border-ouro text-ouro',
 };

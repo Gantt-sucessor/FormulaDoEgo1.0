@@ -31,7 +31,7 @@ export default function Sala({ codigo }) {
             <input className="entrada text-center text-lg uppercase tracking-[0.3em]" maxLength={6} value={digitado} onChange={(e) => setDigitado(e.target.value.toUpperCase())} placeholder="EX: 7K2QXP" /></label>
           <button type="button" className="btn btn-primario w-full" onClick={() => digitado && ir(`/sala/${digitado}`)}>Entrar</button>
           {erro && <p className="text-[15px] text-perigo" role="alert">{erro}</p>}
-          <p className="text-[14px] text-mudo">Ainda não tem uma sala? <Link para="/fichas" className="text-ciano">Crie uma na tela de fichas</Link>.</p>
+          <p className="text-[14px] text-mudo">Ainda não tem uma sala? <Link para="/fichas" className="text-placar">Crie uma na tela de fichas</Link>.</p>
         </div>
       </Pagina>
     );
@@ -46,7 +46,7 @@ export default function Sala({ codigo }) {
           <h1 className="titulo-pagina">{campanha.nome}</h1>
         </div>
         <div className="flex items-center gap-3">
-          <div className="text-right"><div className="legenda">Código</div><div className="text-xl font-bold tracking-[0.3em] text-ciano">{campanha.codigo}</div></div>
+          <div className="text-right"><div className="legenda">Código</div><div className="text-xl font-bold tracking-[0.3em] text-placar">{campanha.codigo}</div></div>
           <button type="button" className="btn btn-mini" onClick={() => { navigator.clipboard?.writeText(`${window.location.origin}/sala/${campanha.codigo}`).then(() => toast('Link da sala copiado!')); }}>Copiar link</button>
           {souMestre && <Link para={`/mestre/${campanha.codigo}`} className="btn btn-mini btn-ouro">Painel do mestre</Link>}
         </div>
