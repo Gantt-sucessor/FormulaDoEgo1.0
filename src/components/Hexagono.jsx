@@ -23,8 +23,8 @@ export function Hexagono({ atributos, onChange, somenteLeitura = false, lado = f
   }).join(' ');
 
   return (
-    <div className={lado ? 'grid items-center gap-4 sm:grid-cols-[minmax(0,230px)_1fr]' : 'space-y-3'}>
-      <svg viewBox="0 0 300 300" className="mx-auto block w-full" style={{ maxWidth: 230 }} role="img" aria-label="Hexágono de atributos">
+    <div className={lado ? 'grid items-center gap-4 sm:grid-cols-[minmax(0,340px)_1fr]' : 'space-y-3'}>
+      <svg viewBox="0 0 300 300" className="mx-auto block w-full" style={{ maxWidth: lado ? 340 : 300 }} role="img" aria-label="Hexágono de atributos">
         <polygon className="hex-outline" points={pontos.map((p) => `${p.x},${p.y}`).join(' ')} />
         {pontos.map((p) => <line key={p.id} className="hex-spoke" x1={CX} y1={CY} x2={p.x} y2={p.y} />)}
         <polygon points={poligono} fill="rgba(156,188,255,0.16)" stroke="#9cbcff" strokeWidth="1.5" />
