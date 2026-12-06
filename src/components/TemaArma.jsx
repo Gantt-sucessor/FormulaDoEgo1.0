@@ -2,7 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { temaDaArma } from '../data/temas-armas.js';
 
 /* ============================================================
-   TEMA DA ARMA — muda as cores do site e faz cair/subir/flutuar peças temáticas.
+   TEMA DA ARMA — muda as cores do site e anima peças temáticas atrás do conteúdo.
+   Modos de movimento (tema.mov):
+     'cai' | 'sobe' | 'flutua' | 'corta'  — peças (formas ou imagem) atravessando a tela
+     'orbita'                              — números girando em espiral ao redor do site, aparecendo e sumindo
    Ao trocar de arma: explosão de peças + clarão na cor nova.
    Fica atrás do conteúdo (z-index 0; o <main> fica acima) e nunca captura cliques.
    ============================================================ */
@@ -65,7 +68,41 @@ function imagemDo(tema) {
   return i.complete && i.naturalWidth ? i : null;
 }
 
+// ---- Números (Fibonacci, como no mangá) ----
+const FIBONACCI = ['1', '2', '3', '5', '8', '13', '21', '34', '55', '89', '144', '233', '377', '610', '987', '1597', '2584', '4181', '6765', '10946', '17711', '28657', '46368', '75025', '121393'];
+const numeroAleatorio = () => {
+  if (Math.random() < 0.7) return FIBONACCI[Math.floor(Math.random() * FIBONACCI.length)];
+  return Array.from({ length: Math.floor(rnd(3, 8)) }, () => Math.floor(Math.random() * 10)).join('');
+};
+const FONTE_NUMEROS = 'Georgia, "Times New Roman", serif';
+
+/** Número em órbita: gira numa elipse (inclinada) ao redor do centro da tela, surge e some. */
+function novaOrbita(espalhada) {
+  const s = rnd(15, 48);
+  return {
+    orb: true, txt: numeroAleatorio(), s,
+    th: rnd(0, Math.PI * 2), w: rnd(0.0012, 0.0034) * (Math.random() < 0.82 ? 1 : -1),
+    kx: rnd(0.2, 0.62), ky: rnd(0.2, 0.6), tilt: rnd(-0.55, 0.55), fase: rnd(0, 6.28),
+    t: espalhada ? Math.random() : 0, dur: rnd(320, 620),
+    amax: 0.3 + ((s - 15) / 33) * 0.5, // os maiores (mais "perto") brilham mais
+  };
+}
+
+function posicaoOrbita(p, w, h) {
+  const resp = 1 + 0.06 * Math.sin(p.fase);
+  const rx = p.kx * w * resp, ry = p.ky * h * resp;
+  const c = Math.cos(p.tilt), sn = Math.sin(p.tilt);
+  const ex = rx * Math.cos(p.th), ey = ry * Math.sin(p.th);
+  const dx = -rx * Math.sin(p.th), dy = ry * Math.cos(p.th);
+  let ang = Math.atan2(dx * sn + dy * c, dx * c - dy * sn);
+  if (p.w < 0) ang += Math.PI;
+  const norm = ((ang % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+  if (norm > Math.PI / 2 && norm < (3 * Math.PI) / 2) ang += Math.PI; // nunca de cabeça para baixo
+  return { x: w / 2 + ex * c - ey * sn, y: h / 2 + ex * sn + ey * c, ang };
+}
+
 function nova(tema, w, h, espalhada) {
+  if (tema.mov === 'orbita') return novaOrbita(espalhada);
   const { mov } = tema;
   const s = tema.imagem ? rnd(46, 100) : mov === 'corta' ? rnd(6, 14) : rnd(12, 30);
   // Com imagem: as maiores (mais "perto") ficam mais fortes; as menores, mais discretas
@@ -78,12 +115,33 @@ function nova(tema, w, h, espalhada) {
   return p;
 }
 
-function explosao(tema, w, h, n = tema.imagem ? 28 : 70) {
+function explosao(tema, w, h) {
   const cx = w / 2, cy = Math.min(h * 0.4, 320);
+  const numeros = tema.mov === 'orbita';
+  const n = numeros ? 46 : tema.imagem ? 28 : 70;
   return Array.from({ length: n }, () => {
-    const ang = rnd(0, Math.PI * 2), v = rnd(4, 13);
-    return { x: cx, y: cy, s: tema.imagem ? rnd(50, 110) : rnd(14, 34), rot: rnd(0, 6.28), vr: rnd(-0.12, 0.12), a: tema.imagem ? 0.9 : 0.7, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, fase: 0, vida: 1, explosao: true };
+    const ang = rnd(0, Math.PI * 2), v = rnd(numeros ? 3 : 4, numeros ? 10 : 13);
+    return {
+      x: cx, y: cy, rot: numeros ? 0 : rnd(0, 6.28), vr: numeros ? 0 : rnd(-0.12, 0.12),
+      s: numeros ? rnd(20, 56) : tema.imagem ? rnd(50, 110) : rnd(14, 34),
+      a: numeros ? 0.95 : tema.imagem ? 0.9 : 0.7, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, fase: 0, vida: 1, explosao: true,
+      txt: numeros ? numeroAleatorio() : undefined,
+    };
   });
+}
+
+function desenharNumero(ctx, p, x, y, ang, alfa, [r, g, b]) {
+  ctx.save();
+  ctx.translate(x, y); ctx.rotate(ang);
+  ctx.font = `italic 600 ${p.s}px ${FONTE_NUMEROS}`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round';
+  // halo largo e suave + traço + núcleo mais claro: brilho rosa sem usar sombra (mais leve)
+  ctx.strokeStyle = `rgba(${r},${g},${b},${alfa * 0.45})`; ctx.lineWidth = Math.max(3, p.s * 0.2); ctx.strokeText(p.txt, 0, 0);
+  ctx.strokeStyle = `rgba(${r},${g},${b},${Math.min(1, alfa * 1.2)})`; ctx.lineWidth = Math.max(1, p.s * 0.05); ctx.strokeText(p.txt, 0, 0);
+  ctx.fillStyle = `rgba(${Math.min(255, r + 70)},${Math.min(255, g + 110)},${Math.min(255, b + 70)},${Math.min(1, alfa)})`;
+  ctx.fillText(p.txt, 0, 0);
+  ctx.restore();
 }
 
 export function TemaArma({ armaId, ativo = true }) {
@@ -100,7 +158,8 @@ export function TemaArma({ armaId, ativo = true }) {
     const e = estado.current;
     if (!e.w) { e.w = window.innerWidth; e.h = window.innerHeight; }
     e.tema = tema;
-    e.pecas = tema ? Array.from({ length: tema.mov === 'corta' ? 14 : tema.imagem ? 20 : 34 }, () => nova(tema, e.w, e.h, true)) : [];
+    const qtd = !tema ? 0 : tema.mov === 'orbita' ? 44 : tema.mov === 'corta' ? 14 : tema.imagem ? 20 : 34;
+    e.pecas = Array.from({ length: qtd }, () => nova(tema, e.w, e.h, true));
     if (tema && anterior.current !== undefined && anterior.current !== armaId) {
       e.pecas.push(...explosao(tema, e.w, e.h));
       setClarao((c) => ({ n: c.n + 1, cor: tema.cor }));
@@ -134,12 +193,36 @@ export function TemaArma({ armaId, ativo = true }) {
       ctx.clearRect(0, 0, e.w, e.h);
       const t = e.tema;
       if (!t || document.hidden) return;
-      const [r, g, b] = t.cor;
       const img = imagemDo(t);
       const traco = TRACO[t.forma];
       const forma = FORMAS[t.forma] || FORMAS.orbe;
+      const [r, g, b] = t.cor;
+      ctx.globalCompositeOperation = t.mov === 'orbita' ? 'lighter' : 'source-over';
+
       for (let i = e.pecas.length - 1; i >= 0; i -= 1) {
         const p = e.pecas[i];
+
+        // --- Números em órbita ---
+        if (p.orb) {
+          if (!reduzido) {
+            p.th += p.w * dt; p.fase += 0.004 * dt; p.t += dt / p.dur;
+            if (p.t >= 1) Object.assign(p, novaOrbita(false));
+          }
+          const { x, y, ang } = posicaoOrbita(p, e.w, e.h);
+          const alfa = p.amax * (reduzido ? 0.6 : Math.sin(Math.PI * Math.min(1, p.t)) ** 1.4);
+          if (alfa > 0.01) desenharNumero(ctx, p, x, y, ang, alfa, t.cor);
+          continue;
+        }
+
+        // --- Números da explosão: saem do centro e vão sumindo ---
+        if (p.explosao && p.txt) {
+          p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.965; p.vy *= 0.965; p.vida -= 0.012 * dt;
+          if (p.vida <= 0) { e.pecas.splice(i, 1); continue; }
+          desenharNumero(ctx, p, p.x, p.y, Math.atan2(p.vy, p.vx) * 0.35, p.a * p.vida, t.cor);
+          continue;
+        }
+
+        // --- Peças e imagens ---
         if (reduzido && !p.explosao) { /* sem movimento: peças ficam paradas */ } else {
           p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
           if (t.mov === 'flutua' && !p.explosao) { p.fase += 0.01 * dt; p.vx += Math.cos(p.fase) * 0.004; p.vy += Math.sin(p.fase) * 0.004; }
