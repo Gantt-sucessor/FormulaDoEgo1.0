@@ -53,7 +53,7 @@ input, select, textarea { font-family: inherit; }
     border-left: 4px solid var(--color-selo);
     font-size: 15px;
     font-weight: 700;
-    letter-spacing: 0.28em;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--color-texto);
   }
@@ -85,7 +85,7 @@ input, select, textarea { font-family: inherit; }
   .entra { animation: entra .32s ease-out both; }
   @keyframes entra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   .painel-neon { border-color: rgba(47, 98, 207, 0.55); }
-  .legenda { font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-mudo); }
+  .legenda { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-mudo); }
   .frase {
     font-style: italic;
     color: var(--color-texto);
@@ -116,14 +116,14 @@ input, select, textarea { font-family: inherit; }
   .btn-perigo { color: var(--color-perigo); border-color: rgba(255, 77, 94, 0.5); background: transparent; }
   .btn-mini { padding: 4px 10px; font-size: 14px; }
 
-  .campo-label { display: block; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-suave); margin-bottom: 6px; }
+  .campo-label { display: block; font-size: 15px; font-weight: 600; letter-spacing: 0.01em; color: var(--color-texto); margin-bottom: 6px; }
   .entrada {
     width: 100%; background: #000; color: var(--color-texto);
     border: 1px solid var(--color-linha-forte); border-radius: 3px; padding: 9px 12px; font-size: 16px;
   }
   .entrada:focus { border-color: var(--color-placar); outline: none; box-shadow: 0 0 0 3px rgba(156, 188, 255, 0.12); }
 
-  .chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--color-linha-forte); background: #000; padding: 2px 10px; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 99px; color: var(--color-suave); }
+  .chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--color-linha-forte); background: #000; padding: 2px 10px; font-size: 14px; letter-spacing: 0.02em; border-radius: 99px; color: var(--color-suave); }
 
   .cartao {
     display: block; width: 100%; text-align: left;

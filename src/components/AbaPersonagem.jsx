@@ -1,62 +1,58 @@
+import { useState } from 'react';
 import { ARMAS } from '../data/armas.js';
 import { OTICAS } from '../data/oticas.js';
 import { TENDENCIAS } from '../data/tendencias.js';
 import { CATEGORIAS, HABILIDADES_DE_CATEGORIA } from '../data/categorias.js';
 import { PERICIAS } from '../data/pericias.js';
-import { Secao, Passo, Campo, Selecao, Contador, IconeArma } from './ui.jsx';
+import { Secao, Passo, Campo, Selecao, Contador, IconeArma, Estrelas } from './ui.jsx';
 import { Hexagono } from './Hexagono.jsx';
 import { Pericias } from './Pericias.jsx';
 import { ArmaDetalhe } from './ArmaDetalhe.jsx';
 import { HabilidadeLivro, TextoLivro } from './Habilidade.jsx';
 import { Retratil } from './Retratil.jsx';
+import { Escolha } from './Escolha.jsx';
+import { ResumoMovel, ResumoLateral } from './ResumoPersonagem.jsx';
 import {
   NIVEL_MAXIMO, categoriaDe, catalisadoresDaOtica, limiteHabilidadesCategoria, nivelCategoria, oticaDe,
   pontosPericiaMaximos, pontosPericiaUsados, tendenciaPrincipalDe, tendenciaSecundariaDe,
 } from '../lib/ficha.js';
 import { NIVEL_MINIMO_CATALISADOR } from '../data/fluxo.js';
 
-function Checklist({ f, existe }) {
-  const usados = pontosPericiaUsados(f);
-  const maximo = pontosPericiaMaximos(f);
-  const itens = [
-    ['sec-identidade', 'Nome', !!f.nome.trim()],
-    ['sec-atributos', 'Atributos', Object.values(f.atributos).some((v) => v !== 0)],
-    ['sec-pericias', usados >= maximo ? 'Perícias' : `Perícias (${maximo - usados} sobrando)`, usados >= maximo],
-    ['sec-arma', 'Arma', !!f.armaId],
-    ['sec-otica', 'Ótica', !!f.oticaId],
-    ['sec-tendencias', 'Tendência', !!f.tendPrincipal],
-    ['sec-categoria', 'Categoria', !!f.arquetipoId],
-  ];
-  const feitos = itens.filter((i) => i[2]).length;
-  return (
-    <div className={`painel ${feitos === itens.length ? 'border-ok/60' : ''}`}>
-      <div className="mb-2 flex justify-between text-[14px] uppercase tracking-[0.16em]">
-        <strong>{feitos === itens.length ? 'Ficha completa ✓' : 'Montando o personagem'}</strong>
-        <span className="text-mudo">{feitos}/{itens.length}</span>
-      </div>
-      <div className="flex flex-wrap gap-2">
-        {itens.map(([id, rotulo, ok]) => (
-          <button key={id} type="button" className={`chip ${ok ? '!border-ok !text-ok' : ''}`} onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
-            {ok ? '✓' : '○'} {rotulo}
-          </button>
-        ))}
-      </div>
-      {!existe && <p className="mt-2 text-[13px] text-mudo">Tudo é salvo sozinho depois que a ficha é criada.</p>}
-    </div>
-  );
-}
+// As etapas, na ordem em que o personagem é montado. "oque" é a frase que explica o que decidir ali.
+const PASSOS = [
+  { id: 'sec-identidade', nome: 'Identidade', oque: 'Dê um nome ao personagem e defina nível, posição e perna dominante.' },
+  { id: 'sec-atributos', nome: 'Atributos', oque: 'Distribua os pontos no hexágono para definir os pontos fortes do personagem.' },
+  { id: 'sec-pericias', nome: 'Perícias', oque: 'Gaste seus pontos de perícia (no máximo 5 em cada). O livro recomenda 10 pontos na criação; o limite sobe com o nível, a categoria e a tendência.' },
+  { id: 'sec-arma', nome: 'Arma', oque: 'A arma define as habilidades e a jogada exclusiva do personagem. Compare as opções e abra os detalhes para ler tudo.' },
+  { id: 'sec-otica', nome: 'Ótica', oque: 'Escolha a ótica e marque as visões que o personagem já desbloqueou.' },
+  { id: 'sec-tendencias', nome: 'Tendências', oque: 'A principal dá um Dom e +2 numa perícia; a secundária dá uma passiva. Podem ser a mesma.' },
+  { id: 'sec-categoria', nome: 'Categoria', oque: 'Escolha Gênio ou Aprendiz, o arquétipo e as habilidades de categoria já desbloqueadas.' },
+];
+
+const CHAVE_MODO = 'fde-modo-montagem';
+const lerModo = (existe) => {
+  try { const m = localStorage.getItem(CHAVE_MODO); if (m === 'passo' || m === 'livre') return m; } catch { /* sem storage */ }
+  return existe ? 'livre' : 'passo'; // ficha nova começa guiada; ficha pronta, na visão completa
+};
 
 export function AbaPersonagem({ ficha, toast, criarFicha }) {
   const { f, atualizar, existe } = ficha;
+  const [modo, setModo] = useState(() => lerModo(existe));
+  const [passo, setPasso] = useState(0);
+
   const arma = ARMAS.find((a) => a.id === f.armaId);
   const otica = oticaDe(f);
   const principal = tendenciaPrincipalDe(f);
   const secundaria = tendenciaSecundariaDe(f);
   const cat = categoriaDe(f);
+  const arquetipo = cat?.arquetipos.find((a) => a.id === f.arquetipoId);
   const nc = nivelCategoria(f.nivel);
   const limiteCat = limiteHabilidadesCategoria(f);
   const habilidadesCat = HABILIDADES_DE_CATEGORIA.filter((h) => h.arquetipos.includes(f.arquetipoId));
   const catalisadores = catalisadoresDaOtica(f);
+  const usados = pontosPericiaUsados(f);
+  const maximo = pontosPericiaMaximos(f);
+  const pontosAtributos = Object.values(f.atributos).reduce((a, b) => a + (b || 0), 0);
 
   const mudarNivel = (n) => {
     const nivel = Math.min(NIVEL_MAXIMO, Math.max(1, n));
@@ -68,11 +64,39 @@ export function AbaPersonagem({ ficha, toast, criarFicha }) {
     return atualizar({ habilidadesCategoria: [...f.habilidadesCategoria, nome] });
   };
 
-  return (
-    <div className="space-y-4">
-      <Checklist f={f} existe={existe} />
+  // ---- Resumo lateral ----
+  const itens = [
+    { id: 'sec-identidade', rotulo: 'Personagem', valor: f.nome.trim() ? `${f.nome.trim()} · nível ${f.nivel}` : '', feito: !!f.nome.trim() },
+    { id: 'sec-atributos', rotulo: 'Atributos', valor: pontosAtributos ? `${pontosAtributos} pontos distribuídos` : '', feito: pontosAtributos !== 0 },
+    { id: 'sec-pericias', rotulo: 'Perícias', valor: `${usados} de ${maximo} pontos`, feito: usados >= maximo },
+    { id: 'sec-arma', rotulo: 'Arma', valor: arma?.nome, feito: !!arma },
+    { id: 'sec-otica', rotulo: 'Ótica', valor: otica?.nome, feito: !!otica },
+    { id: 'sec-tendencias', rotulo: 'Tendências', valor: principal ? `${principal.nome}${secundaria ? ` / ${secundaria.nome}` : ''}` : '', feito: !!principal },
+    { id: 'sec-categoria', rotulo: 'Categoria', valor: cat ? `${cat.nome}${arquetipo ? ` · ${arquetipo.nome}` : ''}` : '', feito: !!f.arquetipoId },
+  ];
+  const feitoDe = Object.fromEntries(itens.map((i) => [i.id, i.feito]));
 
+  const irPara = (id) => {
+    if (modo === 'passo') {
+      setPasso(Math.max(0, PASSOS.findIndex((p) => p.id === id)));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+  const trocarModo = () => {
+    const novo = modo === 'passo' ? 'livre' : 'passo';
+    setModo(novo);
+    try { localStorage.setItem(CHAVE_MODO, novo); } catch { /* sem storage */ }
+  };
+
+  // ---- Seções ----
+  const oque = (id) => <Passo>{PASSOS.find((p) => p.id === id).oque}</Passo>;
+
+  const blocos = {
+    'sec-identidade': () => (
       <Secao id="sec-identidade" titulo="Identidade">
+        {oque('sec-identidade')}
         <div className="grid gap-3 sm:grid-cols-2">
           <Campo rotulo="Nome do personagem"><input className="entrada" value={f.nome} onChange={(e) => atualizar({ nome: e.target.value })} /></Campo>
           <div>
@@ -90,28 +114,44 @@ export function AbaPersonagem({ ficha, toast, criarFicha }) {
         </div>
         {!existe && <button type="button" className="btn btn-ouro mt-4 w-full" onClick={criarFicha}>Criar ficha</button>}
       </Secao>
+    ),
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,380px)_1fr]">
-        <Secao id="sec-atributos" titulo="Atributos">
-          <Hexagono atributos={f.atributos} onChange={(atributos) => atualizar({ atributos })} />
-        </Secao>
-        <Secao id="sec-pericias" titulo="Perícias" tag="máx. 5 por perícia">
-          <Passo>O livro recomenda 10 pontos na criação; o limite sobe com o nível, a categoria e a tendência — mas a mesa decide.</Passo>
-          {f.tendPericia && <p className="mb-3 rounded border border-placar/40 bg-placar/5 p-2 text-[14px]"><strong className="text-placar">+2 de bônus</strong> em {PERICIAS.find((p) => p.id === f.tendPericia)?.nome} pela sua Tendência — já incluído no total.</p>}
-          <Pericias pericias={f.pericias} onChange={(pericias) => atualizar({ pericias })} maximo={pontosPericiaMaximos(f)} />
-        </Secao>
-      </div>
-
-      <Secao id="sec-arma" titulo="Arma">
-        <Selecao valor={f.armaId} onChange={(v) => atualizar({ armaId: v })} vazio="— nenhuma escolhida —" opcoes={ARMAS} />
-        {arma && <div className="mt-4"><ArmaDetalhe arma={arma} /></div>}
+    'sec-atributos': () => (
+      <Secao id="sec-atributos" titulo="Atributos">
+        {oque('sec-atributos')}
+        <Hexagono atributos={f.atributos} onChange={(atributos) => atualizar({ atributos })} />
       </Secao>
+    ),
 
+    'sec-pericias': () => (
+      <Secao id="sec-pericias" titulo="Perícias" tag="máx. 5 por perícia">
+        {oque('sec-pericias')}
+        {f.tendPericia && <p className="mb-3 rounded border border-placar/40 bg-placar/5 p-2 text-[14px]"><strong className="text-placar">+2 de bônus</strong> em {PERICIAS.find((p) => p.id === f.tendPericia)?.nome} pela sua Tendência — já incluído no total.</p>}
+        <Pericias pericias={f.pericias} onChange={(pericias) => atualizar({ pericias })} maximo={maximo} />
+      </Secao>
+    ),
+
+    'sec-arma': () => (
+      <Secao id="sec-arma" titulo="Arma">
+        {oque('sec-arma')}
+        <Escolha valor={f.armaId} onChange={(v) => atualizar({ armaId: v })} opcoes={ARMAS}
+          icone={(o) => <IconeArma id={o.id} nome={o.nome} tamanho={44} />} extra={(o) => <Estrelas n={o.dificuldade} />} />
+        {arma && (
+          <details className="retratil mt-4 rounded border border-linha bg-black/30 p-3">
+            <summary className="cursor-pointer text-[15px] font-semibold text-placar">Ver detalhes da arma: capacidade, efeito e habilidades</summary>
+            <div className="mt-3"><ArmaDetalhe arma={arma} /></div>
+          </details>
+        )}
+      </Secao>
+    ),
+
+    'sec-otica': () => (
       <Secao id="sec-otica" titulo="Ótica e visões">
-        <Selecao valor={f.oticaId} onChange={(v) => atualizar({ oticaId: v, visoes: [], catalisador: { id: '', potencial: 0 } })} vazio="— nenhuma escolhida —" opcoes={OTICAS} />
+        {oque('sec-otica')}
+        <Escolha valor={f.oticaId} onChange={(v) => atualizar({ oticaId: v, visoes: [], catalisador: { id: '', potencial: 0 } })} opcoes={OTICAS} />
         {otica && (
           <div className="mt-4 space-y-3">
-            <p className="text-[14px] italic text-suave">{otica.tema}</p>
+            <div className="legenda">Visões desbloqueadas — marque as que você já tem</div>
             <div className="grid gap-2 md:grid-cols-3">
               {otica.niveis.map((texto, i) => {
                 const n = i + 1;
@@ -120,7 +160,7 @@ export function AbaPersonagem({ ficha, toast, criarFicha }) {
                   <label key={n} className={`cartao cursor-pointer ${marcado ? 'cartao-ativo' : ''}`}>
                     <input type="checkbox" className="mr-2" checked={marcado}
                       onChange={() => atualizar({ visoes: marcado ? f.visoes.filter((x) => x !== n) : [...f.visoes, n] })} />
-                    <strong className="text-[14px] uppercase tracking-[0.14em]">Nível {n}</strong>
+                    <strong className="text-[15px]">Nível {n}</strong>
                     <p className="mt-1 text-[14px] text-suave">{texto}</p>
                   </label>
                 );
@@ -144,57 +184,84 @@ export function AbaPersonagem({ ficha, toast, criarFicha }) {
           <div><span className="campo-label">Recompensa do nível 8</span><div className="entrada !text-suave">+1 ação egoísta (automático no nível 8)</div></div>
         </div>
       </Secao>
+    ),
 
+    'sec-tendencias': () => (
       <Secao id="sec-tendencias" titulo="Tendências">
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Campo rotulo="Principal"><Selecao valor={f.tendPrincipal} onChange={(v) => atualizar({ tendPrincipal: v, tendPericia: '' })} vazio="— nenhuma —" opcoes={TENDENCIAS} /></Campo>
-          <Campo rotulo="Secundária"><Selecao valor={f.tendSecundaria} onChange={(v) => atualizar({ tendSecundaria: v })} vazio="— nenhuma —" opcoes={TENDENCIAS} /></Campo>
-        </div>
-        {principal && (
-          <div className="mt-4 rounded border border-linha bg-black/40 p-3">
-            {principal.dom
-              ? <><div className="legenda mb-1">Dom — {principal.nome}</div><h4 className="mb-1 font-bold uppercase tracking-[0.12em]">{principal.dom.nome}</h4><TextoLivro texto={principal.dom.texto} /></>
-              : <p className="text-[14px] text-suave"><strong className="text-texto">{principal.nome}</strong> não tem Dom próprio — só dá a Passiva quando usada como secundária.</p>}
-            {principal.pericia_adicional?.length > 0 && (
-              <div className="mt-3">
-                <div className="legenda mb-2">Escolha a perícia adicional (+2)</div>
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                  {principal.pericia_adicional.map((id) => (
-                    <button key={id} type="button" className={`cartao ${f.tendPericia === id ? 'cartao-ativo' : ''}`} onClick={() => atualizar({ tendPericia: id })}>
-                      {PERICIAS.find((p) => p.id === id)?.nome || id}
-                    </button>
-                  ))}
+        {oque('sec-tendencias')}
+        <div className="space-y-4">
+          <div>
+            <span className="campo-label">Principal</span>
+            <Escolha valor={f.tendPrincipal} onChange={(v) => atualizar({ tendPrincipal: v, tendPericia: '' })} opcoes={TENDENCIAS} />
+          </div>
+          {principal && (
+            <div className="rounded border border-linha bg-black/40 p-3">
+              {principal.pericia_adicional?.length > 0 && (
+                <div className="mb-3">
+                  <div className="legenda mb-2">Escolha a perícia que ganha +2</div>
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                    {principal.pericia_adicional.map((id) => (
+                      <button key={id} type="button" aria-pressed={f.tendPericia === id} className={`cartao ${f.tendPericia === id ? 'cartao-ativo' : ''}`} onClick={() => atualizar({ tendPericia: id })}>
+                        {PERICIAS.find((p) => p.id === id)?.nome || id}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
+              {principal.dom ? (
+                <details className="retratil">
+                  <summary className="cursor-pointer text-[15px]"><span className="legenda mr-2">Dom</span><strong>{principal.dom.nome}</strong> <span className="text-placar">— ler</span></summary>
+                  <div className="mt-2"><TextoLivro texto={principal.dom.texto} /></div>
+                </details>
+              ) : (
+                <p className="text-[14px] text-suave"><strong className="text-texto">{principal.nome}</strong> não tem Dom próprio — só dá a Passiva quando usada como secundária.</p>
+              )}
+            </div>
+          )}
+          <div>
+            <span className="campo-label">Secundária (opcional)</span>
+            <Escolha valor={f.tendSecundaria} onChange={(v) => atualizar({ tendSecundaria: v })} opcoes={TENDENCIAS} />
           </div>
-        )}
-        {secundaria?.passiva_secundaria && (
-          <div className="mt-3 rounded border border-linha bg-black/40 p-3">
-            <div className="legenda mb-1">Passiva — {secundaria.nome}</div>
-            <h4 className="mb-1 font-bold uppercase tracking-[0.12em]">{secundaria.passiva_secundaria.nome}</h4>
-            <TextoLivro texto={secundaria.passiva_secundaria.texto} />
-          </div>
-        )}
+          {secundaria?.passiva_secundaria && (
+            <div className="rounded border border-linha bg-black/40 p-3">
+              <details className="retratil">
+                <summary className="cursor-pointer text-[15px]"><span className="legenda mr-2">Passiva</span><strong>{secundaria.passiva_secundaria.nome}</strong> <span className="text-placar">— ler</span></summary>
+                <div className="mt-2"><TextoLivro texto={secundaria.passiva_secundaria.texto} /></div>
+              </details>
+            </div>
+          )}
+        </div>
       </Secao>
+    ),
 
+    'sec-categoria': () => (
       <Secao id="sec-categoria" titulo="Categoria">
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Campo rotulo="Gênio ou Aprendiz"><Selecao valor={f.categoriaId} onChange={(v) => atualizar({ categoriaId: v, arquetipoId: '', habilidadesCategoria: [] })} vazio="— nenhuma —" opcoes={CATEGORIAS} /></Campo>
-          <Campo rotulo="Arquétipo"><Selecao valor={f.arquetipoId} onChange={(v) => atualizar({ arquetipoId: v, habilidadesCategoria: [] })} vazio={cat ? '— nenhum —' : '— escolha a categoria primeiro —'} opcoes={cat?.arquetipos || []} /></Campo>
+        {oque('sec-categoria')}
+        <div className="space-y-4">
+          <div>
+            <span className="campo-label">Gênio ou Aprendiz</span>
+            <Escolha valor={f.categoriaId} onChange={(v) => atualizar({ categoriaId: v, arquetipoId: '', habilidadesCategoria: [] })} opcoes={CATEGORIAS} />
+          </div>
+          <div>
+            <span className="campo-label">Arquétipo</span>
+            <Escolha valor={f.arquetipoId} onChange={(v) => atualizar({ arquetipoId: v, habilidadesCategoria: [] })} opcoes={cat?.arquetipos || []} aviso="Escolha antes Gênio ou Aprendiz." />
+          </div>
         </div>
         {cat && (
-          <div className="mt-4">
-            <Passo>O nível de categoria sobe sozinho com o nível do personagem (níveis 4, 5, 6 e 8). Em destaque: o atual.</Passo>
-            <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-3">
-              {cat.evolucao.map((e) => (
-                <div key={e.nivel} className={`cartao ${nc === e.nivel ? 'cartao-ativo' : nc > e.nivel ? '!border-ok/40' : ''}`}>
-                  <div className="legenda">Nível de categoria {e.nivel}{nc === e.nivel ? ' · atual' : nc > e.nivel ? ' · concluído' : ''}</div>
-                  <p className="mt-1 text-[14px] text-suave">{e.ganhos}</p>
-                </div>
-              ))}
+          <details className="retratil mt-4 rounded border border-linha bg-black/30 p-3">
+            <summary className="cursor-pointer text-[15px] font-semibold text-placar">Ver a evolução da categoria (hoje: nível {nc})</summary>
+            <div className="mt-3">
+              <Passo>O nível de categoria sobe sozinho com o nível do personagem (níveis 4, 5, 6 e 8).</Passo>
+              <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-3">
+                {cat.evolucao.map((e) => (
+                  <div key={e.nivel} className={`cartao ${nc === e.nivel ? 'cartao-ativo' : nc > e.nivel ? '!border-ok/40' : ''}`}>
+                    <div className="legenda">Nível de categoria {e.nivel}{nc === e.nivel ? ' · atual' : nc > e.nivel ? ' · concluído' : ''}</div>
+                    <p className="mt-1 text-[14px] text-suave">{e.ganhos}</p>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          </details>
         )}
         {f.arquetipoId && (
           <div className="mt-4">
@@ -218,6 +285,66 @@ export function AbaPersonagem({ ficha, toast, criarFicha }) {
           </div>
         )}
       </Secao>
+    ),
+  };
+
+  // ---- Cabeçalho: etapas + modo ----
+  const cabecalho = (
+    <div className="painel">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <strong className="text-[16px]">{modo === 'passo' ? `Passo ${passo + 1} de ${PASSOS.length} — ${PASSOS[passo].nome}` : 'Montando o personagem'}</strong>
+        <button type="button" className="btn btn-mini btn-fantasma" onClick={trocarModo}>
+          {modo === 'passo' ? 'Ver tudo de uma vez' : 'Passo a passo'}
+        </button>
+      </div>
+      {modo === 'passo' && (
+        <div className="flex flex-wrap gap-2">
+          {PASSOS.map((p, i) => (
+            <button key={p.id} type="button" aria-current={i === passo ? 'step' : undefined} onClick={() => setPasso(i)}
+              className={`chip ${i === passo ? '!border-placar !text-placar' : feitoDe[p.id] ? '!border-ok/60 !text-ok' : ''}`}>
+              {feitoDe[p.id] ? '✓' : i + 1} {p.nome}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+
+  const ir = (n) => { setPasso(n); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const ultimo = passo === PASSOS.length - 1;
+
+  const conteudo = modo === 'passo' ? (
+    <div className="space-y-4">
+      {blocos[PASSOS[passo].id]()}
+      <div className="flex items-center justify-between gap-3">
+        <button type="button" className="btn" disabled={passo === 0} onClick={() => ir(passo - 1)}>← Voltar</button>
+        {ultimo
+          ? <span className="text-[14px] text-suave">{itens.every((i) => i.feito) ? 'Ficha completa ✓' : 'Última etapa — veja o que falta no resumo.'}</span>
+          : <button type="button" className="btn btn-primario" onClick={() => ir(passo + 1)}>Próximo: {PASSOS[passo + 1].nome} →</button>}
+      </div>
+    </div>
+  ) : (
+    <div className="space-y-4">
+      {blocos['sec-identidade']()}
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,380px)_1fr]">
+        {blocos['sec-atributos']()}
+        {blocos['sec-pericias']()}
+      </div>
+      {blocos['sec-arma']()}
+      {blocos['sec-otica']()}
+      {blocos['sec-tendencias']()}
+      {blocos['sec-categoria']()}
+    </div>
+  );
+
+  return (
+    <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <div className="min-w-0 space-y-4">
+        {cabecalho}
+        <div className="lg:hidden"><ResumoMovel itens={itens} aoIr={irPara} /></div>
+        {conteudo}
+      </div>
+      <div className="sticky top-36 hidden lg:block"><ResumoLateral itens={itens} aoIr={irPara} existe={existe} /></div>
     </div>
   );
 }
