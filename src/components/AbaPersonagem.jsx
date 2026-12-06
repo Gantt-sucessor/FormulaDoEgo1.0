@@ -119,7 +119,7 @@ export function AbaPersonagem({ ficha, toast, criarFicha }) {
     'sec-atributos': () => (
       <Secao id="sec-atributos" titulo="Atributos">
         {oque('sec-atributos')}
-        <Hexagono atributos={f.atributos} onChange={(atributos) => atualizar({ atributos })} />
+        <Hexagono lado={modo === 'passo'} atributos={f.atributos} onChange={(atributos) => atualizar({ atributos })} />
       </Secao>
     ),
 

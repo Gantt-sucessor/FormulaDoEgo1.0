@@ -9,7 +9,7 @@ const CX = 150;
 const CY = 150;
 const RAIO = 108;
 
-export function Hexagono({ atributos, onChange, somenteLeitura = false }) {
+export function Hexagono({ atributos, onChange, somenteLeitura = false, lado = false }) {
   const pontos = ATRIBUTOS.map((a, i) => {
     const r = (ANGULOS[i] * Math.PI) / 180;
     return { ...a, x: CX + RAIO * Math.cos(r), y: CY + RAIO * Math.sin(r) };
@@ -23,8 +23,8 @@ export function Hexagono({ atributos, onChange, somenteLeitura = false }) {
   }).join(' ');
 
   return (
-    <div>
-      <svg viewBox="0 0 300 300" className="mx-auto block w-full max-w-[320px]" role="img" aria-label="Hexágono de atributos">
+    <div className={lado ? 'grid items-center gap-4 sm:grid-cols-[minmax(0,230px)_1fr]' : 'space-y-3'}>
+      <svg viewBox="0 0 300 300" className="mx-auto block w-full" style={{ maxWidth: 230 }} role="img" aria-label="Hexágono de atributos">
         <polygon className="hex-outline" points={pontos.map((p) => `${p.x},${p.y}`).join(' ')} />
         {pontos.map((p) => <line key={p.id} className="hex-spoke" x1={CX} y1={CY} x2={p.x} y2={p.y} />)}
         <polygon points={poligono} fill="rgba(156,188,255,0.16)" stroke="#9cbcff" strokeWidth="1.5" />
@@ -36,7 +36,7 @@ export function Hexagono({ atributos, onChange, somenteLeitura = false }) {
           </g>
         ))}
       </svg>
-      <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+      <div className={`grid grid-cols-2 gap-2 ${lado ? 'lg:grid-cols-3' : 'sm:grid-cols-3'}`}>
         {ATRIBUTOS.map((a) => (
           <div key={a.id} className="cartao flex flex-col items-center gap-1 !p-2 text-center" title={a.descricao}>
             <span className="legenda">{a.nome}</span>
