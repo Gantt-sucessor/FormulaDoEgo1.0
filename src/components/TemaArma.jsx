@@ -56,10 +56,21 @@ const TRACO = {
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 
+// Imagens dos temas (opcional: tema.imagem). Carregam uma vez e ficam em cache.
+const imagens = new Map();
+function imagemDo(tema) {
+  if (!tema?.imagem) return null;
+  if (!imagens.has(tema.imagem)) { const i = new Image(); i.src = tema.imagem; imagens.set(tema.imagem, i); }
+  const i = imagens.get(tema.imagem);
+  return i.complete && i.naturalWidth ? i : null;
+}
+
 function nova(tema, w, h, espalhada) {
   const { mov } = tema;
-  const s = mov === 'corta' ? rnd(6, 14) : rnd(12, 30);
-  const p = { x: rnd(0, w), y: rnd(0, h), s, rot: rnd(0, Math.PI * 2), vr: rnd(-0.02, 0.02), a: rnd(0.08, 0.24), vx: 0, vy: 0, fase: rnd(0, 6.28), vida: 0 };
+  const s = tema.imagem ? rnd(46, 100) : mov === 'corta' ? rnd(6, 14) : rnd(12, 30);
+  // Com imagem: as maiores (mais "perto") ficam mais fortes; as menores, mais discretas
+  const a = tema.imagem ? 0.14 + ((s - 46) / 54) * 0.26 : rnd(0.08, 0.24);
+  const p = { x: rnd(0, w), y: rnd(0, h), s, rot: tema.imagem ? rnd(-0.6, 0.6) : rnd(0, Math.PI * 2), vr: rnd(-0.02, 0.02) * (tema.imagem ? 0.35 : 1), a, vx: 0, vy: 0, fase: rnd(0, 6.28), vida: 0 };
   if (mov === 'cai') { p.vy = rnd(0.5, 1.5); p.vx = rnd(-0.15, 0.15); if (!espalhada) p.y = -s * 2; }
   else if (mov === 'sobe') { p.vy = -rnd(0.5, 1.4); p.vx = rnd(-0.15, 0.15); if (!espalhada) p.y = h + s * 2; }
   else if (mov === 'corta') { p.vx = rnd(9, 20); p.rot = 0; p.vr = 0; p.a = rnd(0.1, 0.3); if (!espalhada) p.x = -s * 6; }
@@ -67,11 +78,11 @@ function nova(tema, w, h, espalhada) {
   return p;
 }
 
-function explosao(tema, w, h, n = 70) {
+function explosao(tema, w, h, n = tema.imagem ? 28 : 70) {
   const cx = w / 2, cy = Math.min(h * 0.4, 320);
   return Array.from({ length: n }, () => {
     const ang = rnd(0, Math.PI * 2), v = rnd(4, 13);
-    return { x: cx, y: cy, s: rnd(14, 34), rot: rnd(0, 6.28), vr: rnd(-0.12, 0.12), a: 0.7, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, fase: 0, vida: 1, explosao: true };
+    return { x: cx, y: cy, s: tema.imagem ? rnd(50, 110) : rnd(14, 34), rot: rnd(0, 6.28), vr: rnd(-0.12, 0.12), a: tema.imagem ? 0.9 : 0.7, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, fase: 0, vida: 1, explosao: true };
   });
 }
 
@@ -89,7 +100,7 @@ export function TemaArma({ armaId, ativo = true }) {
     const e = estado.current;
     if (!e.w) { e.w = window.innerWidth; e.h = window.innerHeight; }
     e.tema = tema;
-    e.pecas = tema ? Array.from({ length: tema.mov === 'corta' ? 14 : 34 }, () => nova(tema, e.w, e.h, true)) : [];
+    e.pecas = tema ? Array.from({ length: tema.mov === 'corta' ? 14 : tema.imagem ? 20 : 34 }, () => nova(tema, e.w, e.h, true)) : [];
     if (tema && anterior.current !== undefined && anterior.current !== armaId) {
       e.pecas.push(...explosao(tema, e.w, e.h));
       setClarao((c) => ({ n: c.n + 1, cor: tema.cor }));
@@ -124,6 +135,7 @@ export function TemaArma({ armaId, ativo = true }) {
       const t = e.tema;
       if (!t || document.hidden) return;
       const [r, g, b] = t.cor;
+      const img = imagemDo(t);
       const traco = TRACO[t.forma];
       const forma = FORMAS[t.forma] || FORMAS.orbe;
       for (let i = e.pecas.length - 1; i >= 0; i -= 1) {
@@ -142,7 +154,10 @@ export function TemaArma({ armaId, ativo = true }) {
         ctx.save();
         ctx.translate(p.x, p.y); ctx.rotate(p.rot);
         ctx.beginPath();
-        if (traco) {
+        if (img) {
+          ctx.globalAlpha = Math.min(1, alfa);
+          ctx.drawImage(img, -p.s / 2, -(p.s * img.naturalHeight) / img.naturalWidth / 2, p.s, (p.s * img.naturalHeight) / img.naturalWidth);
+        } else if (traco) {
           traco(ctx, p.s); ctx.strokeStyle = `rgba(${r},${g},${b},${alfa})`; ctx.lineWidth = Math.max(1.5, p.s * 0.14); ctx.lineCap = 'round'; ctx.stroke();
         } else {
           forma(ctx, p.s); ctx.fillStyle = `rgba(${r},${g},${b},${alfa * 0.55})`; ctx.fill();
