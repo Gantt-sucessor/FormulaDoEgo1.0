@@ -14,6 +14,7 @@ import { AbaPersonagem } from '../components/AbaPersonagem.jsx';
 import { AbaFluxo } from '../components/AbaFluxo.jsx';
 import { AvisosFicha } from '../components/AvisosFicha.jsx';
 import { Fita } from '../components/Fita.jsx';
+import { TemaArma } from '../components/TemaArma.jsx';
 
 const ABAS = [['mesa', 'Na mesa', '⚔'], ['personagem', 'Personagem', '☰'], ['fluxo', 'Talentos & Fluxo', '≋']];
 const STATUS = { nova: 'ainda não criada', pendente: 'alterações não salvas…', salvando: 'salvando…', salvo: 'salvo ✓', 'sem-nome': 'sem nome — não salvo', erro: 'erro ao salvar' };
@@ -25,6 +26,8 @@ export default function Ficha({ id }) {
   const ficha = useFicha(id, usuario);
   const [aba, setAba] = useState(getAbaSalva);
   const [sinalFita, setSinalFita] = useState(0);
+  const [temaLigado, setTemaLigado] = useState(() => { try { return localStorage.getItem('fde-tema-arma') !== 'off'; } catch { return true; } });
+  const alternarTema = () => setTemaLigado((v) => { try { localStorage.setItem('fde-tema-arma', v ? 'off' : 'on'); } catch { /* sem storage */ } return !v; });
   const { f, existe, registro, campanha, status } = ficha;
 
   useEffect(() => { document.title = f.nome ? `${f.nome} — Fórmula do Ego` : 'Ficha — Fórmula do Ego'; }, [f.nome]);
@@ -61,6 +64,7 @@ export default function Ficha({ id }) {
 
   return (
     <Pagina larga>
+      <TemaArma armaId={f.armaId} ativo={temaLigado} />
       <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">
           <IconeArma id={arma?.id} nome={arma?.nome || f.nome} tamanho={52} />
@@ -77,6 +81,7 @@ export default function Ficha({ id }) {
         </div>
         <div className="flex items-center gap-2">
           <span className={`text-[13px] ${status === 'erro' ? 'text-perigo' : 'text-mudo'}`} role="status">{STATUS[status]}</span>
+          <button type="button" className="btn btn-mini btn-fantasma" aria-pressed={temaLigado} onClick={alternarTema} title="Cores e animação da arma escolhida">✦ Tema {temaLigado ? 'ligado' : 'desligado'}</button>
           {existe && <button type="button" className="btn btn-mini" onClick={compartilhar}>🔗 Compartilhar</button>}
           <Link para="/fichas" className="btn btn-mini btn-fantasma" onClick={() => ficha.salvarAgora()}>← fichas</Link>
         </div>

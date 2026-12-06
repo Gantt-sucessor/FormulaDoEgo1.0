@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { buscarFichaPublica } from '../api/fichas.js';
 import { Pagina } from '../components/Layout.jsx';
 import { FichaLeitura } from '../components/FichaLeitura.jsx';
+import { TemaArma } from '../components/TemaArma.jsx';
 
 export default function FichaPublica({ id }) {
   const [row, setRow] = useState(null);
@@ -11,6 +12,7 @@ export default function FichaPublica({ id }) {
   }, [id]);
   return (
     <Pagina larga publica>
+      <TemaArma armaId={row?.arma_id} />
       {erro ? (
         <div className="painel text-center"><h1 className="titulo-pagina mb-2">Não achei essa ficha</h1><p className="text-suave">O link pode estar errado, ou a ficha foi apagada.</p></div>
       ) : !row ? <p className="py-16 text-center text-mudo">Carregando ficha…</p> : (

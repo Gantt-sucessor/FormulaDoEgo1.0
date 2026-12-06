@@ -59,7 +59,7 @@ export function Pagina({ children, larga = false, publica = false }) {
   return (
     <>
       <Topbar publica={publica} />
-      <main className={`entra mx-auto px-3 pb-24 pt-5 sm:px-5 sm:pb-12 ${larga ? "max-w-[1800px]" : "max-w-3xl"}`}>{children}</main>
+      <main className={`entra relative z-10 mx-auto px-3 pb-24 pt-5 sm:px-5 sm:pb-12 ${larga ? "max-w-[1800px]" : "max-w-3xl"}`}>{children}</main>
     </>
   );
 }

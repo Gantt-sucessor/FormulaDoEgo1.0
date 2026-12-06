@@ -20,7 +20,7 @@
   --color-ok: #5fd39a;
 }
 
-:root { color-scheme: dark; }
+:root { color-scheme: dark; --tema-rgb: 47 98 207; }
 html { background: var(--color-fundo); }
 body {
   margin: 0;
@@ -31,13 +31,13 @@ body {
   color: var(--color-texto);
   background:
     radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1.4px) 0 0 / 9px 9px,
-    radial-gradient(ellipse 80% 40% at 50% -10%, rgba(47, 98, 207, 0.20), transparent 70%),
-    radial-gradient(ellipse 50% 30% at 100% 100%, rgba(156, 188, 255, 0.05), transparent 70%),
+    radial-gradient(ellipse 80% 40% at 50% -10%, rgb(var(--tema-rgb) / 0.20), transparent 70%),
+    radial-gradient(ellipse 50% 30% at 100% 100%, rgb(var(--tema-rgb) / 0.08), transparent 70%),
     var(--color-fundo);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
 }
-::selection { background: rgba(47, 98, 207, 0.6); color: #fff; }
+::selection { background: rgb(var(--tema-rgb) / 0.6); color: #fff; }
 button { font-family: inherit; cursor: pointer; }
 button:disabled { cursor: not-allowed; opacity: 0.45; }
 input, select, textarea { font-family: inherit; }
@@ -131,7 +131,7 @@ input, select, textarea { font-family: inherit; }
     color: var(--color-texto); transition: border-color .15s, background .15s;
   }
   button.cartao:hover:not(:disabled) { border-color: var(--color-selo); }
-  .cartao-ativo { border-color: var(--color-placar); background: rgba(156, 188, 255, 0.07); }
+  .cartao-ativo { border-color: var(--color-placar); background: color-mix(in srgb, var(--color-placar) 8%, transparent); }
   .cartao-gasto { opacity: 0.4; text-decoration: line-through; }
 
   .aba { padding: 10px 18px; font-size: 15px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-mudo); border-bottom: 2px solid transparent; background: transparent; border-top: 0; border-left: 0; border-right: 0; }
@@ -156,7 +156,7 @@ input, select, textarea { font-family: inherit; }
   .glow-selo { text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45); }
 
   /* Hexágono */
-  .hex-outline { fill: rgba(47, 98, 207, 0.06); stroke: var(--color-selo); stroke-width: 1.5; }
+  .hex-outline { fill: rgb(var(--tema-rgb) / 0.08); stroke: var(--color-selo); stroke-width: 1.5; }
   .hex-spoke { stroke: var(--color-linha-forte); stroke-width: 1; }
   .hex-node circle { fill: #000; stroke: var(--color-linha-forte); stroke-width: 1.5; }
   .hex-node.cheio circle { stroke: var(--color-placar);  }
@@ -287,3 +287,12 @@ label:has(> input[type="checkbox"]:checked), label:has(> input[type="radio"]:che
   font-size: 14px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; animation: entra .4s ease-out .3s both;
 }
 .abertura-pular:hover { border-color: var(--color-placar); color: var(--color-placar); }
+
+/* ---- Tema da arma: clarão ao trocar de arma ---- */
+.tema-clarao {
+  position: fixed; inset: 0; z-index: 20; pointer-events: none;
+  background: radial-gradient(ellipse 70% 55% at 50% 38%, rgb(var(--c) / 0.55), rgb(var(--c) / 0.12) 55%, transparent 80%);
+  animation: tema-clarao 1s ease-out both;
+}
+@keyframes tema-clarao { 0% { opacity: 0; transform: scale(.9); } 18% { opacity: 1; } 100% { opacity: 0; transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .tema-clarao { animation-duration: .01s; } }
