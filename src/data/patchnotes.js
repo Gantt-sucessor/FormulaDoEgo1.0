@@ -15,6 +15,18 @@ export const TIPOS_PATCH = {
 
 export const PATCHES = [
   {
+    id: '2026-12-06-ajustes-suplemento',
+    versao: '2.7',
+    data: '2026-12-06',
+    titulo: 'Ajustes nos patch notes e na animação do suplemento',
+    itens: [
+      { tipo: 'correcao', texto: 'A janela de patch notes abria por trás do topo do site, cortada; agora abre por cima de tudo.' },
+      { tipo: 'melhoria', texto: 'A animação da Cavalaria Inglesa agora fica na tela até você clicar em "Pular" e cobre o site inteiro.' },
+      { tipo: 'melhoria', texto: 'Primeiro quadro da animação sem moldura, com as bordas dissolvidas no fundo, para ficar mais suave.' },
+      { tipo: 'novo', texto: 'Fotos do botão e do primeiro quadro da Cavalaria Inglesa.' },
+    ],
+  },
+  {
     id: '2026-12-06-patchnotes',
     versao: '2.6',
     data: '2026-12-06',

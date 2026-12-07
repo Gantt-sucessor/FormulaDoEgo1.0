@@ -8,7 +8,7 @@ export function BotaoSuplemento({ ativo, alternar }) {
   const [aberto, setAberto] = useState(false);
   const [tocando, setTocando] = useState(false);
   const [foto, setFoto] = useState(null);
-  const { imagemBotao, quadros = [] } = SUPLEMENTO_CAVALARIA;
+  const { imagemBotao, posicaoBotao, quadros = [] } = SUPLEMENTO_CAVALARIA;
 
   // Só usa a foto se o arquivo existir (sem ela, o botão fica no fundo liso)
   useEffect(() => {
@@ -32,7 +32,7 @@ export function BotaoSuplemento({ ativo, alternar }) {
         aria-pressed={ativo}
         onClick={clicar}
         className={`suplemento-botao ${ativo ? 'suplemento-ativo' : ''}`}
-        style={foto ? { '--foto': `url("${foto}")` } : undefined}
+        style={foto ? { '--foto': `url("${foto}")`, '--foto-pos': posicaoBotao || 'center' } : undefined}
         title="Ativa as armas, habilidades modulares e regras do suplemento"
       >
         <span className="suplemento-rotulo">⚔ {SUPLEMENTO_CAVALARIA.nome}</span>

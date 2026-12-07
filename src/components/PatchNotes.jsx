@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { PATCHES, TIPOS_PATCH } from '../data/patchnotes.js';
 
 const CHAVE = 'fde-patch-visto';
@@ -32,7 +33,7 @@ export function PatchNotes() {
         {novo && <span className="absolute right-0.5 top-0.5 h-2 w-2 rounded-full bg-placar" aria-label="há novidades" />}
       </button>
 
-      {aberto && (
+      {aberto && createPortal(
         <div className="fixed inset-0 z-[150] flex items-start justify-center overflow-y-auto bg-black/75 p-3 backdrop-blur-sm sm:p-8" onClick={() => setAberto(false)}>
           <div role="dialog" aria-modal="true" aria-label="Patch notes" className="painel entra relative my-auto w-full max-w-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="mb-4 flex items-start justify-between gap-3">
@@ -68,7 +69,8 @@ export function PatchNotes() {
               ))}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );

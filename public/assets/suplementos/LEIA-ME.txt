@@ -1,6 +1,6 @@
 FOTOS DO SUPLEMENTO CAVALARIA INGLESA
 =====================================
-Coloque aqui as imagens (de preferência .jpg, que o navegador sempre busca de novo):
+Coloque aqui as imagens (JPEG de verdade: se for PNG, salve como .jpg pelo editor; só trocar a extensão não converte):
 
   cavalaria-botao.jpg   foto de fundo do botao (formato horizontal; aparece bem pequena, ~240x44).
                         Prefira imagens largas, com o assunto no centro/esquerda. Pode ser recorte de pagina do manga.

@@ -307,7 +307,7 @@ label:has(> input[type="checkbox"]:checked), label:has(> input[type="radio"]:che
   transition: border-color .15s, box-shadow .2s;
 }
 .suplemento-botao::before { /* foto (se existir) */
-  content: ''; position: absolute; inset: 0; z-index: -2; background: var(--foto, none) center / cover no-repeat;
+  content: ''; position: absolute; inset: 0; z-index: -2; background: var(--foto, none) var(--foto-pos, center) / cover no-repeat;
   filter: grayscale(.35); transition: transform .5s, filter .3s;
 }
 .suplemento-botao::after { /* véu para o texto continuar legível sobre qualquer foto */
@@ -342,3 +342,14 @@ label:has(> input[type="checkbox"]:checked), label:has(> input[type="radio"]:che
 .anim-sup-pontos i { width: 10px; height: 10px; background: var(--color-linha-forte); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .anim-sup-pontos i.on { background: #fff; }
 @media (prefers-reduced-motion: reduce) { .anim-sup, .anim-sup-quadro, .anim-sup-img, .anim-sup-flash, .anim-sup-fala { animation: none; } .anim-sup-flash { display: none; } }
+
+/* Quadro "suave": sem moldura; as bordas da imagem se dissolvem no fundo escuro */
+.anim-sup-suave { border: 0; background: transparent; box-shadow: none; overflow: visible; }
+.anim-sup-suave .anim-sup-img {
+  background: transparent;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+          mask-composite: intersect;
+}
+.anim-sup-rodape { bottom: calc(env(safe-area-inset-bottom) + 22px); pointer-events: none; }
