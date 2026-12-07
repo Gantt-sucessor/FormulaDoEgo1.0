@@ -17,6 +17,8 @@ import {
   pontosPericiaMaximos, pontosPericiaUsados, tendenciaPrincipalDe, tendenciaSecundariaDe,
 } from '../lib/ficha.js';
 import { NIVEL_MINIMO_CATALISADOR } from '../data/fluxo.js';
+import { armasDisponiveis, habilidadesModulares } from '../lib/suplementos.js';
+import { HabilidadeModular } from './HabilidadeModular.jsx';
 
 // As etapas, na ordem em que o personagem é montado. "oque" é a frase que explica o que decidir ali.
 const PASSOS = [
@@ -41,6 +43,8 @@ export function AbaPersonagem({ ficha, toast, criarFicha }) {
   const [passo, setPasso] = useState(0);
 
   const arma = ARMAS.find((a) => a.id === f.armaId);
+  const armasEscolha = armasDisponiveis(f);
+  const modulares = habilidadesModulares(arma, f);
   const otica = oticaDe(f);
   const principal = tendenciaPrincipalDe(f);
   const secundaria = tendenciaSecundariaDe(f);
@@ -134,13 +138,21 @@ export function AbaPersonagem({ ficha, toast, criarFicha }) {
     'sec-arma': () => (
       <Secao id="sec-arma" titulo="Arma">
         {oque('sec-arma')}
-        <Escolha valor={f.armaId} onChange={(v) => atualizar({ armaId: v })} opcoes={ARMAS}
-          icone={(o) => <IconeArma id={o.id} nome={o.nome} tamanho={44} />} extra={(o) => <Estrelas n={o.dificuldade} />} />
+        <Escolha valor={f.armaId} onChange={(v) => atualizar({ armaId: v })} opcoes={armasEscolha}
+          icone={(o) => <IconeArma id={o.id} nome={o.nome} tamanho={44} />} extra={(o) => <>{o.suplemento && <span className="chip">Cavalaria Inglesa</span>}<Estrelas n={o.dificuldade} /></>} />
         {arma && (
           <details className="retratil mt-4 rounded border border-linha bg-black/30 p-3">
             <summary className="cursor-pointer text-[15px] font-semibold text-placar">Ver detalhes da arma: capacidade, efeito e habilidades</summary>
             <div className="mt-3"><ArmaDetalhe arma={arma} /></div>
           </details>
+        )}
+        {modulares.length > 0 && (
+          <div className="mt-4">
+            <div className="legenda mb-2">Habilidades modulares (suplemento) · o PdE se soma ao da habilidade comum</div>
+            <div className="grid gap-3 lg:grid-cols-2">
+              {modulares.map((h) => <HabilidadeModular key={h.nome} h={h} />)}
+            </div>
+          </div>
         )}
       </Secao>
     ),

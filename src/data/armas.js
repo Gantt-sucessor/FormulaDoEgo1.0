@@ -1,6 +1,9 @@
 // Fórmula do Ego — Armas (classes), transcritas do livro (páginas 160–314).
 // Cada personagem escolhe 1 arma, fixa após a escolha. Os dados ficam divididos em 3 arquivos
 // só por tamanho; este módulo os junta mantendo a ordem e os ids originais.
+// As armas de suplementos (campo `suplemento`) também entram aqui, para que qualquer lugar do site
+// consiga achar a arma de uma ficha com ARMAS.find. Quem ESCOLHE arma filtra por suplemento ativo
+// (veja armasDisponiveis em lib/suplementos.js).
 //
 // Estrutura de cada arma:
 //   id, nome, dificuldade (1–5 ★), tema (texto de abertura do livro)
@@ -12,5 +15,6 @@
 import { ARMAS_A } from './armas-a.js';
 import { ARMAS_B } from './armas-b.js';
 import { ARMAS_C } from './armas-c.js';
+import { ARMAS_CAVALARIA } from './cavalaria.js';
 
-export const ARMAS = [...ARMAS_A, ...ARMAS_B, ...ARMAS_C];
+export const ARMAS = [...ARMAS_A, ...ARMAS_B, ...ARMAS_C, ...ARMAS_CAVALARIA];

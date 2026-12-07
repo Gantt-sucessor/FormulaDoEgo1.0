@@ -1,0 +1,39 @@
+import { useCallback } from 'react';
+import { ARMAS } from '../data/armas.js';
+import { SUPLEMENTO_CAVALARIA, HABILIDADES_MODULARES_CAVALARIA } from '../data/cavalaria.js';
+
+// Registro dos suplementos. Para criar outro no futuro, é só adicionar uma entrada aqui.
+export const SUPLEMENTOS = {
+  [SUPLEMENTO_CAVALARIA.id]: { ...SUPLEMENTO_CAVALARIA, modulares: HABILIDADES_MODULARES_CAVALARIA },
+};
+
+/** Suplementos ligados na ficha (ignora ids desconhecidos). */
+export const suplementosAtivos = (f) => (f?.suplementos || []).filter((id) => SUPLEMENTOS[id]);
+
+/** Armas que podem ser ESCOLHIDAS: as base + as dos suplementos ativos (+ a que a ficha já tem). */
+export const armasDisponiveis = (f) => {
+  const ativos = suplementosAtivos(f);
+  return ARMAS.filter((a) => !a.suplemento || ativos.includes(a.suplemento) || a.id === f?.armaId);
+};
+
+/** Habilidades modulares que a arma recebe dos suplementos ativos da ficha. */
+export const habilidadesModulares = (arma, f) => {
+  if (!arma) return [];
+  return suplementosAtivos(f).flatMap((id) => SUPLEMENTOS[id].modulares?.[arma.id] || []);
+};
+
+/** Arma + modulares ativas, na ordem em que devem aparecer. */
+export const habilidadesDaArma = (arma, f) => (arma ? [...(arma.habilidades || []), ...habilidadesModulares(arma, f)] : []);
+
+/** Liga/desliga suplementos; o estado vive na ficha (f.suplementos) e salva sozinho. */
+export function useSuplementos(ficha) {
+  const { f, atualizar } = ficha;
+  const ativos = suplementosAtivos(f);
+  const alternar = useCallback((id) => {
+    atualizar((atual) => {
+      const lista = atual.suplementos || [];
+      return { suplementos: lista.includes(id) ? lista.filter((x) => x !== id) : [...lista, id] };
+    });
+  }, [atualizar]);
+  return { ativos, ativo: (id) => ativos.includes(id), alternar };
+}

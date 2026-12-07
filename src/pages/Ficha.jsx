@@ -15,6 +15,8 @@ import { AbaFluxo } from '../components/AbaFluxo.jsx';
 import { AvisosFicha } from '../components/AvisosFicha.jsx';
 import { Fita } from '../components/Fita.jsx';
 import { TemaArma } from '../components/TemaArma.jsx';
+import { BotaoSuplemento } from '../components/BotaoSuplemento.jsx';
+import { useSuplementos } from '../lib/suplementos.js';
 
 const ABAS = [['mesa', 'Na mesa', '⚔'], ['personagem', 'Personagem', '☰'], ['fluxo', 'Talentos & Fluxo', '≋']];
 const STATUS = { nova: 'ainda não criada', pendente: 'alterações não salvas…', salvando: 'salvando…', salvo: 'salvo ✓', 'sem-nome': 'sem nome — não salvo', erro: 'erro ao salvar' };
@@ -24,6 +26,7 @@ export default function Ficha({ id }) {
   const toast = useToast();
   const { ir } = useRouter();
   const ficha = useFicha(id, usuario);
+  const sup = useSuplementos(ficha);
   const [aba, setAba] = useState(getAbaSalva);
   const [sinalFita, setSinalFita] = useState(0);
   const [temaLigado, setTemaLigado] = useState(() => { try { return localStorage.getItem('fde-tema-arma') !== 'off'; } catch { return true; } });
@@ -88,6 +91,8 @@ export default function Ficha({ id }) {
       </div>
 
       <AvisosFicha f={f} existe={existe} irPara={irPara} />
+
+      <BotaoSuplemento ativo={sup.ativo('cavalaria_inglesa')} alternar={() => sup.alternar('cavalaria_inglesa')} />
 
       {/* Abas (desktop) + recursos grudados no topo */}
       <div className="sticky top-[45px] z-20 -mx-3 border-b border-linha bg-fundo/95 px-3 backdrop-blur sm:-mx-5 sm:px-5">
