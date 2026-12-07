@@ -4,8 +4,6 @@ Coloque aqui as imagens (JPEG de verdade: se for PNG, salve como .jpg pelo edito
 
   cavalaria-botao.jpg   foto de fundo do botao (formato horizontal; aparece bem pequena, ~240x44).
                         Prefira imagens largas, com o assunto no centro/esquerda. Pode ser recorte de pagina do manga.
-  cavalaria-1.jpg       1o quadro da animacao (Fox falando da Inglaterra)
-  cavalaria-2.jpg       2o quadro da animacao (Fox falando de outra coisa)
 
 Os nomes e os textos dos baloes (quem/fala) ficam em src/data/cavalaria.js.
 Se trocar uma foto por outra com o MESMO nome, aumente o numero depois de "?v=" la no cavalaria.js.
