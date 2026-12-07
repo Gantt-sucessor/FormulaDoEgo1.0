@@ -15,6 +15,15 @@ export const TIPOS_PATCH = {
 
 export const PATCHES = [
   {
+    id: '2026-12-06-audio-suplemento',
+    versao: '2.9',
+    data: '2026-12-06',
+    titulo: 'Áudio na animação do suplemento',
+    itens: [
+      { tipo: 'novo', texto: 'A animação da Cavalaria Inglesa pode tocar um trecho de áudio. Ele respeita o botão ♪ do topo e para ao pular.' },
+    ],
+  },
+  {
     id: '2026-12-06-suplemento-por-mesa',
     versao: '2.8',
     data: '2026-12-06',

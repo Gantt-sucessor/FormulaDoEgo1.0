@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { som } from '../lib/som.js';
 
 /* ============================================================
    ANIMAÇÃO DO SUPLEMENTO — quadros de mangá em sequência (corte diagonal, zoom lento, balão de fala).
@@ -20,7 +21,7 @@ function carregar(url) {
   });
 }
 
-export function AnimacaoSuplemento({ quadros = [], aoFim }) {
+export function AnimacaoSuplemento({ quadros = [], audio, aoFim }) {
   const [lista, setLista] = useState(null);
   const [i, setI] = useState(0);
   const terminou = useRef(false);
@@ -35,6 +36,28 @@ export function AnimacaoSuplemento({ quadros = [], aoFim }) {
       if (!ok.length) encerrar(); else setLista(ok);
     });
     return () => { vivo = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Trecho de áudio (opcional): toca junto com a animação, respeita o botão ♪ do topo e para ao pular
+  useEffect(() => {
+    if (!audio?.arquivo || !som.ligado) return undefined;
+    const a = new Audio(audio.arquivo);
+    const volume = audio.volume ?? 0.9;
+    const inicio = audio.inicio || 0;
+    a.volume = volume;
+    a.loop = !!audio.repetir && !audio.fim;
+    const posicionar = () => { try { a.currentTime = inicio; } catch { /* ainda sem metadados */ } };
+    const acompanhar = () => {
+      if (!audio.fim) return;
+      const falta = audio.fim - a.currentTime;
+      if (falta <= 0) a.pause();
+      else if (falta < 0.5) a.volume = volume * (falta / 0.5); // some devagar no fim do trecho
+    };
+    a.addEventListener('loadedmetadata', posicionar);
+    a.addEventListener('timeupdate', acompanhar);
+    a.play().catch(() => { /* navegador recusou ou o arquivo não existe: segue sem som */ });
+    return () => { a.removeEventListener('loadedmetadata', posicionar); a.removeEventListener('timeupdate', acompanhar); a.pause(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

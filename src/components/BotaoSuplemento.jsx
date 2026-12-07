@@ -67,7 +67,7 @@ export function BotaoSuplemento({ ativo, alternar, bloqueio = null, avisar }) {
         </div>
       )}
 
-      {tocando && <AnimacaoSuplemento quadros={quadros} aoFim={() => setTocando(false)} />}
+      {tocando && <AnimacaoSuplemento quadros={quadros} audio={SUPLEMENTO_CAVALARIA.audio} aoFim={() => setTocando(false)} />}
     </div>
   );
 }

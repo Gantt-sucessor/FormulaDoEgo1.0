@@ -10,3 +10,8 @@ Coloque aqui as imagens (JPEG de verdade: se for PNG, salve como .jpg pelo edito
 Os nomes e os textos dos baloes (quem/fala) ficam em src/data/cavalaria.js.
 Se trocar uma foto por outra com o MESMO nome, aumente o numero depois de "?v=" la no cavalaria.js.
 Sem os arquivos, o botao fica liso e a animacao simplesmente nao aparece.
+
+AUDIO (opcional)
+  cavalaria-audio.mp3   toca junto com a animacao ao ativar o suplemento (e no botao "Ver animacao").
+  Para usar so um trecho, ajuste inicio/fim (em segundos) em src/data/cavalaria.js, no campo "audio".
+  Respeita o botao de som (♪) do topo do site. Prefira .mp3 e arquivos pequenos (ate ~1 MB).
