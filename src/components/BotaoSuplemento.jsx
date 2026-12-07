@@ -8,7 +8,8 @@ export function BotaoSuplemento({ ativo, alternar, bloqueio = null, avisar }) {
   const [aberto, setAberto] = useState(false);
   const [tocando, setTocando] = useState(false);
   const [foto, setFoto] = useState(null);
-  const { imagemBotao, posicaoBotao, quadros = [] } = SUPLEMENTO_CAVALARIA;
+  const { imagemBotao, posicaoBotao, quadros = [], video } = SUPLEMENTO_CAVALARIA;
+  const temAnimacao = quadros.length > 0 || !!video?.arquivo;
 
   // Só usa a foto se o arquivo existir (sem ela, o botão fica no fundo liso)
   useEffect(() => {
@@ -23,7 +24,7 @@ export function BotaoSuplemento({ ativo, alternar, bloqueio = null, avisar }) {
   const clicar = () => {
     // A ficha está numa mesa que não habilitou o suplemento: não deixa ligar
     if (!ativo && bloqueio) { avisar?.(bloqueio); return; }
-    if (!ativo && quadros.length) setTocando(true); // a animação toca ao ATIVAR
+    if (!ativo && temAnimacao) setTocando(true); // a animação toca ao ATIVAR
     alternar();
   };
   const travado = !ativo && !!bloqueio;
@@ -54,7 +55,7 @@ export function BotaoSuplemento({ ativo, alternar, bloqueio = null, avisar }) {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="min-w-0 flex-1 text-[14px] text-suave">{SUPLEMENTO_CAVALARIA.descricao}</p>
             <div className="flex gap-2">
-              {quadros.length > 0 && <button type="button" className="btn btn-mini btn-fantasma" onClick={() => setTocando(true)}>▶ Ver animação</button>}
+              {temAnimacao && <button type="button" className="btn btn-mini btn-fantasma" onClick={() => setTocando(true)}>▶ Ver animação</button>}
               <button type="button" className="btn btn-mini btn-fantasma" onClick={() => setAberto((v) => !v)}>{aberto ? 'Esconder regras' : 'Ver regras'}</button>
             </div>
           </div>
@@ -67,7 +68,7 @@ export function BotaoSuplemento({ ativo, alternar, bloqueio = null, avisar }) {
         </div>
       )}
 
-      {tocando && <AnimacaoSuplemento quadros={quadros} audio={SUPLEMENTO_CAVALARIA.audio} aoFim={() => setTocando(false)} />}
+      {tocando && <AnimacaoSuplemento quadros={quadros} video={SUPLEMENTO_CAVALARIA.video} aoFim={() => setTocando(false)} />}
     </div>
   );
 }

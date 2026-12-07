@@ -17,9 +17,10 @@ export const SUPLEMENTO_CAVALARIA = {
   imagemBotao: '/assets/suplementos/cavalaria-botao.jpg?v=1',
   // Qual parte da foto aparece no botão (a foto é alta e o botão é baixo): 'center X%' sobe/desce o enquadramento.
   posicaoBotao: 'center 22%',
-  // Áudio que toca junto com a animação (opcional; respeita o botão ♪ do topo e para ao clicar em "Pular").
-  // inicio/fim: em SEGUNDOS, para usar só um trecho do arquivo (fim: null = até acabar). volume: 0 a 1.
-  audio: { arquivo: '/assets/suplementos/cavalaria-audio.m4a?v=1', inicio: 280, fim: 312, volume: 0.9 },
+  // Clipe de vídeo que abre a animação, COM o som do próprio vídeo (opcional; respeita o botão ♪ do topo e para
+  // ao clicar em "Pular"). inicio/fim: em SEGUNDOS, para usar só um trecho (fim: null = até acabar). volume: 0 a 1.
+  // Depois do clipe, aparecem os quadros abaixo. Sem o arquivo, a animação começa direto nos quadros.
+  video: { arquivo: '/assets/suplementos/cavalaria-video.mp4?v=1', inicio: 280, fim: 312, volume: 0.9 },
   // Animação que toca ao ATIVAR o suplemento: um quadro de mangá por item, na ordem.
   // imagem: arquivo em public/assets/suplementos/ · suave: true tira a moldura e dissolve as bordas no fundo
   // quem/fala: balão opcional · tempo: milissegundos na tela antes de passar para o próximo quadro.

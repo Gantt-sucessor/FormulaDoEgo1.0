@@ -11,7 +11,8 @@ Os nomes e os textos dos baloes (quem/fala) ficam em src/data/cavalaria.js.
 Se trocar uma foto por outra com o MESMO nome, aumente o numero depois de "?v=" la no cavalaria.js.
 Sem os arquivos, o botao fica liso e a animacao simplesmente nao aparece.
 
-AUDIO (opcional)
-  cavalaria-audio.m4a   toca junto com a animacao ao ativar o suplemento (e no botao "Ver animacao").
-  Para usar so um trecho, ajuste inicio/fim (em segundos) em src/data/cavalaria.js, no campo "audio".
-  Respeita o botao de som (♪) do topo do site. Funciona .m4a e .mp3; prefira arquivos pequenos (ate ~1 MB: corte so o trecho).
+CLIPE DE VIDEO (opcional)
+  cavalaria-video.mp4   abre a animacao, com o som do proprio video (e no botao "Ver animacao").
+  O trecho usado (inicio/fim, em segundos) fica em src/data/cavalaria.js, no campo "video".
+  Respeita o botao de som (♪) do topo. ATENCAO: arquivos grandes pesam no site e no repositorio (GitHub avisa
+  acima de 50 MB e recusa acima de 100 MB). O ideal e cortar so o trecho e exportar em .mp4 (H.264) de poucos MB.

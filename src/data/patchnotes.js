@@ -15,6 +15,15 @@ export const TIPOS_PATCH = {
 
 export const PATCHES = [
   {
+    id: '2026-12-06-clipe-suplemento',
+    versao: '2.10',
+    data: '2026-12-06',
+    titulo: 'Clipe de vídeo na animação do suplemento',
+    itens: [
+      { tipo: 'melhoria', texto: 'A animação da Cavalaria Inglesa agora abre com um clipe de vídeo (com o som do próprio vídeo), seguido do quadro de mangá. O botão ♪ do topo silencia e "Pular" encerra tudo.' },
+    ],
+  },
+  {
     id: '2026-12-06-audio-suplemento',
     versao: '2.9',
     data: '2026-12-06',
