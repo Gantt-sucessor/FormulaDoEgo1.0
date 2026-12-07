@@ -12,6 +12,6 @@ Se trocar uma foto por outra com o MESMO nome, aumente o numero depois de "?v=" 
 Sem os arquivos, o botao fica liso e a animacao simplesmente nao aparece.
 
 AUDIO (opcional)
-  cavalaria-audio.mp3   toca junto com a animacao ao ativar o suplemento (e no botao "Ver animacao").
+  cavalaria-audio.m4a   toca junto com a animacao ao ativar o suplemento (e no botao "Ver animacao").
   Para usar so um trecho, ajuste inicio/fim (em segundos) em src/data/cavalaria.js, no campo "audio".
-  Respeita o botao de som (♪) do topo do site. Prefira .mp3 e arquivos pequenos (ate ~1 MB).
+  Respeita o botao de som (♪) do topo do site. Funciona .m4a e .mp3; prefira arquivos pequenos (ate ~1 MB: corte so o trecho).

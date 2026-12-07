@@ -19,7 +19,7 @@ export const SUPLEMENTO_CAVALARIA = {
   posicaoBotao: 'center 22%',
   // Áudio que toca junto com a animação (opcional; respeita o botão ♪ do topo e para ao clicar em "Pular").
   // inicio/fim: em SEGUNDOS, para usar só um trecho do arquivo (fim: null = até acabar). volume: 0 a 1.
-  audio: { arquivo: '/assets/suplementos/cavalaria-audio.mp3?v=1', inicio: 0, fim: null, volume: 0.9 },
+  audio: { arquivo: '/assets/suplementos/cavalaria-audio.m4a?v=1', inicio: 280, fim: 312, volume: 0.9 },
   // Animação que toca ao ATIVAR o suplemento: um quadro de mangá por item, na ordem.
   // imagem: arquivo em public/assets/suplementos/ · suave: true tira a moldura e dissolve as bordas no fundo
   // quem/fala: balão opcional · tempo: milissegundos na tela antes de passar para o próximo quadro.
