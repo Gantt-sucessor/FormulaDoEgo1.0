@@ -12,6 +12,16 @@ export const SUPLEMENTO_CAVALARIA = {
   nome: 'Cavalaria Inglesa',
   autor: 'kuromi_heart',
   descricao: '3 armas novas, habilidades modulares para outras armas e a regra de Equilíbrio (desestabilizar).',
+  // Foto de fundo do botão (opcional; sem o arquivo o botão fica liso). Veja public/assets/suplementos/LEIA-ME.txt.
+  // Se trocar a foto por outra com o MESMO nome, mude o número depois do "?v=" para o navegador buscar a nova.
+  imagemBotao: '/assets/suplementos/cavalaria-botao.jpg?v=1',
+  // Animação que toca ao ATIVAR o suplemento: um quadro de mangá por item, na ordem.
+  // imagem: arquivo em public/assets/suplementos/ · quem/fala: balão opcional · tempo: milissegundos na tela.
+  // Quadros sem imagem no lugar são ignorados; se nenhum existir, nada é exibido.
+  quadros: [
+    { imagem: '/assets/suplementos/cavalaria-1.jpg?v=1', quem: 'Fox', fala: '', tempo: 4500 }, // Fox falando da Inglaterra
+    { imagem: '/assets/suplementos/cavalaria-2.jpg?v=1', quem: 'Fox', fala: '', tempo: 4500 }, // Fox falando de outra coisa
+  ],
 };
 
 export const MECANICAS_CAVALARIA = [

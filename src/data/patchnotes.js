@@ -1,0 +1,92 @@
+// Fórmula do Ego — Patch notes (aparecem no botão "Novidades" do topo do site).
+//
+// COMO ATUALIZAR: a cada atualização publicada, adicione uma entrada NO COMEÇO da lista PATCHES.
+//   id      — único e estável (ex.: '2026-12-06-suplemento'); é ele que marca "já vi" no navegador.
+//   versao  — número exibido (ex.: '2.6')
+//   data    — 'AAAA-MM-DD'
+//   titulo  — resumo curto
+//   itens   — [{ tipo: 'novo' | 'melhoria' | 'correcao', texto: '...' }]
+
+export const TIPOS_PATCH = {
+  novo: { rotulo: 'Novo', cor: 'text-ok border-ok/50' },
+  melhoria: { rotulo: 'Melhoria', cor: 'text-placar border-placar/50' },
+  correcao: { rotulo: 'Correção', cor: 'text-laranja border-laranja/50' },
+};
+
+export const PATCHES = [
+  {
+    id: '2026-12-06-patchnotes',
+    versao: '2.6',
+    data: '2026-12-06',
+    titulo: 'Patch notes e botão do suplemento',
+    itens: [
+      { tipo: 'novo', texto: 'Botão "Novidades" no topo do site: mostra o que mudou em cada atualização e quando. Uma bolinha avisa quando há novidade que você ainda não viu.' },
+      { tipo: 'melhoria', texto: 'Botão da Cavalaria Inglesa menor, com espaço para uma foto de fundo, e sem o crédito do autor.' },
+      { tipo: 'novo', texto: 'Ao ativar o suplemento, toca uma animação em quadros de mangá (2 quadros). Dá para rever pelo painel do suplemento e pular com um clique.' },
+    ],
+  },
+  {
+    id: '2026-12-06-suplemento',
+    versao: '2.5',
+    data: '2026-12-06',
+    titulo: 'Suplemento Cavalaria Inglesa',
+    itens: [
+      { tipo: 'novo', texto: 'Suplemento Cavalaria Inglesa: 3 armas novas, habilidades modulares para outras armas e a regra de Equilíbrio (desestabilizar).' },
+      { tipo: 'novo', texto: 'Botão na ficha para ativar ou desativar o suplemento. O estado fica salvo na ficha.' },
+    ],
+  },
+  {
+    id: '2026-12-06-temas',
+    versao: '2.4',
+    data: '2026-12-06',
+    titulo: 'Temas por arma',
+    itens: [
+      { tipo: 'novo', texto: 'Indômito Mutável: peças de quebra-cabeça LUCK caindo pelo site, com explosão e clarão azul ao escolher a arma.' },
+      { tipo: 'novo', texto: 'Regente Inefável: aura de números (Fibonacci) em rosa neon girando em espiral pelo site, aparecendo e sumindo.' },
+      { tipo: 'novo', texto: 'Botão "Tema ligado/desligado" no topo da ficha. A ficha pública também usa o tema da arma.' },
+    ],
+  },
+  {
+    id: '2026-12-06-ficha',
+    versao: '2.3',
+    data: '2026-12-06',
+    titulo: 'Montagem da ficha mais clara',
+    itens: [
+      { tipo: 'novo', texto: 'Modo passo a passo para montar o personagem, com opção de ver tudo de uma vez.' },
+      { tipo: 'novo', texto: 'Painel "Seu personagem" mostrando o que já foi escolhido e o que falta.' },
+      { tipo: 'melhoria', texto: 'Arma, ótica, tendências e categoria escolhidas por cartões em vez de lista suspensa.' },
+      { tipo: 'melhoria', texto: 'Textos longos (detalhes da arma, Dom, passiva, evolução) ficam recolhidos até você abrir.' },
+      { tipo: 'melhoria', texto: 'Hexágono de atributos redimensionado, com os contadores ao lado no passo a passo.' },
+    ],
+  },
+  {
+    id: '2026-11-29-abertura',
+    versao: '2.2',
+    data: '2026-11-29',
+    titulo: 'Nova abertura e visual',
+    itens: [
+      { tipo: 'novo', texto: 'Tela de abertura com vídeo a cada carregamento, som ao clicar e botão de pular.' },
+      { tipo: 'melhoria', texto: 'Visual redesenhado: fontes Anton e Barlow, ícones novos, pulso nos contadores e paleta azul e branca.' },
+    ],
+  },
+  {
+    id: '2026-11-29-categorias',
+    versao: '2.1',
+    data: '2026-11-29',
+    titulo: 'Correção de Gênio e Aprendiz',
+    itens: [
+      { tipo: 'correcao', texto: 'A evolução de Gênio e Aprendiz estava trocada; agora está certa.' },
+      { tipo: 'novo', texto: '+1 ótica no nível 2 do Aprendiz.' },
+    ],
+  },
+  {
+    id: '2026-10-19-revisao',
+    versao: '2.0',
+    data: '2026-10-19',
+    titulo: 'Revisão geral contra o livro',
+    itens: [
+      { tipo: 'correcao', texto: 'Revisão de evolução de Gênio/Aprendiz, óticas, talentos, jogadas, iniciativa, DdC/DdP e glossário conforme o livro.' },
+      { tipo: 'melhoria', texto: 'Goleiro bot: todos os atributos e perícias editáveis; pênalti com dados iguais (Potência do chutador), como no livro.' },
+    ],
+  },
+];

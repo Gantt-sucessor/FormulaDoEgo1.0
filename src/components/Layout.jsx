@@ -2,6 +2,7 @@ import { Link, useRouter } from '../lib/router.jsx';
 import { useEffect, useState } from 'react';
 import { useAuth } from '../lib/auth.jsx';
 import { som } from '../lib/som.js';
+import { PatchNotes } from './PatchNotes.jsx';
 
 export function Logo() {
   return (
@@ -40,12 +41,13 @@ export function Topbar({ publica = false }) {
       <div className="mx-auto flex max-w-[1800px] flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 py-2 sm:flex-nowrap sm:px-5 sm:py-2.5">
         <Logo />
         {publica ? (
-          <span className="flex items-center gap-2 text-[13px] text-mudo">somente leitura <BotaoSom /></span>
+          <span className="flex items-center gap-2 text-[13px] text-mudo">somente leitura <PatchNotes /> <BotaoSom /></span>
         ) : (
           <nav className="-mx-2.5 flex w-full items-center justify-between sm:mx-0 sm:w-auto sm:justify-start">
             <NavLink para="/fichas">Fichas</NavLink>
             <NavLink para="/sala">Sala</NavLink>
             <NavLink para="/mestre">Mestre</NavLink>
+            <PatchNotes />
             <BotaoSom />
             {usuario && <button type="button" className="px-2.5 py-1.5 text-[13px] font-semibold uppercase tracking-[0.16em] text-mudo hover:text-perigo" onClick={async () => { await sair(); ir('/'); }}>Sair</button>}
           </nav>

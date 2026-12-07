@@ -1,39 +1,63 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { SUPLEMENTO_CAVALARIA, MECANICAS_CAVALARIA } from '../data/cavalaria.js';
+import { AnimacaoSuplemento } from './AnimacaoSuplemento.jsx';
 
-// Botão-banner ativável do suplemento + painel com as regras novas quando ligado.
+// Botão compacto do suplemento (com foto de fundo opcional) + painel com as regras novas quando ligado.
+// A foto e os quadros da animação são configurados em data/cavalaria.js (imagemBotao, quadros).
 export function BotaoSuplemento({ ativo, alternar }) {
   const [aberto, setAberto] = useState(false);
+  const [tocando, setTocando] = useState(false);
+  const [foto, setFoto] = useState(null);
+  const { imagemBotao, quadros = [] } = SUPLEMENTO_CAVALARIA;
+
+  // Só usa a foto se o arquivo existir (sem ela, o botão fica no fundo liso)
+  useEffect(() => {
+    if (!imagemBotao) return undefined;
+    const img = new Image();
+    img.onload = () => setFoto(imagemBotao);
+    img.onerror = () => setFoto(null);
+    img.src = imagemBotao;
+    return () => { img.onload = null; img.onerror = null; };
+  }, [imagemBotao]);
+
+  const clicar = () => {
+    if (!ativo && quadros.length) setTocando(true); // a animação toca ao ATIVAR
+    alternar();
+  };
+
   return (
     <div className="mb-3">
       <button
         type="button"
         aria-pressed={ativo}
-        onClick={alternar}
-        className={`btn w-full justify-between ${ativo ? '' : 'btn-fantasma'}`}
+        onClick={clicar}
+        className={`suplemento-botao ${ativo ? 'suplemento-ativo' : ''}`}
+        style={foto ? { '--foto': `url("${foto}")` } : undefined}
         title="Ativa as armas, habilidades modulares e regras do suplemento"
       >
-        <span>⚔ {SUPLEMENTO_CAVALARIA.nome}</span>
-        <span className="text-[12px] uppercase tracking-[0.12em]">{ativo ? 'ativado' : 'desativado'}</span>
+        <span className="suplemento-rotulo">⚔ {SUPLEMENTO_CAVALARIA.nome}</span>
+        <span className="suplemento-estado">{ativo ? 'ativado' : 'ativar'}</span>
       </button>
 
       {ativo && (
-        <div className="painel mt-2">
-          <div className="flex items-center justify-between gap-2">
-            <div>
-              <div className="legenda">Suplemento ativo · por {SUPLEMENTO_CAVALARIA.autor}</div>
-              <p className="text-[13px] text-suave">{SUPLEMENTO_CAVALARIA.descricao}</p>
+        <div className="painel mt-2 p-3!">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="min-w-0 flex-1 text-[14px] text-suave">{SUPLEMENTO_CAVALARIA.descricao}</p>
+            <div className="flex gap-2">
+              {quadros.length > 0 && <button type="button" className="btn btn-mini btn-fantasma" onClick={() => setTocando(true)}>▶ Ver animação</button>}
+              <button type="button" className="btn btn-mini btn-fantasma" onClick={() => setAberto((v) => !v)}>{aberto ? 'Esconder regras' : 'Ver regras'}</button>
             </div>
-            <button type="button" className="btn btn-mini btn-fantasma" onClick={() => setAberto((v) => !v)}>{aberto ? 'Esconder regras' : 'Ver regras'}</button>
           </div>
           {aberto && MECANICAS_CAVALARIA.map((m) => (
             <div key={m.id} className="mt-3">
               <h3 className="titulo-pagina !text-[16px]">{m.nome}</h3>
-              {m.texto.map((p, i) => <p key={i} className="mt-1 text-[13px] text-suave">{p}</p>)}
+              {m.texto.map((p, i) => <p key={i} className="mt-1 text-[14px] text-suave">{p}</p>)}
             </div>
           ))}
         </div>
       )}
+
+      {tocando && <AnimacaoSuplemento quadros={quadros} aoFim={() => setTocando(false)} />}
     </div>
   );
 }
