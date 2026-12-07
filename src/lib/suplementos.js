@@ -10,6 +10,17 @@ export const SUPLEMENTOS = {
 /** Suplementos ligados na ficha (ignora ids desconhecidos). */
 export const suplementosAtivos = (f) => (f?.suplementos || []).filter((id) => SUPLEMENTOS[id]);
 
+/** Suplementos que a mesa habilitou (ignora ids desconhecidos). */
+export const suplementosDaCampanha = (campanha) => (campanha?.suplementos || []).filter((id) => SUPLEMENTOS[id]);
+
+/** A mesa habilitou esse suplemento? (Ficha sem mesa não tem restrição.) */
+export const campanhaPermite = (campanha, id) => !campanha || (campanha.suplementos || []).includes(id);
+
+/** Suplementos que a ficha usa e a mesa NÃO habilitou. Sem mesa, nada falta. */
+export const suplementosFaltando = (usados, campanha) => (campanha ? (usados || []).filter((id) => SUPLEMENTOS[id] && !campanhaPermite(campanha, id)) : []);
+
+export const nomeSuplemento = (id) => SUPLEMENTOS[id]?.nome || id;
+
 /** Armas que podem ser ESCOLHIDAS: as base + as dos suplementos ativos (+ a que a ficha já tem). */
 export const armasDisponiveis = (f) => {
   const ativos = suplementosAtivos(f);

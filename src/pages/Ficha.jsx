@@ -16,7 +16,7 @@ import { AvisosFicha } from '../components/AvisosFicha.jsx';
 import { Fita } from '../components/Fita.jsx';
 import { TemaArma } from '../components/TemaArma.jsx';
 import { BotaoSuplemento } from '../components/BotaoSuplemento.jsx';
-import { useSuplementos } from '../lib/suplementos.js';
+import { useSuplementos, campanhaPermite } from '../lib/suplementos.js';
 
 const ABAS = [['mesa', 'Na mesa', '⚔'], ['personagem', 'Personagem', '☰'], ['fluxo', 'Talentos & Fluxo', '≋']];
 const STATUS = { nova: 'ainda não criada', pendente: 'alterações não salvas…', salvando: 'salvando…', salvo: 'salvo ✓', 'sem-nome': 'sem nome — não salvo', erro: 'erro ao salvar' };
@@ -92,7 +92,12 @@ export default function Ficha({ id }) {
 
       <AvisosFicha f={f} existe={existe} irPara={irPara} />
 
-      <BotaoSuplemento ativo={sup.ativo('cavalaria_inglesa')} alternar={() => sup.alternar('cavalaria_inglesa')} />
+      <BotaoSuplemento
+        ativo={sup.ativo('cavalaria_inglesa')}
+        alternar={() => sup.alternar('cavalaria_inglesa')}
+        bloqueio={campanhaPermite(campanha, 'cavalaria_inglesa') ? null : `A mesa "${campanha.nome}" não habilitou a Cavalaria Inglesa.`}
+        avisar={(m) => toast(`${m} Peça ao mestre para ativá-la no painel da campanha.`, 'erro')}
+      />
 
       {/* Abas (desktop) + recursos grudados no topo */}
       <div className="sticky top-[45px] z-20 -mx-3 border-b border-linha bg-fundo/95 px-3 backdrop-blur sm:-mx-5 sm:px-5">

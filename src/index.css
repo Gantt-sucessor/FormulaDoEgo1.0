@@ -353,3 +353,7 @@ label:has(> input[type="checkbox"]:checked), label:has(> input[type="radio"]:che
           mask-composite: intersect;
 }
 .anim-sup-rodape { bottom: calc(env(safe-area-inset-bottom) + 22px); pointer-events: none; }
+
+.suplemento-travado { cursor: not-allowed; opacity: .6; }
+.suplemento-travado:hover { border-color: var(--color-linha-forte); }
+.suplemento-travado:hover::before { transform: none; }

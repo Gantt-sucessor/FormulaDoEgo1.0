@@ -55,3 +55,10 @@ export async function buscarHistoricoRolagens(campanhaId, limite = 40) {
   if (error) throw error;
   return data;
 }
+
+/** Define quais suplementos a mesa habilita (ids). O banco recusa tirar um que ainda há ficha usando. */
+export async function definirSuplementosCampanha(campanhaId, suplementos) {
+  const { data, error } = await supabase.from('campanhas').update({ suplementos }).eq('id', campanhaId).select().single();
+  if (error) throw error;
+  return data;
+}

@@ -5,6 +5,7 @@ import { Link, useRouter } from '../lib/router.jsx';
 import { Pagina } from '../components/Layout.jsx';
 import { PainelAoVivo } from '../components/PainelAoVivo.jsx';
 import { entrarNaCampanha } from '../api/campanhas.js';
+import { nomeSuplemento, suplementosDaCampanha } from '../lib/suplementos.js';
 import { getUltimoCodigoSalvo, setUltimoCodigoSalvo } from '../lib/local.js';
 
 /** Sala compartilhada: todo mundo vê as fichas e as rolagens, em tempo real. */
@@ -44,6 +45,9 @@ export default function Sala({ codigo }) {
         <div>
           <div className="legenda">Sala aberta</div>
           <h1 className="titulo-pagina">{campanha.nome}</h1>
+          {suplementosDaCampanha(campanha).length > 0 && (
+            <div className="mt-1 flex flex-wrap gap-1.5">{suplementosDaCampanha(campanha).map((id) => <span key={id} className="chip">⚔ {nomeSuplemento(id)}</span>)}</div>
+          )}
         </div>
         <div className="flex items-center gap-3">
           <div className="text-right"><div className="legenda">Código</div><div className="text-xl font-bold tracking-[0.3em] text-placar">{campanha.codigo}</div></div>

@@ -23,7 +23,8 @@ export const SUPLEMENTO_CAVALARIA = {
   // Quadros sem imagem no lugar são ignorados; se nenhum existir, nada é exibido.
   quadros: [
     { imagem: '/assets/suplementos/cavalaria-1.jpg?v=2', suave: true, quem: '', fala: '', tempo: 4500 }, // Fox falando da Inglaterra
-    { imagem: '/assets/suplementos/cavalaria-2.jpg?v=1', quem: 'Fox', fala: '', tempo: 4500 }, // Fox falando de outra coisa
+    // Para um 2º quadro: coloque cavalaria-2.jpg na pasta e descomente.
+    // { imagem: '/assets/suplementos/cavalaria-2.jpg?v=1', suave: true, quem: '', fala: '', tempo: 4500 },
   ],
 };
 

@@ -4,7 +4,7 @@ import { AnimacaoSuplemento } from './AnimacaoSuplemento.jsx';
 
 // Botão compacto do suplemento (com foto de fundo opcional) + painel com as regras novas quando ligado.
 // A foto e os quadros da animação são configurados em data/cavalaria.js (imagemBotao, quadros).
-export function BotaoSuplemento({ ativo, alternar }) {
+export function BotaoSuplemento({ ativo, alternar, bloqueio = null, avisar }) {
   const [aberto, setAberto] = useState(false);
   const [tocando, setTocando] = useState(false);
   const [foto, setFoto] = useState(null);
@@ -21,24 +21,34 @@ export function BotaoSuplemento({ ativo, alternar }) {
   }, [imagemBotao]);
 
   const clicar = () => {
+    // A ficha está numa mesa que não habilitou o suplemento: não deixa ligar
+    if (!ativo && bloqueio) { avisar?.(bloqueio); return; }
     if (!ativo && quadros.length) setTocando(true); // a animação toca ao ATIVAR
     alternar();
   };
+  const travado = !ativo && !!bloqueio;
 
   return (
     <div className="mb-3">
       <button
         type="button"
         aria-pressed={ativo}
+        aria-disabled={travado || undefined}
         onClick={clicar}
-        className={`suplemento-botao ${ativo ? 'suplemento-ativo' : ''}`}
+        className={`suplemento-botao ${ativo ? 'suplemento-ativo' : ''} ${travado ? 'suplemento-travado' : ''}`}
         style={foto ? { '--foto': `url("${foto}")`, '--foto-pos': posicaoBotao || 'center' } : undefined}
-        title="Ativa as armas, habilidades modulares e regras do suplemento"
+        title={travado ? bloqueio : 'Ativa as armas, habilidades modulares e regras do suplemento'}
       >
         <span className="suplemento-rotulo">⚔ {SUPLEMENTO_CAVALARIA.nome}</span>
-        <span className="suplemento-estado">{ativo ? 'ativado' : 'ativar'}</span>
+        <span className="suplemento-estado">{ativo ? 'ativado' : travado ? '🔒 bloqueado na mesa' : 'ativar'}</span>
       </button>
 
+      {travado && <p className="mt-1 text-[13px] text-mudo">{bloqueio}</p>}
+      {ativo && bloqueio && (
+        <p role="alert" className="mt-2 rounded border border-laranja/60 bg-laranja/5 p-2 text-[14px] text-laranja">
+          ⚠ {bloqueio} Enquanto isso, esta ficha não pode ficar nessa mesa: desative o suplemento aqui ou peça ao mestre para habilitá-lo.
+        </p>
+      )}
       {ativo && (
         <div className="painel mt-2 p-3!">
           <div className="flex flex-wrap items-center justify-between gap-2">

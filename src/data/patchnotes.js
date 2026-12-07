@@ -15,6 +15,18 @@ export const TIPOS_PATCH = {
 
 export const PATCHES = [
   {
+    id: '2026-12-06-suplemento-por-mesa',
+    versao: '2.8',
+    data: '2026-12-06',
+    titulo: 'Suplementos por mesa',
+    itens: [
+      { tipo: 'novo', texto: 'O mestre escolhe, no painel da campanha, quais suplementos valem na mesa (ex.: Cavalaria Inglesa).' },
+      { tipo: 'novo', texto: 'Ficha com um suplemento ativo só entra em mesa que o habilitou. Em mesa sem o suplemento, o botão da ficha fica bloqueado.' },
+      { tipo: 'melhoria', texto: 'O mestre não consegue tirar da mesa um suplemento que ainda tem ficha usando; o site mostra quais fichas.' },
+      { tipo: 'melhoria', texto: 'A animação do suplemento mostra por enquanto só o primeiro quadro.' },
+    ],
+  },
+  {
     id: '2026-12-06-ajustes-suplemento',
     versao: '2.7',
     data: '2026-12-06',

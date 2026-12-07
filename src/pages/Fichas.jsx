@@ -7,6 +7,7 @@ import { ListaFichas } from '../components/ListaFichas.jsx';
 import { Confirmar } from '../components/ui.jsx';
 import { apagarFicha, listarTodasFichasDoJogador, vincularFichaACampanha } from '../api/fichas.js';
 import { criarCampanha, entrarNaCampanha } from '../api/campanhas.js';
+import { nomeSuplemento, suplementosDaCampanha, suplementosFaltando } from '../lib/suplementos.js';
 import { getNomeSalvo, getUltimoCodigoSalvo, setNomeSalvo, setUltimoCodigoSalvo } from '../lib/local.js';
 
 export default function Fichas() {
@@ -57,6 +58,10 @@ export default function Fichas() {
     try { await apagarFicha(f.id); toast('Ficha apagada.'); carregar(); } catch (e) { toast(e.message, 'erro'); }
   };
   const adicionar = async (f) => {
+    const faltando = suplementosFaltando(f.suplementos, campanha);
+    if (faltando.length) {
+      return toast(`A ficha "${f.nome_personagem}" usa ${faltando.map(nomeSuplemento).join(', ')}, que a campanha "${campanha.nome}" não habilitou. Peça ao mestre para ativar, ou desative o suplemento na ficha.`, 'erro');
+    }
     try { await vincularFichaACampanha(f.id, campanha.id); toast('Ficha adicionada à campanha!'); carregar(); } catch (e) { toast(e.message, 'erro'); }
   };
 
@@ -71,6 +76,7 @@ export default function Fichas() {
         <div className="painel painel-neon mb-4 flex flex-wrap items-center justify-between gap-3">
           <div><div className="legenda">Código da sala</div><div className="text-2xl font-bold tracking-[0.3em] text-placar glow-placar">{campanha.codigo}</div></div>
           <div className="flex gap-2">
+            {suplementosDaCampanha(campanha).map((id) => <span key={id} className="chip self-center">⚔ {nomeSuplemento(id)}</span>)}
             <Link para={`/sala/${campanha.codigo}`} className="btn">Abrir sala ao vivo</Link>
             <Link para={`/ficha/nova?codigo=${campanha.codigo}`} className="btn btn-primario">Nova ficha aqui</Link>
           </div>

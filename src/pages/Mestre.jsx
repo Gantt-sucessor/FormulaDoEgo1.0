@@ -5,10 +5,56 @@ import { Link, useRouter } from '../lib/router.jsx';
 import { Pagina } from '../components/Layout.jsx';
 import { PainelAoVivo } from '../components/PainelAoVivo.jsx';
 import { Confirmar } from '../components/ui.jsx';
-import { apagarCampanha, criarCampanha, entrarNaCampanha, listarCampanhasDoMestre } from '../api/campanhas.js';
+import { apagarCampanha, buscarFichasDaCampanha, criarCampanha, definirSuplementosCampanha, entrarNaCampanha, listarCampanhasDoMestre } from '../api/campanhas.js';
+import { SUPLEMENTOS } from '../lib/suplementos.js';
 import { getNomeSalvo, setNomeSalvo } from '../lib/local.js';
 
+/** O mestre escolhe quais suplementos valem na mesa. Fichas com suplemento só entram em mesas que o habilitam. */
+function SuplementosDaMesa({ campanha, aoMudar }) {
+  const toast = useToast();
+  const [ocupado, setOcupado] = useState(false);
+  const ativos = campanha.suplementos || [];
+
+  const alternar = async (s) => {
+    const ligar = !ativos.includes(s.id);
+    setOcupado(true);
+    try {
+      if (!ligar) {
+        const fichas = await buscarFichasDaCampanha(campanha.id);
+        const usam = fichas.filter((f) => (f.suplementos || []).includes(s.id));
+        if (usam.length) {
+          toast(`Não dá para desativar ${s.nome}: ${usam.map((f) => f.nome_personagem).join(', ')} usa. Peça para desativarem o suplemento na ficha primeiro.`, 'erro');
+          return;
+        }
+      }
+      aoMudar(await definirSuplementosCampanha(campanha.id, ligar ? [...ativos, s.id] : ativos.filter((x) => x !== s.id)));
+      toast(ligar ? `${s.nome} habilitado nesta mesa.` : `${s.nome} desabilitado nesta mesa.`);
+    } catch (e) {
+      toast(/suplementos/i.test(e.message || '') && /column|coluna/i.test(e.message || '') ? 'O banco ainda não tem a coluna de suplementos: rode supabase/migracao-suplementos.sql no Supabase.' : e.message, 'erro');
+    } finally { setOcupado(false); }
+  };
+
+  return (
+    <section className="painel mb-4 !p-3">
+      <div className="legenda mb-2">Suplementos desta mesa</div>
+      <p className="mb-2 text-[14px] text-suave">Fichas que usam um suplemento só podem entrar na mesa se você o habilitar aqui.</p>
+      <div className="flex flex-wrap gap-2">
+        {Object.values(SUPLEMENTOS).map((s) => {
+          const on = ativos.includes(s.id);
+          return (
+            <button key={s.id} type="button" disabled={ocupado} aria-pressed={on} onClick={() => alternar(s)} className={`suplemento-botao ${on ? 'suplemento-ativo' : ''}`}>
+              <span className="suplemento-rotulo">⚔ {s.nome}</span>
+              <span className="suplemento-estado">{on ? 'habilitado' : 'desabilitado'}</span>
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 function Painel({ codigo }) {
+  const { usuario } = useAuth();
   const toast = useToast();
   const { ir } = useRouter();
   const [campanha, setCampanha] = useState(null);
@@ -34,6 +80,7 @@ function Painel({ codigo }) {
           <button type="button" className="btn btn-mini btn-perigo" onClick={apagar}>Apagar campanha</button>
         </div>
       </div>
+      {campanha.criador_id && campanha.criador_id === usuario?.id && <SuplementosDaMesa campanha={campanha} aoMudar={setCampanha} />}
       <PainelAoVivo campanha={campanha} mestre />
     </Pagina>
   );
