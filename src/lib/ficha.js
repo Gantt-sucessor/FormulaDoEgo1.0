@@ -148,7 +148,7 @@ export function limiteHabilidadesCategoria(f) {
 
 export function pontosPericiaMaximos(f) {
   let total = 10;
-  [3, 6, 7].forEach((n) => { if (f.nivel >= n) total += 1; });
+  [2, 3, 6, 7].forEach((n) => { if (f.nivel >= n) total += 1; }); // livro: níveis 2, 3, 6 e 7 dão +1 ponto de perícia
   const cat = categoriaDe(f);
   if (cat) {
     const nc = nivelCategoria(f.nivel);

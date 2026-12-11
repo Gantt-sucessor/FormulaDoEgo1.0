@@ -49,10 +49,9 @@ export const ATRIBUTOS = [
   },
 ];
 
-// Tamanho da zona dourada de acordo com o valor final de Ego
+// Tamanho da zona dourada de acordo com o valor final de Ego (livro: -1/+0/+1/+2 = 1x1, +3 = 2x2, +4 = 3x3)
 export function tamanhoZonaDourada(valorEgo) {
   if (valorEgo >= 4) return '3x3';
   if (valorEgo === 3) return '2x2';
-  if (valorEgo >= 1) return '1x1';
-  return null; // Ego 0 ou -1 não libera zona dourada
+  return '1x1';
 }
