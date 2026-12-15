@@ -14,22 +14,44 @@ function rotuloPericiaComposta(j) {
   return `${j.pericias_compostas.map((id) => PERICIAS.find((p) => p.id === id)?.nome || id).join(' + ')} ÷ ${j.divisor}`;
 }
 
-export function Jogadas({ f, rolar, atualizar, toast, existe, abrirFita }) {
+const rotuloPericia = (j) => (j.pericias_compostas
+  ? rotuloPericiaComposta(j)
+  : (PERICIAS.find((p) => p.id === j.pericia)?.nome || '—'));
+
+/** Jogadas sem teste: aplicam um efeito na ficha e/ou registram no histórico da sala. */
+function previaEfeito(f, j) {
+  const per = f.pericias || {};
+  if (j.efeito === 'investida') return `avança ${(per.agilidade || 0) + 1} m`;
+  if (j.efeito === 'descansar') return `−${1 + Math.ceil((per.constancia || 0) / 2)} PdE`;
+  if (j.efeito === 'levantar_bola') return '−3 fôlegos';
+  if (j.efeito === 'pedir_passe') return 'pede a bola';
+  return null;
+}
+
+export function Jogadas({ f, rolar, atualizar, toast, existe, abrirFita, registrar }) {
   const [vant, setVant] = useState(0);
   const [desv, setDesv] = useState(0);
   const [bonus, setBonus] = useState(0);
   const [escolhendo, setEscolhendo] = useState(null);
+  const [justaDeMetal, setJustaDeMetal] = useState(false);
   const [livreAtr, setLivreAtr] = useState('potencia');
   const [livrePer, setLivrePer] = useState('');
   const [livreNome, setLivreNome] = useState('');
 
-  const executar = async (args, jogada = null) => {
+  // `extra` soma vantagens/desvantagens/bônus/notas da própria jogada (ex.: cabeceio ofensivo = 1 desvantagem).
+  const executar = async (args, jogada = null, extra = {}) => {
     const auto = jogada ? modsParaJogada(f.efeitos, jogada) : null;
+    const notas = [
+      ...(auto?.fontes.map((x) => `${x.fonte}: ${x.texto}`) || []),
+      ...(extra.notas || []),
+    ];
     try {
       const resultado = await rolar({
         ...args,
-        vantagens: vant + (auto?.vantagens || 0), desvantagens: desv + (auto?.desvantagens || 0), bonus: bonus + (auto?.bonus || 0),
-        notas: auto?.fontes.map((x) => `${x.fonte}: ${x.texto}`),
+        vantagens: vant + (auto?.vantagens || 0) + (extra.vantagens || 0),
+        desvantagens: desv + (auto?.desvantagens || 0) + (extra.desvantagens || 0),
+        bonus: bonus + (auto?.bonus || 0) + (extra.bonus || 0),
+        notas: notas.length ? notas : null,
       });
       if (auto?.consumir.length) atualizar((atual) => ({ efeitos: consumirEfeitos(atual.efeitos, auto.consumir) }));
       som.rolagem(resultado);
@@ -40,7 +62,75 @@ export function Jogadas({ f, rolar, atualizar, toast, existe, abrirFita }) {
     }
   };
 
+  const avisar = (nome, texto) => {
+    if (registrar) registrar(nome, texto);
+    toast(texto);
+    abrirFita();
+  };
+
+  const acionarEfeito = (j) => {
+    const per = f.pericias || {};
+    if (j.efeito === 'investida') {
+      const m = (per.agilidade || 0) + 1;
+      avisar('Investida', `Avançou ${m} m em qualquer direção (Agilidade ${per.agilidade || 0} + 1).`);
+    } else if (j.efeito === 'pedir_passe') {
+      avisar('Pedir passe', 'Pediu a bola: o aliado com a posse pode passar para você gastando 1 reação.');
+    } else if (j.efeito === 'descansar') {
+      const n = 1 + Math.ceil((per.constancia || 0) / 2);
+      const tirou = Math.min(n, f.pde || 0);
+      atualizar((atual) => ({ pde: Math.max(0, (atual.pde || 0) - n) }));
+      avisar('Descansar', `Retirou ${tirou} PdE (1 + Constância ${per.constancia || 0} ÷ 2, arredondado para cima = ${n}).`);
+    }
+  };
+
+  const levantarBola = (j) => {
+    if ((f.folego || 0) < j.custoFolego) { toast(`Fôlegos insuficientes (precisa de ${j.custoFolego}).`, 'erro'); return; }
+    atualizar((atual) => ({ folego: Math.max(0, (atual.folego || 0) - j.custoFolego) }));
+    avisar('Levantar bola', `Gastou ${j.custoFolego} fôlegos: joga a bola 1 m, avança até ela e faz voleio, cabeceio ou domínio sem receber passe. Se a interceptarem, teste de Especialização.`);
+    setEscolhendo(null);
+  };
+
+  const usarVariante = (j, v) => {
+    const ignoraMaluses = j.id === 'cabeceio' && justaDeMetal;
+    const jog = { ...j, ...v, id: j.id, nome: j.nome };
+    const notas = [v.nota];
+    if (ignoraMaluses) notas.push('Justa de metal: ignora a desvantagem e o −3 naturais do cabeceio.');
+    if (j.id === 'devorar') {
+      const turnos = Math.max(0, (f.atributos?.ego || 0) * 2);
+      notas.push(`Se ganhar: você recebe ego alto e o alvo ego ferido por ${turnos} turnos. Se falhar: você fica com ego ferido por ${turnos} turnos.`);
+    }
+    if (v.ganhaPde) {
+      atualizar((atual) => ({ pde: (atual.pde || 0) + v.ganhaPde }));
+      notas.push(`+${v.ganhaPde} PdE aplicado na ficha.`);
+    }
+    setEscolhendo(null);
+    return executar({
+      nomeJogada: `${j.nome} — ${v.nome.toLowerCase()}`,
+      valorAtributo: f.atributos?.[v.atributo] || 0,
+      valorPericia: valorPericiaDaJogada(f, jog),
+      atributoNome: nomeAtributo(v.atributo),
+      periciaNome: rotuloPericia(jog),
+    }, jog, {
+      desvantagens: ignoraMaluses ? 0 : (v.desvantagens || 0),
+      bonus: ignoraMaluses ? 0 : (v.bonus || 0),
+      notas,
+    });
+  };
+
+  const testeEspecializacao = (j) => {
+    setEscolhendo(null);
+    return executar({
+      nomeJogada: 'Levantar bola — bola interceptada',
+      valorAtributo: f.atributos?.potencia || 0,
+      valorPericia: f.pericias?.especializacao || 0,
+      atributoNome: nomeAtributo('potencia'),
+      periciaNome: 'Especialização',
+    }, j, { notas: ['Teste de Especialização contra quem interceptou a bola levantada.'] });
+  };
+
   const clicar = (j) => {
+    if (j.efeito === 'levantar_bola' || j.variantes) return setEscolhendo(j.id);
+    if (j.efeito) return acionarEfeito(j);
     const def = PERICIAS.find((p) => p.id === j.pericia);
     const vp = valorPericiaDaJogada(f, j);
     if (def) return executar({ nomeJogada: j.nome, valorAtributo: f.atributos[def.atributo] || 0, valorPericia: vp, atributoNome: nomeAtributo(def.atributo), periciaNome: def.nome }, j);
@@ -80,8 +170,41 @@ export function Jogadas({ f, rolar, atualizar, toast, existe, abrirFita }) {
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
             {lista.map((j) => {
               const def = PERICIAS.find((p) => p.id === j.pericia);
-              const rolavel = !!def || !!j.pericias_compostas;
-              if (escolhendo === j.id) {
+              const rolavel = !!def || !!j.pericias_compostas || !!j.variantes || !!j.efeito;
+
+              if (escolhendo === j.id && j.variantes) {
+                return (
+                  <div key={j.id} className="cartao cartao-ativo sm:col-span-2">
+                    <div className="mb-1 text-[14px] font-semibold">{j.nome} — escolha a forma:</div>
+                    <div className="flex flex-wrap gap-1">
+                      {j.variantes.map((v) => (
+                        <button key={v.id} type="button" className="btn btn-mini" onClick={() => usarVariante(j, v)}>{v.nome}</button>
+                      ))}
+                      <button type="button" className="btn btn-mini btn-fantasma" onClick={() => setEscolhendo(null)}>cancelar</button>
+                    </div>
+                    {j.id === 'cabeceio' && f.armaId === 'ferroso_denodado' && (
+                      <label className="mt-2 flex items-center gap-2 text-[13px] text-suave">
+                        <input type="checkbox" checked={justaDeMetal} onChange={(e) => setJustaDeMetal(e.target.checked)} />
+                        Justa de metal ativa (ignora a desvantagem e o −3 naturais)
+                      </label>
+                    )}
+                    <div className="mt-1 text-[12px] text-mudo">Atributo: {j.id === 'cabeceio' ? 'Destreza' : 'Ego'}</div>
+                  </div>
+                );
+              }
+              if (escolhendo === j.id && j.efeito === 'levantar_bola') {
+                return (
+                  <div key={j.id} className="cartao cartao-ativo sm:col-span-2">
+                    <div className="mb-1 text-[14px] font-semibold">{j.nome}:</div>
+                    <div className="flex flex-wrap gap-1">
+                      <button type="button" className="btn btn-mini" onClick={() => levantarBola(j)}>Levantar (−{j.custoFolego} fôlegos)</button>
+                      <button type="button" className="btn btn-mini" onClick={() => testeEspecializacao(j)}>Bola interceptada: Especialização</button>
+                      <button type="button" className="btn btn-mini btn-fantasma" onClick={() => setEscolhendo(null)}>cancelar</button>
+                    </div>
+                  </div>
+                );
+              }
+              if (escolhendo === j.id && j.atributo_opcoes) {
                 return (
                   <div key={j.id} className="cartao cartao-ativo">
                     <div className="mb-1 text-[14px] font-semibold">{j.nome} — atributo:</div>
@@ -96,8 +219,14 @@ export function Jogadas({ f, rolar, atualizar, toast, existe, abrirFita }) {
                   </div>
                 );
               }
-              const auto = rolavel ? modsParaJogada(f.efeitos, j) : null;
+              const auto = rolavel && !j.efeito ? modsParaJogada(f.efeitos, j) : null;
               const temAuto = auto && (auto.vantagens || auto.desvantagens || auto.bonus);
+              const previa = j.efeito ? previaEfeito(f, j) : null;
+              const subtitulo = def ? def.nome
+                : j.pericias_compostas ? rotuloPericiaComposta(j)
+                : j.variantes ? j.variantes.map((v) => v.nome).join(' · ')
+                : j.efeito ? (previa ? `sem teste · ${previa}` : 'sem teste')
+                : '—';
               return (
                 <button key={j.id} type="button" className={`cartao ${temAuto ? 'cartao-ativo' : ''}`} disabled={!rolavel || !existe} onClick={() => clicar(j)} title={j.anormalidade}>
                   <div className="text-[15px] font-semibold">{j.nome}</div>
@@ -106,7 +235,7 @@ export function Jogadas({ f, rolar, atualizar, toast, existe, abrirFita }) {
                       ⚡ {[auto.vantagens && `${auto.vantagens} vant.`, auto.desvantagens && `${auto.desvantagens} desv.`, auto.bonus && sinal(auto.bonus)].filter(Boolean).join(' · ')}
                     </div>
                   ) : null}
-                  <div className="text-[13px] text-suave">{def ? def.nome : j.pericias_compostas ? rotuloPericiaComposta(j) : '—'} · <Termo id="dj">Dj</Termo> {j.dj ?? '—'}</div>
+                  <div className="text-[13px] text-suave">{subtitulo}{!j.efeito && <> · <Termo id="dj">Dj</Termo> {j.dj ?? '—'}</>}</div>
                   <div className="text-[12px] text-mudo">{j.acao}</div>
                 </button>
               );
