@@ -4,7 +4,7 @@ import {
   TIPOS_AURA, EFEITOS_AURA, MARCAS_DESPERTAR, limiteMarcasDespertar, podeMarcarDificuldade, custoAtributoComplexo, custoTotalComplexo,
   CUSTO_POR_VANTAGEM_COMPLEXO, MAX_VANTAGENS_COMPLEXO, MAX_BONUS_COMPLEXO, NIVEL_MINIMO_FLUXO_COMPLEXO,
 } from '../data/fluxo.js';
-import { TALENTOS_EVOLUTIVOS, TALENTOS_SIMPLES, TALENTOS_RAZOAVEIS, TALENTOS_COMPLEXOS, MAX_SLOTS_TALENTOS } from '../data/talentos.js';
+import { TALENTOS_EVOLUTIVOS, TALENTOS_SIMPLES, TALENTOS_RAZOAVEIS, TALENTOS_COMPLEXOS, MAX_SLOTS_TALENTOS, custoTalento, chamasTotais } from '../data/talentos.js';
 import { Secao, Passo, Campo, Selecao, Contador } from './ui.jsx';
 import { StatLinha, TextoLivro } from './Habilidade.jsx';
 
@@ -30,9 +30,15 @@ export function AbaFluxo({ ficha, toast }) {
   const usadosBasico = Object.values(fl.pontosApice).reduce((a, b) => a + (b || 0), 0);
   const custoComplexo = custoTotalComplexo(fl.apiceComplexo);
 
+  const chamasGastas = f.talentos.reduce((soma, id) => soma + custoTalento(id, f.talentosNiveis[id] || 1), 0);
+  const chamasMax = chamasTotais(f.categoriaId, f.nivel);
+  const textoChamas = chamasMax === null ? `${chamasGastas} chamas gastas` : `${chamasGastas}/${chamasMax} chamas`;
+
   const alternarTalento = (id) => {
     if (f.talentos.includes(id)) return atualizar({ talentos: f.talentos.filter((x) => x !== id) });
     if (f.talentos.length >= MAX_SLOTS_TALENTOS) return toast(`Você já preencheu os ${MAX_SLOTS_TALENTOS} espaços de talentos impetuosos.`, 'erro');
+    const novoGasto = chamasGastas + custoTalento(id, f.talentosNiveis[id] || 1);
+    if (chamasMax !== null && novoGasto > chamasMax) toast(`Atenção: isso passa das ${chamasMax} chamas do seu nível (ficaria em ${novoGasto}).`, 'erro');
     return atualizar({ talentos: [...f.talentos, id] });
   };
 
@@ -42,7 +48,7 @@ export function AbaFluxo({ ficha, toast }) {
 
   return (
     <div className="space-y-4">
-      <Secao titulo="Talentos impetuosos" tag={`${f.talentos.length}/${MAX_SLOTS_TALENTOS} slots`}>
+      <Secao titulo="Talentos impetuosos" tag={`${f.talentos.length}/${MAX_SLOTS_TALENTOS} slots · ${textoChamas}`}>
         <Passo>Marque os talentos que você guarda. Os escolhidos aparecem em “Habilidades ativas”, na aba Na mesa.</Passo>
         {GRUPOS_TALENTO.map(([titulo, lista]) => (
           <div key={titulo} className="mb-4">
@@ -55,6 +61,7 @@ export function AbaFluxo({ ficha, toast }) {
                   <article key={t.id} className={`rounded border p-3 ${marcado ? 'border-placar bg-placar/5' : 'border-linha bg-black/40'}`}>
                     <header className="flex items-center gap-2">
                       <h4 className="text-[15px] font-bold uppercase tracking-[0.14em]">{t.nome}</h4>
+                      <span className="chip">{custoTalento(t.id, nivel)} {custoTalento(t.id, nivel) === 1 ? 'chama' : 'chamas'}</span>
                       <button type="button" className={`btn btn-mini ml-auto ${marcado ? 'btn-primario' : ''}`} aria-pressed={marcado} onClick={() => alternarTalento(t.id)}>{marcado ? '✓ Guardado' : 'Guardar'}</button>
                     </header>
                     {t.frase && <p className="my-1"><span className="frase">“{t.frase}”</span></p>}
