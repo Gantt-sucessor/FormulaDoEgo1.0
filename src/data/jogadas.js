@@ -8,7 +8,7 @@ export const JOGADAS = {
     { id: 'chute_curvo', nome: 'Chute curvo', pericia: 'trajetoria', dj: 'J vs G', distancia: 'DdC', acao: 'Ação tática', anormalidade: 'Com a bola no ar, pode curvá-la, desviando metros para a esquerda, direita ou diagonal.' },
     { id: 'chute_regular', nome: 'Chute regular', pericia: 'precisao', dj: 'J vs G', distancia: 'DdC', acao: 'Ação tática', anormalidade: 'Nenhuma.' },
     { id: 'chute_de_poder', nome: 'Chute de poder', pericia: 'especializacao', dj: 'J vs G', distancia: 'DdC', acao: 'Ação tática', anormalidade: 'Role d2 antes do teste: 1 = +1 desvantagem; 2 = +1 vantagem.' },
-    { id: 'voleio', nome: 'Voleio', pericia: 'instintos + precisao ÷ 2', pericias_compostas: ['instintos', 'precisao'], divisor: 2, atributo_opcoes: ['potencia', 'destreza'], dj: 'J vs G', distancia: 'DdC', acao: '2 reações', anormalidade: 'Apenas como reação a um passe aliado; 2 desvantagens se não estiver no ar. Se outro jogador quiser dominar/voleio no mesmo passe, quem tiver o maior resultado faz a jogada. Atributo à escolha: Potência ou Destreza.' },
+    { id: 'voleio', nome: 'Voleio', pericia: 'instintos + precisao ÷ 2', pericias_compostas: ['instintos', 'precisao'], divisor: 2, atributo: 'potencia', dj: 'J vs G', distancia: 'DdC', acao: '2 reações', anormalidade: 'Apenas como reação a um passe aliado; 2 desvantagens se não estiver no ar. Se outro jogador quiser dominar/voleio no mesmo passe, quem tiver o maior resultado faz a jogada. Atributo: Potência.' },
   ],
   passes: [
     { id: 'passe_longo', nome: 'Passe longo', pericia: 'visao_de_jogo', dj: 14, distancia: 'DdP', acao: 'Ação tática', anormalidade: 'Nenhuma.' },
