@@ -15,6 +15,16 @@ export const TIPOS_PATCH = {
 
 export const PATCHES = [
   {
+    id: '2026-12-14-rolagens',
+    versao: '2.12',
+    data: '2026-12-14',
+    titulo: 'Correção do painel de rolagens',
+    itens: [
+      { tipo: 'correcao', texto: 'O painel de Rolagens abria no topo da página e rolava junto com ela, escondendo o resultado. Agora ele fica fixo na tela, por cima do site, e o resultado aparece na hora.' },
+    ],
+  },
+
+  {
     id: '2026-12-06-so-video',
     versao: '2.11',
     data: '2026-12-06',

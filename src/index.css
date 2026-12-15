@@ -82,7 +82,7 @@ input, select, textarea { font-family: inherit; }
             mask-image: radial-gradient(ellipse 55% 60% at 50% 55%, transparent 18%, #000 75%);
   }
   .faixa { display: block; height: 6px; width: 96px; margin: 14px auto 0; background: var(--color-placar); transform: skewX(-28deg); box-shadow: 8px 0 0 var(--color-selo); }
-  .entra { animation: entra .32s ease-out both; }
+  .entra { animation: entra .32s ease-out backwards; } /* backwards: depois da entrada não sobra transform, senão o <main> prende os elementos position:fixed */
   @keyframes entra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   .painel-neon { border-color: rgba(47, 98, 207, 0.55); }
   .legenda { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-mudo); }

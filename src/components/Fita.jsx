@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Termo } from './Termo.jsx';
 import { som } from '../lib/som.js';
 
@@ -67,7 +68,8 @@ export function Fita({ historico, aoRolarAvulso, abrirSinal }) {
     aoRolarAvulso({ nome: `Dado avulso (${q}d${nf}${m ? (m > 0 ? `+${m}` : m) : ''})`, soma, texto });
   };
 
-  return (
+  // Vai para o <body>: assim o painel é fixo na TELA (não no <main>, que tem animação de entrada) e fica por cima do topo.
+  return createPortal(
     <>
       <button type="button" onClick={() => setAberta((a) => !a)} aria-expanded={aberta} aria-controls="painel-fita"
         className="btn btn-primario fixed bottom-[calc(env(safe-area-inset-bottom)+72px)] right-3 z-40 sm:bottom-4 sm:right-4 shadow-[0_6px_18px_rgba(0,0,0,0.5)]">
@@ -101,6 +103,7 @@ export function Fita({ historico, aoRolarAvulso, abrirSinal }) {
           </details>
         </aside>
       )}
-    </>
+    </>,
+    document.body,
   );
 }
