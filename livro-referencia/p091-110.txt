@@ -21,7 +21,7 @@ TENDÊNCIAS SECUNDÁRIAS (passivas, uma por tendência principal escolhida como 
 - Apático → P#rra nenhuma: alvos com ego ferido/quebrado têm -2 bônus em J vs J contra você.
   (Algoz →) Última medida: +1 bônus em roubar/interceptar alvo por cada aliado que ele venceu em J vs J na última rodada.
 - Idealista → No escuro eu sigo!: ao acabar duração de ego ferido, ganha ego alto por 2 turnos; ao acabar ego quebrado, ganha ego inflado por 2 turnos.
-- Coringa → Naipe indefinido: pode ativar zona dourada em setor diferente do seu, +2 PdE adicional no 1º turno se escolher.
+- Coringa → Naipe indefinido: pode ativar zona dourada em setor diferente do seu, +3 PdE adicional no 1º turno se escolher.
 - Rebelde → Contra destino: gasta 1 PdS pra remover efeito negativo dado por inimigo por 2 rodadas; começa toda partida com 1 PdS.
 
 === CATEGORIAS: GÊNIOS E APRENDIZES ===

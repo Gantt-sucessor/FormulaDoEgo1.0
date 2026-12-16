@@ -5,9 +5,9 @@ export function calcularFolegos(constancia) {
   return 6 + constancia;
 }
 
-/** Iniciativa = 5 + Momento (passiva) */
-export function calcularIniciativa(momento) {
-  return 5 + momento;
+/** Iniciativa = Destreza (atributo) + Momento (perícia) (passiva) */
+export function calcularIniciativa(destreza, momento) {
+  return (destreza || 0) + (momento || 0);
 }
 
 /** Distância de chute (DdC) = 6 + Precisão */

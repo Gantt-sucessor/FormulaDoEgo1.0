@@ -15,6 +15,17 @@ export const TIPOS_PATCH = {
 
 export const PATCHES = [
   {
+    id: '2026-12-16-regras-iniciativa-coringa',
+    versao: '2.13',
+    data: '2026-12-16',
+    titulo: 'Correção de iniciativa e do Coringa',
+    itens: [
+      { tipo: 'correcao', texto: 'Iniciativa agora é Destreza + Momento (antes o site usava 5 + Momento).' },
+      { tipo: 'correcao', texto: 'Tendência Coringa como secundária (Naipe indefinido): o bônus de PdE ao ativar a zona dourada em outro setor é +3, e não +2.' },
+    ],
+  },
+
+  {
     id: '2026-12-14-rolagens',
     versao: '2.12',
     data: '2026-12-14',

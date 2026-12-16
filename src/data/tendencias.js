@@ -168,7 +168,7 @@ export const TENDENCIAS = [
     pericia_adicional: ['posicionamento', 'precisao', 'constancia'],
     passiva_secundaria: {
       nome: 'Naipe indefinido',
-      texto: 'Pode ativar zona dourada em setor diferente do seu, +2 PdE adicional se escolher.',
+      texto: 'Pode ativar zona dourada em setor diferente do seu, +3 PdE adicional se escolher.',
     },
   },
   {

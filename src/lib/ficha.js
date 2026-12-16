@@ -114,10 +114,10 @@ export function camposParaBanco(f) {
 export const folegoMaximo = (f) =>
   Math.max(0, calcularFolegos(f.pericias?.constancia || 0) + (f.recompensa6 === 'folego' ? 1 : 0) + modificadorFolegoMaximo(f.efeitos));
 
-// Livro: DdC = 6 + Precisão; DdP = 6 + Visão de jogo; iniciativa = 5 + Momento.
+// Livro: DdC = 6 + Precisão; DdP = 6 + Visão de jogo; iniciativa = Destreza + Momento.
 export const distanciaChute = (f) => calcularDdC(f.pericias?.precisao || 0, (f.recompensa6 === 'distancia_chute' ? 1 : 0) + modDistancia(f.efeitos, 'chute'));
 export const distanciaPasse = (f) => calcularDdP(f.pericias?.visao_de_jogo || 0, (f.recompensa6 === 'distancia_passe' ? 1 : 0) + modDistancia(f.efeitos, 'passe'));
-export const iniciativa = (f) => calcularIniciativa(f.pericias?.momento || 0);
+export const iniciativa = (f) => calcularIniciativa(f.atributos?.destreza || 0, f.pericias?.momento || 0);
 export const pdsMaximo = () => MAX_PDS_PADRAO;
 
 /** Nível de categoria (1-5): sobe nos níveis de personagem 4, 5, 6 e 8. */

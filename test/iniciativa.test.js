@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { iniciativa } from '../src/lib/ficha.js';
+import { calcularIniciativa } from '../src/regras/calculos.js';
+import { TENDENCIAS } from '../src/data/tendencias.js';
+
+test('iniciativa = Destreza (atributo) + Momento (perícia)', () => {
+  assert.equal(calcularIniciativa(2, 3), 5);
+  assert.equal(calcularIniciativa(-1, 4), 3);
+  assert.equal(iniciativa({ atributos: { destreza: 3 }, pericias: { momento: 2 } }), 5);
+  assert.equal(iniciativa({ atributos: {}, pericias: {} }), 0); // ficha vazia: nada de "5 +" fixo
+});
+
+test('Coringa secundário (Naipe indefinido) dá +3 PdE', () => {
+  const coringa = TENDENCIAS.find((t) => t.id === 'coringa');
+  assert.match(coringa.passiva_secundaria.texto, /\+3 PdE/);
+});

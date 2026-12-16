@@ -13,7 +13,7 @@ export const GLOSSARIO = {
   ddc: 'Distância de Chute: 6 + Precisão. Chute ou passe fora da distância tem 2 desvantagens e os bônus/benefícios externos são anulados.',
   ddp: 'Distância de Passe: 6 + Visão de jogo. Passe fora da distância tem 2 desvantagens e os bônus/benefícios externos são anulados.',
   dj: 'Dificuldade da Jogada: o número a superar. "J vs J" é jogador contra jogador; "J vs G" é jogador contra goleiro.',
-  iniciativa: 'Iniciativa: 5 + Momento. Define a sua posição na ordem de turnos (quanto maior, maior a chance de ser o primeiro). É passiva: não precisa de ativação.',
+  iniciativa: 'Iniciativa: Destreza + Momento. Define a sua posição na ordem de turnos (quanto maior, maior a chance de ser o primeiro). É passiva: não precisa de ativação.',
   turno: 'Turno: a vez individual de um personagem agir.',
   rodada: 'Rodada: o ciclo completo em que todos já tiveram o seu turno. A cada nova rodada as ações e os fôlegos são restaurados.',
   tatica: 'Ação tática: a ação principal do turno (chutes, passes, dribles).',

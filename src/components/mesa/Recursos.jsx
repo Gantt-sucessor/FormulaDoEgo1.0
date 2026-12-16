@@ -49,7 +49,7 @@ export function Distancias({ f, atualizar }) {
       <div className="cartao">
         <div className="legenda"><Termo id="iniciativa">Iniciativa</Termo></div>
         <div className="text-2xl font-bold">{iniciativa(f)}</div>
-        <div className="text-[13px] text-mudo">5 + Momento ({f.pericias.momento || 0})</div>
+        <div className="text-[13px] text-mudo">Destreza ({f.atributos?.destreza || 0}) + Momento ({f.pericias.momento || 0})</div>
       </div>
     </div>
   );

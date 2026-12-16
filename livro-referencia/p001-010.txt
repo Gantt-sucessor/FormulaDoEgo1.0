@@ -36,4 +36,4 @@ Ação de movimento: Utilizada para se correr pelo campo ou fazer ações que en
 CÁLCULOS
 Fôlegos: Fôlegos servem para sua movimentação em jogo. Ao iniciar uma corrida com fôlegos, você gasta sua ação de movimento. Para definir quantos fôlegos você possui, calcule: 6 + constância. Cada fôlego gasto é 1 metro percorrido.
 Seus fôlegos recarregam ao início de toda nova rodada e correr na diagonal custa fôlegos x 2.
-Iniciativa: A iniciativa é onde você está na ordem de turnos entre jogadores. Quanto maior o número, maior chance de ser o primeiro na ordem. Para definir sua iniciativa, calcule: 5 + Momento. Sua iniciativa é passiva, ou seja, não precisa de ativação.
+Iniciativa: A iniciativa é onde você está na ordem de turnos entre jogadores. Quanto maior o número, maior chance de ser o primeiro na ordem. Para definir sua iniciativa, calcule: Destreza + Momento. Sua iniciativa é passiva, ou seja, não precisa de ativação.
