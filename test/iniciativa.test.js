@@ -15,3 +15,13 @@ test('Coringa secundário (Naipe indefinido) dá +3 PdE', () => {
   const coringa = TENDENCIAS.find((t) => t.id === 'coringa');
   assert.match(coringa.passiva_secundaria.texto, /\+3 PdE/);
 });
+
+test('Domínio rola Controle + Posse (não Destreza + Agilidade)', async () => {
+  const { JOGADAS } = await import('../src/data/jogadas.js');
+  const { PERICIAS } = await import('../src/data/pericias.js');
+  const { ATRIBUTOS } = await import('../src/data/atributos.js');
+  const dominio = Object.values(JOGADAS).flat().find((j) => j.id === 'dominio');
+  assert.equal(dominio.pericia, 'posse');
+  const atributo = ATRIBUTOS.find((a) => a.id === PERICIAS.find((p) => p.id === dominio.pericia).atributo);
+  assert.equal(atributo.nome, 'Controle');
+});

@@ -15,6 +15,16 @@ export const TIPOS_PATCH = {
 
 export const PATCHES = [
   {
+    id: '2026-12-19-dominio',
+    versao: '2.14',
+    data: '2026-12-19',
+    titulo: 'Correção da jogada Domínio',
+    itens: [
+      { tipo: 'correcao', texto: 'A jogada Domínio agora rola Controle + Posse (antes rolava Destreza + Agilidade).' },
+    ],
+  },
+
+  {
     id: '2026-12-16-regras-iniciativa-coringa',
     versao: '2.13',
     data: '2026-12-16',

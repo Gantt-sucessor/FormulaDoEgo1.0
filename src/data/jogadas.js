@@ -25,7 +25,7 @@ export const JOGADAS = {
     { id: 'pedalada', nome: 'Pedalada', pericia: 'constancia + pressao ÷ 2', pericias_compostas: ['constancia', 'pressao'], divisor: 2, atributo: 'drible', dj: 'J vs J', distancia: '2x2m', acao: '1 reação por alvo', anormalidade: 'Dribla até 3 alvos em 2x2m com um teste; depois, move-se para o lado de quem ganhou. Se perder, a bola vai para o maior resultado no roubo. Atributo: Drible.' },
   ],
   defesa: [
-    { id: 'dominio', nome: 'Domínio', pericia: 'agilidade', dj: 'dj do passe aliado x2 − resultado do passador (dj natural 20)', distancia: 'pessoal', acao: 'Reação', anormalidade: 'Pega a bola em posse via passe aliado.' },
+    { id: 'dominio', nome: 'Domínio', pericia: 'posse', dj: 'dj do passe aliado x2 − resultado do passador (dj natural 20)', distancia: 'pessoal', acao: 'Reação', anormalidade: 'Pega a bola em posse via passe aliado.' },
     { id: 'jogo_sujo', nome: 'Jogo sujo', pericia: 'determinacao', dj: 'J vs J', distancia: 'Adjacente', acao: 'Ação tática', anormalidade: 'Determinação vs Determinação (resistência); se ganhar, o alvo recebe "lesionado" por d2+1 turnos (só o efeito acumula).' },
     { id: 'interceptacao', nome: 'Interceptação', pericia: 'instintos', dj: 'resultado do passe/chute', distancia: '1m', acao: '2 reações', anormalidade: 'Para o passe/chute no meio e toma a posse; pode aumentar a distância em +1m, mas é obrigado a fazer rebote.' },
     { id: 'marcacao', nome: 'Marcação', pericia: 'escudo', dj: 'J vs J', distancia: 'Adjacente', acao: 'Ação tática', anormalidade: 'Você segue o alvo, que fica com metade dos fôlegos e não pode dominar passes. Para escapar, o alvo gasta ação tática e vence Agilidade OU Músculos vs Escudo (resistência). [Reação] Só marca alvos sem a posse de bola.' },
