@@ -20,6 +20,7 @@ export const PATCHES = [
     data: '2026-12-21',
     titulo: 'Dribles conforme o livro e Cópia 99%',
     itens: [
+      { tipo: 'correcao', texto: 'Visão Soberana nível 1 troca a perícia pedida pela sua maior (antes dizia atributo); o maior atributo só entra no nível 3.' },
       { tipo: 'correcao', texto: 'Passe alto agora tem DJ 16 (antes 20).' },
       { tipo: 'correcao', texto: 'A habilidade da ótica (visão nível 3) só aparece e só pode ser marcada a partir do nível 6.' },
       { tipo: 'correcao', texto: 'A recompensa de status do nível 6 (+1 m de chute/passe ou +1 fôlego) só pode ser escolhida e só vale a partir do nível 6.' },

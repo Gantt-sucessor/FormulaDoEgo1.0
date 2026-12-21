@@ -80,11 +80,11 @@ export const OTICAS = [
     nome: 'Visão Soberana',
     tema: '"Eu sou absoluto" — enxerga o motivo de você ter nascido: para imperar.',
     niveis: [
-      'Jogadas dentro da zona dourada podem trocar o atributo pedido pelo seu maior atributo.',
-      'Entrar na zona remove 1 efeito negativo por 2 turnos.',
-      'Todos os efeitos negativos removidos (3 turnos); pode usar a maior perícia + o maior atributo juntos.',
+      'Sempre que fizer qualquer jogada dentro da sua zona dourada, pode trocar a perícia pedida pela sua maior.',
+      'Sempre que entrar na sua zona dourada, retira 1 efeito negativo por 2 turnos.',
+      'Entrar na zona dourada retira todos os seus efeitos negativos por 3 turnos; em "Eu sou absoluto", pode usar seu maior atributo junto da sua maior perícia.',
     ],
-    habilidade_nv3: { nome: 'Hizamazuke', esf: '+3 PdE', dis: 'pessoal', dur: 'Momento+1 turnos', tda: 'Ação egoísta', gex: '1 PdS', texto: 'Ganhar J vs J por 5+ de diferença = alvo cai, fica caído 2 turnos.' },
+    habilidade_nv3: { nome: 'Hizamazuke', esf: '+3 PdE', dis: 'pessoal', dur: 'Momento+1 turnos', tda: 'Ação egoísta', gex: '1 PdS', texto: 'Por Momento + 1 turnos, sempre que ganhar de um alvo numa jogada J vs J por diferença de 5+ no resultado (ex: 25 > 20), ele se ajoelha no chão, ficando caído por 2 turnos.' },
     catalisadores: 'Metavisão OU Olhos de predador.',
   },
   {

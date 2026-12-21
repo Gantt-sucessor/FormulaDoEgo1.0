@@ -32,7 +32,7 @@ VISÃO SOMÁTICA ("GET OUT!") — Nv1: +1 bônus em Robustez por estressado acum
   Habilidade Nv3 "Loirinha da Noruega": Esf: +3 PdE | Dis: pessoal | Dur: Agressividade+1 turnos | TdA: Ação egoísta | G.Ex: 2 fôlegos — +2 bônus segurando em marcação; cabeceios +2m, ignoram malefícios naturais e usam Agressividade.
   Catalisadores: Perfeição OU Deus da velocidade.
 
-VISÃO SOBERANA ("Eu sou absoluto") — Nv1: jogadas dentro da zona dourada podem trocar o atributo pedido pelo seu maior atributo. Nv2: entrar na zona dourada remove 1 efeito negativo por 2 turnos. Nv3: todos efeitos negativos removidos, duração 3 turnos; pode usar maior perícia + maior atributo juntos.
+VISÃO SOBERANA ("Eu sou absoluto") — Nv1: qualquer jogada dentro da sua zona dourada pode trocar a perícia pedida pela sua maior. Nv2: entrar na zona dourada remove 1 efeito negativo por 2 turnos. Nv3: todos efeitos negativos removidos, duração 3 turnos; pode usar maior perícia + maior atributo juntos.
   Habilidade Nv3 "Hizamazuke": Esf: +3 PdE | Dis: pessoal | Dur: Momento+1 turnos | TdA: Ação egoísta | G.Ex: 1 PdS — ganhar J vs J por 5+ de diferença = alvo cai, fica caído 2 turnos.
   Catalisadores: Metavisão OU Olhos de predador.
 
