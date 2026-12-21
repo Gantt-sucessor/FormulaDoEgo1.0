@@ -11,9 +11,9 @@ test('iniciativa = Destreza (atributo) + Momento (perícia)', () => {
   assert.equal(iniciativa({ atributos: {}, pericias: {} }), 0); // ficha vazia: nada de "5 +" fixo
 });
 
-test('Coringa secundário (Naipe indefinido) dá +3 PdE', () => {
+test('Coringa secundário (Naipe indefinido, livro 1.1): +1 de bônus acumulando ao trocar de atributo', () => {
   const coringa = TENDENCIAS.find((t) => t.id === 'coringa');
-  assert.match(coringa.passiva_secundaria.texto, /\+3 PdE/);
+  assert.match(coringa.passiva_secundaria.texto, /atributo diferente/);
 });
 
 test('Domínio rola Controle + Posse (não Destreza + Agilidade)', async () => {

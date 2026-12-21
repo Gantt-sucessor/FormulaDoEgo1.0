@@ -185,5 +185,7 @@ test('durações que o motor não entende (devem ser poucas e conhecidas)', () =
   assert.deepEqual(manuais, [
     'abelha_anarquica/1001 possibilidades: "Controle x d2 turnos"',
     'regente_inefavel/Elevar o nível: "posiciona. x 2"',
+    'nemesis_cadaverico/IT’S MINE NOW!: "valor + 2 turnos"', // depende do "valor" do alvo, contado na mesa
+    'perito_medicinal/Maca: "reação química"', // já estava assim antes da 1.1
   ]);
 });

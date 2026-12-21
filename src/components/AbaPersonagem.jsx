@@ -112,7 +112,7 @@ export function AbaPersonagem({ ficha, toast, criarFicha }) {
               { id: 'goleiro', nome: 'Goleiro' }, { id: 'zaga', nome: 'Zaga' }, { id: 'lateral', nome: 'Lateral' }, { id: 'meio', nome: 'Meio-campo' }, { id: 'ataque', nome: 'Ataque' },
             ]} />
           </Campo>
-          <Campo rotulo="Perna dominante">
+          <Campo rotulo="Perna boa (dominante)">
             <Selecao valor={f.perna} onChange={(v) => atualizar({ perna: v })} vazio="— não definida —" opcoes={[{ id: 'direita', nome: 'Direita' }, { id: 'esquerda', nome: 'Esquerda' }]} />
           </Campo>
         </div>

@@ -6,7 +6,7 @@ export const EFEITOS_NEGATIVOS = {
   caido: { nome: 'Caído / Imóvel', texto: 'Não pode se mover nem usar ações até o fim.', acumulativo: false },
   lesionado: {
     nome: 'Lesionado', acumulativo: true,
-    texto: '1ª vez: 1 desvantagem em todos os atributos. 2ª vez: caído por 2 turnos + 1 desvantagem em todos. 3ª vez: retirado de jogo (temp. ou permanente).',
+    texto: '1ª vez: 1 desvantagem em todos os atributos. 2ª vez: caído por 2 turnos + 1 desvantagem em todos. 3ª vez: +1 PdE em toda jogada.',
   },
   ego_ferido: {
     nome: 'Ego ferido', acumulativo: true,
@@ -20,7 +20,7 @@ export const EFEITOS_NEGATIVOS = {
 export const EFEITOS_POSITIVOS = {
   inspirado: { nome: 'Inspirado', texto: '+2 em todas as perícias, anula 1 desvantagem, +1 fôlego máximo.', acumulativo: true },
   adrenalina: { nome: 'Adrenalina', texto: '+4 fôlegos máximos, +1 reação adicional.', acumulativo: false },
-  furtivo: { nome: 'Furtivo', texto: 'Inimigos têm 2 desvantagens em jogadas com reação contra você e não podem usar Análise contra você.', acumulativo: false },
+  furtivo: { nome: 'Furtivo', texto: 'Inimigos têm 2 desvantagens em jogadas de reação contra você, não podem usar Análise contra você e precisam gastar +1 reação para agir.', acumulativo: false },
   no_ar: { nome: 'No ar', texto: 'Domínios/interceptações recebem +4 de bônus.', acumulativo: false },
   ego_alto: {
     nome: 'Ego alto', acumulativo: true,

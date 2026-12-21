@@ -5,16 +5,16 @@
 
 export const JOGADAS = {
   chutes: [
-    { id: 'chute_curvo', nome: 'Chute curvo', pericia: 'trajetoria', dj: 'J vs G', distancia: 'DdC', acao: 'Ação tática', anormalidade: 'Com a bola no ar, pode curvá-la, desviando metros para a esquerda, direita ou diagonal.' },
+    { id: 'chute_curvo', nome: 'Chute curvo', pericia: 'trajetoria', dj: 'J vs G', distancia: 'DdC', acao: 'Ação tática', anormalidade: 'Com a bola no ar, pode curvá-la, desviando metros para a esquerda, direita ou diagonal [diagonais não contam em dobro]. Dentro de 6 m do gol inimigo, o chute precisa ser curvo.' },
     { id: 'chute_regular', nome: 'Chute regular', pericia: 'precisao', dj: 'J vs G', distancia: 'DdC', acao: 'Ação tática', anormalidade: 'Nenhuma.' },
-    { id: 'chute_de_poder', nome: 'Chute de poder', pericia: 'especializacao', dj: 'J vs G', distancia: 'DdC', acao: 'Ação tática', anormalidade: 'Role d2 antes do teste: 1 = +1 desvantagem; 2 = +1 vantagem.' },
+    { id: 'chute_de_poder', nome: 'Chute de poder', pericia: 'especializacao', dj: 'J vs G', distancia: 'DdC − 3 m', acao: 'Ação tática', anormalidade: 'DdC −3 m. Ignora o primeiro interceptador (exceto contra habilidades). Não pode ser feito em diagonais.' },
     { id: 'voleio', nome: 'Voleio', pericia: 'instintos + precisao ÷ 2', pericias_compostas: ['instintos', 'precisao'], divisor: 2, atributo: 'potencia', dj: 'J vs G', distancia: 'DdC', acao: '2 reações', anormalidade: 'Apenas como reação a um passe aliado; 2 desvantagens se não estiver no ar. Se outro jogador quiser dominar/voleio no mesmo passe, quem tiver o maior resultado faz a jogada. Atributo: Potência.' },
   ],
   passes: [
     { id: 'passe_longo', nome: 'Passe longo', pericia: 'visao_de_jogo', dj: 14, distancia: 'DdP', acao: 'Ação tática', anormalidade: 'Nenhuma.' },
     { id: 'passe_curto', nome: 'Passe curto', pericia: 'momento', dj: 8, distancia: '3m', acao: 'Ação tática', anormalidade: 'Nenhuma.' },
     { id: 'passe_alto', nome: 'Passe alto', pericia: 'posicionamento', dj: 16, distancia: 'DdP', acao: 'Ação tática', anormalidade: 'Não é interceptável.' },
-    { id: 'passe_antecipado', nome: 'Passe antecipado', pericia: 'momento', dj: 16, distancia: '6m', acao: 'Ação tática', anormalidade: 'Todos em 3x3m do final do passe avançam até ele como reação; não precisa de alvo. [Reação] Se mais de um jogador quiser dominar o passe, quem tiver o maior resultado ganha a posse.' },
+    { id: 'passe_antecipado', nome: 'Passe antecipado', pericia: 'momento', dj: 16, distancia: 'DdP', acao: 'Ação tática', anormalidade: 'Todos em 3x3m do final do passe avançam até ele como reação; não precisa de alvo. [Reação] Se mais de um jogador quiser dominar o passe, quem tiver o maior resultado ganha a posse.' },
   ],
   dribles: [
     { id: 'roubo', nome: 'Roubo', pericia: 'agilidade', dj: 'J vs J', distancia: 'Adjacente', acao: 'Ação tática OU reação (se o alvo gastar fôlego ao lado)', anormalidade: 'Se ganhar, recebe a posse e recupera a ação tática.' },
@@ -25,10 +25,10 @@ export const JOGADAS = {
     { id: 'pedalada', nome: 'Pedalada', pericia: 'pressao', dj: 'J vs J', distancia: 'Adjacente', acao: 'Ação tática', anormalidade: 'Você avança rodando seus pés na frente da bola: força um teste de desarme a um alvo adjacente, avançando 3 m caso ganhe.' },
   ],
   defesa: [
-    { id: 'dominio', nome: 'Domínio', pericia: 'posse', dj: 'dj do passe aliado x2 − resultado do passador (dj natural 20)', distancia: 'pessoal', acao: 'Reação', anormalidade: 'Pega a bola em posse via passe aliado.' },
+    { id: 'dominio', nome: 'Domínio', pericia: 'posse', dj: 'dj do passe aliado x2 − resultado do passador (dj natural 16)', distancia: 'pessoal', acao: 'Reação', anormalidade: 'Pega a bola em posse via passe aliado.' },
     { id: 'jogo_sujo', nome: 'Jogo sujo', pericia: 'determinacao', dj: 'J vs J', distancia: 'Adjacente', acao: 'Ação tática', anormalidade: 'Determinação vs Determinação (resistência); se ganhar, o alvo recebe "lesionado" por d2+1 turnos (só o efeito acumula).' },
     { id: 'interceptacao', nome: 'Interceptação', pericia: 'instintos', dj: 'resultado do passe/chute', distancia: '1m', acao: '2 reações', anormalidade: 'Para o passe/chute no meio e toma a posse; pode aumentar a distância em +1m, mas é obrigado a fazer rebote.' },
-    { id: 'marcacao', nome: 'Marcação', pericia: 'escudo', dj: 'J vs J', distancia: 'Adjacente', acao: 'Ação tática', anormalidade: 'Você segue o alvo, que fica com metade dos fôlegos e não pode dominar passes. Para escapar, o alvo gasta ação tática e vence Agilidade OU Músculos vs Escudo (resistência). [Reação] Só marca alvos sem a posse de bola.' },
+    { id: 'marcacao', nome: 'Marcação', pericia: 'escudo', dj: 'J vs J', distancia: 'Adjacente', acao: 'Ação tática', anormalidade: 'Você segue o alvo, que fica com metade dos fôlegos e não pode fazer ações táticas nem reações. Para escapar, o alvo gasta ação tática e vence Agilidade OU Músculos vs Escudo (resistência). [Reação] Só marca alvos sem a posse de bola.' },
     { id: 'analise', nome: 'Análise', pericia: 'visao_de_jogo', dj: '12+ (aumenta +1 por metro de distância do alvo)', distancia: '10m', acao: 'Ação tática', anormalidade: 'Contra oponente: +3 de bônus na próxima jogada contra ele (não acumulativo). Contra aliado: +1 vantagem na próxima jogada para com ele (não acumulativo).' },
     { id: 'trash_talk', nome: 'Trash talk', pericia: 'emocional', dj: 'J vs J', distancia: '5m', acao: 'Ação egoísta', anormalidade: 'Emocional vs Determinação (resistência); se ganhar, o alvo fica estressado por 1 rodada (acumula o efeito, não a duração).' },
     { id: 'corta_angulo', nome: 'Corta-ângulo', pericia: 'escudo', dj: 'J vs J', distancia: 'Adjacente', acao: 'Ação tática', anormalidade: 'Acompanha o alvo, que só pode agir com a perna ruim enquanto cortado; escape: Escudo vs Momento (resistência). Pode cortar o ângulo de alvos com ou sem a posse de bola.' },
@@ -45,10 +45,10 @@ export const JOGADAS = {
     { id: 'levantar_bola', nome: 'Levantar bola', pericia: null, efeito: 'levantar_bola', custoFolego: 3, dj: null, distancia: '1m', acao: '3 fôlegos', anormalidade: 'Joga a bola 1m em qualquer direção, avança até ela e faz voleio/cabeceio/domínio mesmo sem receber passe. Se a bola for interceptada, você faz um teste de Especialização contra.' },
     {
       id: 'cabeceio', nome: 'Cabeceio', pericia: null, dj: 'variável', distancia: 'Adjacente', acao: 'Reação',
-      anormalidade: 'Duas formas, atributo Destreza nas duas. Ofensivo: no lugar de um voleio, com 1 desvantagem e −3 m na DdC; o goleiro só pode espalmar. Defensivo: no lugar de uma interceptação, com −3 de bônus e sem aumentar a distância com rebote; se interceptar, passe curto com +3 de bônus para o aliado mais próximo (sem aliado próximo, rebote de cabeceio obrigatório).',
+      anormalidade: 'Duas formas, perícia Agilidade nas duas. Ofensivo: no lugar de um voleio, com 1 desvantagem e −3 m na DdC; o goleiro só pode espalmar. Defensivo: no lugar de uma interceptação, com −3 de bônus e sem aumentar a distância com rebote; se interceptar, passe curto com +3 de bônus para o aliado mais próximo (sem aliado próximo, rebote de cabeceio obrigatório).',
       variantes: [
-        { id: 'ofensivo', nome: 'Ofensivo', pericias_compostas: ['instintos', 'precisao'], divisor: 2, atributo: 'destreza', desvantagens: 1, bonus: 0, nota: 'Cabeceio ofensivo (no lugar de um voleio): 1 desvantagem e −3 m na DdC; o goleiro só pode espalmar.' },
-        { id: 'defensivo', nome: 'Defensivo', pericia: 'instintos', atributo: 'destreza', desvantagens: 0, bonus: -3, nota: 'Cabeceio defensivo (no lugar de uma interceptação): −3 de bônus, sem aumentar a distância com rebote. Se interceptar: passe curto com +3 de bônus para o aliado mais próximo (sem aliado, rebote de cabeceio obrigatório).' },
+        { id: 'ofensivo', nome: 'Ofensivo', pericia: 'agilidade', atributo: 'destreza', desvantagens: 1, bonus: 0, nota: 'Cabeceio ofensivo (no lugar de um voleio): 1 desvantagem e −3 m na DdC; o goleiro só pode espalmar.' },
+        { id: 'defensivo', nome: 'Defensivo', pericia: 'agilidade', atributo: 'destreza', desvantagens: 0, bonus: -3, nota: 'Cabeceio defensivo (no lugar de uma interceptação): −3 de bônus, sem aumentar a distância com rebote. Se interceptar: passe curto com +3 de bônus para o aliado mais próximo (sem aliado, rebote de cabeceio obrigatório).' },
       ],
     },
     {
