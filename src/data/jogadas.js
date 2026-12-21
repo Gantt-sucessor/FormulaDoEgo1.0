@@ -39,7 +39,7 @@ export const JOGADAS = {
     { id: 'erguer_base', nome: 'Erguer base', pericia: 'constancia + posicionamento ÷ 2', pericias_compostas: ['constancia', 'posicionamento'], divisor: 2, atributo: 'cognicao', dj: 10, distancia: 'pessoal', acao: 'Ação de movimento', anormalidade: 'Pode fazer defesa de goleiro/espalmar gastando 1 reação a menos; a dj aumenta +2 por turno seguido usado, e deve ser rerolada a cada início de turno.' },
   ],
   outras: [
-    { id: 'investida', nome: 'Investida', pericia: null, efeito: 'investida', usa: ['agilidade'], dj: null, distancia: 'Agilidade', acao: 'Ação tática', anormalidade: 'Avança metros iguais a Agilidade + 1, em qualquer direção.' },
+    { id: 'investida', nome: 'Investida', pericia: null, efeito: 'investida', usa: ['agilidade'], dj: null, distancia: 'Agilidade + 1 m', acao: 'Ação tática', anormalidade: 'Avança metros iguais a Agilidade + 1, em qualquer direção.' },
     { id: 'pedir_passe', nome: 'Pedir passe', pericia: null, efeito: 'pedir_passe', dj: null, distancia: '—', acao: 'Ação egoísta', anormalidade: 'O aliado com a posse pode passar para você gastando 1 reação. [Reação]' },
     { id: 'descansar', nome: 'Descansar', pericia: null, efeito: 'descansar', usa: ['constancia'], dj: null, distancia: '—', acao: 'Ação tática + ação de movimento + reação', anormalidade: 'Retira PdE iguais a 1 + (Constância ÷ 2, arredondado para cima).' },
     { id: 'levantar_bola', nome: 'Levantar bola', pericia: null, efeito: 'levantar_bola', custoFolego: 3, dj: null, distancia: '1m', acao: '3 fôlegos', anormalidade: 'Joga a bola 1m em qualquer direção, avança até ela e faz voleio/cabeceio/domínio mesmo sem receber passe. Se a bola for interceptada, você faz um teste de Especialização contra.' },
