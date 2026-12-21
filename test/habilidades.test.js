@@ -116,7 +116,7 @@ test('limite de 8 PdE rola o d4 e volta a 7', () => {
   const r = aplicarUso(estadoBase({ pde: 6 }), h, 'k', { aleatorio: () => 0.1 }); // d4 = 1 -> exausto d2+1
   assert.equal(r.estado.pde, 7);
   const ex = r.estado.efeitos.find((e) => e.id === 'exausto');
-  assert.ok(ex && ex.turnos >= 2 && ex.turnos <= 3);
+  assert.ok(ex && ex.turnos >= 4 && ex.turnos <= 5); // d2+1 mais 2 turnos pelo 1 PdE acima do limite (livro 1.1)
   const r4 = aplicarUso(estadoBase({ pde: 6 }), h, 'k', { aleatorio: () => 0.99 });
   assert.ok(r4.estado.efeitos.find((e) => e.id === 'caido'));
 });

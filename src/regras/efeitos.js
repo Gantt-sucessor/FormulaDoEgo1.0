@@ -26,7 +26,7 @@ export const EFEITOS_POSITIVOS = {
     nome: 'Ego alto', acumulativo: true,
     texto: '1ª vez: 1 vantagem em Ego. 2ª vez: 1 vantagem em resistir a qualquer teste + 1 vantagem em Ego. 3ª vez: vira "ego inflado" por 3 rodadas.',
   },
-  ego_inflado: { nome: 'Ego inflado', texto: '+6 em qualquer jogada, +4 fôlegos máximos, +1 reação máxima, -3 PdE.', acumulativo: false },
+  ego_inflado: { nome: 'Ego inflado', texto: '+6 em qualquer jogada, +4 fôlegos máximos, +1 reação máxima; ao acabar o efeito, retira -3 PdE.', acumulativo: false },
 };
 
 /**

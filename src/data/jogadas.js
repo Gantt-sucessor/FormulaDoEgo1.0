@@ -13,7 +13,7 @@ export const JOGADAS = {
   passes: [
     { id: 'passe_longo', nome: 'Passe longo', pericia: 'visao_de_jogo', dj: 14, distancia: 'DdP', acao: 'Ação tática', anormalidade: 'Nenhuma.' },
     { id: 'passe_curto', nome: 'Passe curto', pericia: 'momento', dj: 8, distancia: '3m', acao: 'Ação tática', anormalidade: 'Nenhuma.' },
-    { id: 'passe_alto', nome: 'Passe alto', pericia: 'posicionamento', dj: 16, distancia: 'DdP', acao: 'Ação tática', anormalidade: 'Não é interceptável.' },
+    { id: 'passe_alto', nome: 'Passe alto', pericia: 'posicionamento', dj: '20 + 2 por alvo no caminho', distancia: 'DdP', acao: 'Ação tática', anormalidade: 'Não é interceptável.' },
     { id: 'passe_antecipado', nome: 'Passe antecipado', pericia: 'momento', dj: 16, distancia: 'DdP', acao: 'Ação tática', anormalidade: 'Todos em 3x3m do final do passe avançam até ele como reação; não precisa de alvo. [Reação] Se mais de um jogador quiser dominar o passe, quem tiver o maior resultado ganha a posse.' },
   ],
   dribles: [
