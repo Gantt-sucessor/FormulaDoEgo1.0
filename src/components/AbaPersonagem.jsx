@@ -16,7 +16,7 @@ import {
   NIVEL_MAXIMO, categoriaDe, catalisadoresDaOtica, limiteHabilidadesCategoria, nivelCategoria, oticaDe,
   pontosPericiaMaximos, pontosPericiaUsados, tendenciaPrincipalDe, tendenciaSecundariaDe,
 } from '../lib/ficha.js';
-import { NIVEL_MINIMO_CATALISADOR } from '../data/fluxo.js';
+import { NIVEL_MINIMO_CATALISADOR, NIVEL_MINIMO_VISAO_3, NIVEL_MINIMO_RECOMPENSA_6 } from '../data/fluxo.js';
 import { armasDisponiveis, habilidadesModulares } from '../lib/suplementos.js';
 import { HabilidadeModular } from './HabilidadeModular.jsx';
 
@@ -168,9 +168,10 @@ export function AbaPersonagem({ ficha, toast, criarFicha }) {
               {otica.niveis.map((texto, i) => {
                 const n = i + 1;
                 const marcado = f.visoes.includes(n);
+                const travada = n === 3 && f.nivel < NIVEL_MINIMO_VISAO_3 && !marcado;
                 return (
-                  <label key={n} className={`cartao cursor-pointer ${marcado ? 'cartao-ativo' : ''}`}>
-                    <input type="checkbox" className="mr-2" checked={marcado}
+                  <label key={n} className={`cartao ${travada ? 'opacity-50' : 'cursor-pointer'} ${marcado ? 'cartao-ativo' : ''}`} title={travada ? `Liberado no nível ${NIVEL_MINIMO_VISAO_3}` : undefined}>
+                    <input type="checkbox" className="mr-2" checked={marcado} disabled={travada}
                       onChange={() => atualizar({ visoes: marcado ? f.visoes.filter((x) => x !== n) : [...f.visoes, n] })} />
                     <strong className="text-[15px]">Nível {n}</strong>
                     <p className="mt-1 text-[14px] text-suave">{texto}</p>
@@ -189,9 +190,9 @@ export function AbaPersonagem({ ficha, toast, criarFicha }) {
         )}
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <Campo rotulo="Recompensa do nível 6">
-            <Selecao valor={f.recompensa6} onChange={(v) => atualizar({ recompensa6: v })} vazio="— escolher depois —" opcoes={[
+            {f.nivel < NIVEL_MINIMO_RECOMPENSA_6 ? <div className="entrada !text-suave">Liberada no nível {NIVEL_MINIMO_RECOMPENSA_6}</div> : <Selecao valor={f.recompensa6} onChange={(v) => atualizar({ recompensa6: v })} vazio="— escolher depois —" opcoes={[
               { id: 'distancia_chute', nome: '+1m de distância de chute' }, { id: 'distancia_passe', nome: '+1m de distância de passe' }, { id: 'folego', nome: '+1 fôlego' },
-            ]} />
+            ]} />}
           </Campo>
           <div><span className="campo-label">Recompensa do nível 8</span><div className="entrada !text-suave">+1 ação egoísta (automático no nível 8)</div></div>
         </div>

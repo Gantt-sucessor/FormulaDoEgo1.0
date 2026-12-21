@@ -4,7 +4,7 @@ import { CATALISADORES } from '../data/catalisadores.js';
 import { HABILIDADES_DE_CATEGORIA } from '../data/categorias.js';
 import { TALENTOS_EVOLUTIVOS, TALENTOS_SIMPLES, TALENTOS_RAZOAVEIS, TALENTOS_COMPLEXOS } from '../data/talentos.js';
 import { chaveHabilidade } from '../regras/habilidades.js';
-import { NIVEL_MINIMO_HABILIDADE_CATALISADOR } from '../data/fluxo.js';
+import { NIVEL_MINIMO_HABILIDADE_CATALISADOR, NIVEL_MINIMO_VISAO_3 } from '../data/fluxo.js';
 
 export const TODOS_TALENTOS = [...TALENTOS_EVOLUTIVOS, ...TALENTOS_SIMPLES, ...TALENTOS_RAZOAVEIS, ...TALENTOS_COMPLEXOS];
 
@@ -30,7 +30,7 @@ export function listarHabilidadesAtivas(f) {
   if (arma) arma.habilidades.forEach((h) => empurrar('arma', arma.nome, h));
 
   const otica = OTICAS.find((o) => o.id === f.oticaId);
-  if (otica?.habilidade_nv3 && f.visoes.includes(3)) empurrar('otica', otica.nome, { ...otica.habilidade_nv3, tipo: 'variante' });
+  if (otica?.habilidade_nv3 && f.visoes.includes(3) && f.nivel >= NIVEL_MINIMO_VISAO_3) empurrar('otica', otica.nome, { ...otica.habilidade_nv3, tipo: 'variante' });
 
   const cat = CATALISADORES.find((c) => c.id === f.catalisador?.id);
   if (cat && f.nivel >= NIVEL_MINIMO_HABILIDADE_CATALISADOR) empurrar('catalisador', cat.nome, cat.habilidade);

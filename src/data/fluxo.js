@@ -137,6 +137,9 @@ export function limiteMarcasDespertar(nivel, auraId) {
 export const NIVEL_MINIMO_FLUXO_COMPLEXO = 4;
 export const NIVEL_MINIMO_CATALISADOR = 5;
 export const NIVEL_MINIMO_HABILIDADE_CATALISADOR = 7;
+/** A habilidade da ótica (visão nível 3) e a recompensa de status só valem a partir do nível 6 do personagem. */
+export const NIVEL_MINIMO_VISAO_3 = 6;
+export const NIVEL_MINIMO_RECOMPENSA_6 = 6;
 
 /** Quantas marcas "livres" (qualquer dificuldade) você ganha só por nível — nível 4, 5 e 8. */
 export function marcasLivresPorNivel(nivel) {

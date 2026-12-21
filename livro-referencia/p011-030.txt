@@ -63,7 +63,7 @@ Voleio — Perícia: instintos + precisão ÷ 2 | Dj: J vs G | Distância: DdC |
 --- PASSES ---
 Passe longo — Perícia: visão de jogo | Dj: 14 | Distância: DdP | Ação: Ação tática | Anormalidade: nenhuma.
 Passe curto — Perícia: momento | Dj: 8 | Distância: 3m | Ação: Ação tática | Anormalidade: nenhuma.
-Passe alto — Perícia: posicionamento | Dj: 20 | Distância: DdP | Ação: Ação tática | Anormalidade: não é interceptável.
+Passe alto — Perícia: posicionamento | Dj: 16 | Distância: DdP | Ação: Ação tática | Anormalidade: não é interceptável.
 Passe antecipado — Perícia: momento | Dj: 16 | Distância: 6m | Ação: Ação tática | Anormalidade: todos em 3x3m do final do passe avançam até ele como reação, não precisa de alvo. [Reação] (Se mais de um jogador quiser dominar o passe, quem tiver maior resultado ganha a posse.)
 
 --- DRIBLES / ROUBO ---

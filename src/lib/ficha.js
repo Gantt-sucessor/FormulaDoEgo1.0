@@ -33,7 +33,7 @@ export function fichaDoBanco(r) {
   const base = fichaVazia();
   const extras = r.acoes_gastas || {};
   const cat = r.catalisador || {};
-  const folegoMax = folegoMaximo({ ...base, pericias: r.pericias || {}, recompensa6: r.recompensa_nivel_6 || '', efeitos: r.efeitos_ativos || [] });
+  const folegoMax = folegoMaximo({ ...base, pericias: r.pericias || {}, recompensa6: r.recompensa_nivel_6 || '', nivel: r.nivel ?? 1, efeitos: r.efeitos_ativos || [] });
   return {
     ...base,
     nome: r.nome_personagem || '',
@@ -111,12 +111,15 @@ export function camposParaBanco(f) {
 // Derivados
 // ---------------------------------------------------------------------------
 
+/** A recompensa de status do nível 6 só conta a partir do nível 6. */
+export const recompensa6Vale = (f) => (f.nivel ?? 1) >= 6;
+
 export const folegoMaximo = (f) =>
-  Math.max(0, calcularFolegos(f.pericias?.constancia || 0) + (f.recompensa6 === 'folego' ? 1 : 0) + modificadorFolegoMaximo(f.efeitos));
+  Math.max(0, calcularFolegos(f.pericias?.constancia || 0) + (recompensa6Vale(f) && f.recompensa6 === 'folego' ? 1 : 0) + modificadorFolegoMaximo(f.efeitos));
 
 // Livro: DdC = 6 + Precisão; DdP = 6 + Visão de jogo; iniciativa = Destreza + Momento.
-export const distanciaChute = (f) => calcularDdC(f.pericias?.precisao || 0, (f.recompensa6 === 'distancia_chute' ? 1 : 0) + modDistancia(f.efeitos, 'chute'));
-export const distanciaPasse = (f) => calcularDdP(f.pericias?.visao_de_jogo || 0, (f.recompensa6 === 'distancia_passe' ? 1 : 0) + modDistancia(f.efeitos, 'passe'));
+export const distanciaChute = (f) => calcularDdC(f.pericias?.precisao || 0, (recompensa6Vale(f) && f.recompensa6 === 'distancia_chute' ? 1 : 0) + modDistancia(f.efeitos, 'chute'));
+export const distanciaPasse = (f) => calcularDdP(f.pericias?.visao_de_jogo || 0, (recompensa6Vale(f) && f.recompensa6 === 'distancia_passe' ? 1 : 0) + modDistancia(f.efeitos, 'passe'));
 export const iniciativa = (f) => calcularIniciativa(f.atributos?.destreza || 0, f.pericias?.momento || 0);
 export const pdsMaximo = () => MAX_PDS_PADRAO;
 
