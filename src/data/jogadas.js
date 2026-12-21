@@ -19,10 +19,10 @@ export const JOGADAS = {
   dribles: [
     { id: 'roubo', nome: 'Roubo', pericia: 'agilidade', dj: 'J vs J', distancia: 'Adjacente', acao: 'Ação tática OU reação (se o alvo gastar fôlego ao lado)', anormalidade: 'Se ganhar, recebe a posse e recupera a ação tática.' },
     { id: 'jogo_de_corpo', nome: 'Jogo de corpo', pericia: 'agressividade', dj: 'J vs J', distancia: 'Adjacente', acao: 'Ação tática OU reação', anormalidade: 'Se ganhar, recebe a posse e o alvo perde os 5 fôlegos da rodada.' },
-    { id: 'elastico', nome: 'Elástico', pericia: 'posse', dj: 'J vs J', distancia: 'Adjacente', acao: 'Reação', anormalidade: 'Se ganhar, anda 1m sem gastar fôlegos.' },
-    { id: 'caneta', nome: 'Caneta', pericia: 'criatividade', dj: 'J vs J', distancia: 'Adjacente', acao: '2 reações', anormalidade: 'Vai para trás do alvo e sai do estado "flanqueado".' },
-    { id: 'chapeu', nome: 'Chapéu', pericia: 'pressao', dj: 'J vs J', distancia: 'Adjacente', acao: 'Reação + 2 fôlegos', anormalidade: 'Oponentes em até 2x2m não podem te roubar como reação.' },
-    { id: 'pedalada', nome: 'Pedalada', pericia: 'constancia + pressao ÷ 2', pericias_compostas: ['constancia', 'pressao'], divisor: 2, atributo: 'drible', dj: 'J vs J', distancia: '2x2m', acao: '1 reação por alvo', anormalidade: 'Dribla até 3 alvos em 2x2m com um teste; depois, move-se para o lado de quem ganhou. Se perder, a bola vai para o maior resultado no roubo. Atributo: Drible.' },
+    { id: 'elastico', nome: 'Elástico', pericia: 'criatividade', dj: 'J vs J', distancia: 'Adjacente', acao: 'Reação', anormalidade: 'Se move 1 metro para a direita/esquerda e seu oponente se move 1 m para o lado oposto.' },
+    { id: 'caneta', nome: 'Caneta', pericia: 'pressao', dj: 'J vs J', distancia: 'Adjacente', acao: '2 reações', anormalidade: 'Se move para trás do alvo e pode andar +1 m em seguida.' },
+    { id: 'chapeu', nome: 'Chapéu', pericia: 'posse', dj: 'J vs J', distancia: 'Adjacente', acao: 'Reação', anormalidade: 'Joga a bola 2 metros e avança com ela. Alvos adjacentes trocam seus testes de desarme por interceptação [não funciona contra habilidades].' },
+    { id: 'pedalada', nome: 'Pedalada', pericia: 'pressao', dj: 'J vs J', distancia: 'Adjacente', acao: 'Ação tática', anormalidade: 'Você avança rodando seus pés na frente da bola: força um teste de desarme a um alvo adjacente, avançando 3 m caso ganhe.' },
   ],
   defesa: [
     { id: 'dominio', nome: 'Domínio', pericia: 'posse', dj: 'dj do passe aliado x2 − resultado do passador (dj natural 20)', distancia: 'pessoal', acao: 'Reação', anormalidade: 'Pega a bola em posse via passe aliado.' },

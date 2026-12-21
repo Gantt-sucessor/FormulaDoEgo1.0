@@ -15,6 +15,17 @@ export const TIPOS_PATCH = {
 
 export const PATCHES = [
   {
+    id: '2026-12-21-dribles',
+    versao: '2.15',
+    data: '2026-12-21',
+    titulo: 'Dribles conforme o livro e Cópia 99%',
+    itens: [
+      { tipo: 'correcao', texto: 'Elástico agora rola Criatividade, Caneta rola Pressão e Chapéu rola Posse, com as anormalidades do livro.' },
+      { tipo: 'correcao', texto: 'Pedalada virou ação tática: rola Pressão, força um desarme em alvo adjacente e avança 3 m se ganhar.' },
+      { tipo: 'correcao', texto: 'Cópia 99% (Camaleão Mimético) não tem mais preparação.' },
+    ],
+  },
+  {
     id: '2026-12-19-dominio',
     versao: '2.14',
     data: '2026-12-19',

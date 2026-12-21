@@ -154,7 +154,7 @@ export const ARMAS_A = [
     passiva: null,
     habilidades: [
       { nome: 'Cópia 99%', tipo: 'sem bola', simbolo: '✪', frase: 'Você não notou que ’cê tá na dimensão de um demônio?', condicao: 'Apenas pode ser utilizada sem a bola',
-        esf: '+2 PdE', dis: '10x10 m', dur: 'instantâneo', tda: '2 reações', prep: 'M/2 turnos',
+        esf: '+2 PdE', dis: '10x10 m', dur: 'instantâneo', tda: '2 reações',
         texto: 'Ao estar sem a bola, pode ativar essa habilidade em seu turno. Com a ativação de tal, escolha um alvo em um raio de 10x10 m [aliado ou oponente]. Decida uma habilidade [sem ser de fluxo nem variante] da arma do alvo escolhido para copiar e “guardá-la”, mas recebe apenas ½ dos PdE para utilizá-la. Fica impossibilitado de copiar outra habilidade até utilizar uma copiada anteriormente.' },
       { nome: 'Simulacro de movimento', tipo: 'com bola', simbolo: '❖', frase: 'Você não notou que tem um monstro no jogo que não tá satisfeito?!', condicao: 'Apenas pode ser utilizada com a bola',
         esf: '+3 PdE', dis: '10x10 m', dur: 'visão de jogo + 3 turnos', tda: 'Reação', gex: '3 fôlegos',
