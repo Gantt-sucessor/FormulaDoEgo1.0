@@ -90,8 +90,8 @@ export const TALENTOS_EVOLUTIVOS = [
 
 export const TALENTOS_SIMPLES = [
   { id: 'cabeca_dura', nome: 'Cabeça-dura', esf: '+3 PdE', dis: '½DdC+3m', dur: 'instantâneo', tda: 'Ação egoísta + Reação', texto: 'Cabeceio ofensivo +3 bônus, ignora malefícios de não estar no ar/flanqueamento, +3m distância.' },
-  { id: 'judas', nome: 'Move it!', frase: 'Torne-se um traidor por trinta moedas!', esf: '+3 PdE', dis: 'DdP/pessoal', dur: 'd4+2/d6+1 turnos', tda: 'Ação egoísta + tática', texto: 'Passe longo pra um INIMIGO; se dominar sem interceptação: você ganha ego alto x2, time recebe ego ferido.' },
-  { id: 'ponto_cego', nome: 'Ponto cego + sem bola', esf: '+2 PdE', dis: 'pessoal', dur: 'Posicionamento+1 turnos', tda: 'Ação egoísta', texto: 'Sem a bola: +2 fôlegos adicionais na rodada, não podem te marcar, roubos têm +3 de bônus, fica furtivo. Acaba ao ganhar posse.' },
+  { id: 'judas', nome: 'Judas', frase: 'Torne-se um traidor por trinta moedas!', esf: '+3 PdE', dis: 'DdP/pessoal', dur: 'd4+2/d6+1 turnos', tda: 'Ação egoísta + tática', texto: 'Passe longo pra um INIMIGO; se dominar sem interceptação: você ganha ego alto x2, time recebe ego ferido.' },
+  { id: 'ponto_cego', nome: 'Ponto cego + sem bola', esf: '+2 PdE', dis: 'pessoal', dur: 'Posicionamento+1 turnos', tda: 'Ação egoísta', prep: 'P/2 turnos', texto: 'Sem a bola: +2 fôlegos adicionais na rodada, não podem te marcar, roubos têm +3 de bônus, fica furtivo. Acaba ao ganhar posse.' },
   { id: 'a_gasolina', nome: 'À gasolina', frase: 'Perde a linha, puxa o brabo!', esf: '+3 PdE', dis: 'investida', dur: 'instantâneo', tda: 'Reação', gex: '3 fôlegos', texto: 'Faz uma investida; se achar alvo e ele tentar roubar, o drible usa Destreza em vez do atributo padrão.' },
   { id: 'zero_reset_turn', nome: 'Zero Reset Turn', esf: '+2 PdE', dis: '3m/2m', dur: 'instantâneo', tda: '2 reações', gex: '3 fôlegos', texto: 'Ao ser flanqueado, avança 3m saindo do flanqueamento; pode passar pra aliado, que avança 2m se dominar.' },
 ];
@@ -105,11 +105,11 @@ export const TALENTOS_RAZOAVEIS = [
 ];
 
 export const TALENTOS_COMPLEXOS = [
-  { id: 'topo_da_cadeia', nome: 'Topo da Cadeia', frase: 'Predador! Devorando todos tipo um egoísta!', esf: '+5 PdE', dis: 'pessoal', dur: 'Consumir+4 turnos', tda: 'Ação egoísta', gex: '1 PdS', texto: 'Sem bola: "devorar" pode ser feito contra inimigos também; devorar aliados nesse modo tem +3 bônus e retira +1 PdE aos alvos devorados.' },
+  { id: 'topo_da_cadeia', nome: 'Topo da Cadeia', frase: 'Predador! Devorando todos tipo um egoísta!', esf: '+5 PdE', dis: 'pessoal', dur: 'Consumir+4 turnos', tda: 'Ação egoísta', gex: '1 PdS', texto: 'Sem bola: "devorar" pode ser feito contra inimigos também; devorar aliados nesse modo tem +3 bônus.' },
   { id: 'salto_de_conejito', nome: 'Salto de Conejito', esf: '+4 PdE', dis: 'pessoal/6x6m', dur: 'Precisão+3 turnos', tda: 'Ação egoísta + movimento', texto: 'Sem bola: fica no ar, alvos em 6x6m perdem 4 fôlegos; se receber passe, voleio +2 vantagens+2 bônus.', mods: [{ jogadas: ['voleio'], vantagens: 2, bonus: 2, consome: 'jogada' }] },
   { id: 'visoes_cruzadas', nome: 'Visões Cruzadas', esf: '+4 PdE', dis: '8m/5m', dur: 'Emocional+5 turnos', tda: 'Ação egoísta + 2 reações', texto: 'Aliado com bola a 8m: anda 5m, pede passe (+4 bônus); ao dominar, ambos andam e testam pra reação química.' },
   { id: 'ainda_ta_morno', nome: 'Ainda tá morno...', esf: '+4 PdE', dis: 'pessoal', dur: '2 rodadas', tda: 'Ação egoísta', gex: '2 PdS', texto: 'Ao ganhar J vs J, alvo testa Determinação; se falhar, tem que testar antes de qualquer chute/drible/passe por 2 rodadas.' },
-  { id: 'avanco_estracalhador', nome: 'Avanço Estraçalhador', esf: '+4 PdE', dis: 'pessoal', dur: 'd6+2 turnos', tda: 'Ação egoísta', texto: 'Com bola: Drible usa Robustez, oponentes -5 bônus pra roubar; cada drible dá ego alto acumulativo.' },
+  { id: 'avanco_estracalhador', nome: 'Avanço Estraçalhador', esf: '+4 PdE', dis: 'pessoal', dur: 'd6+2 turnos', tda: 'Ação egoísta', prep: 'M/3 turnos', texto: 'Com bola: Drible usa Robustez, oponentes -5 bônus pra roubar; cada drible dá ego alto acumulativo.' },
 ];
 /** Custo em Pontos de Chama: evolutivo = 1 por nível; simples 1; razoável 2; complexo 3. */
 export function custoTalento(id, nivel = 1) {

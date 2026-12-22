@@ -295,22 +295,19 @@ export function verificarUso(estado, h, chave, opcoes = {}) {
   return { bloqueios, avisos };
 }
 
-// Livro 1.1: +2 turnos de malefício para cada PdE acumulado acima do limite.
-function rolarLimitePdE(ctx, estado, acima = 0) {
-  const extra = 2 * Math.max(0, acima);
-  const nota = extra ? ` (+${extra} turnos por ${acima} PdE acima do limite)` : '';
+function rolarLimitePdE(ctx, estado) {
   const aleatorio = ctx.aleatorio || Math.random;
   const dado = Math.floor(aleatorio() * 4) + 1;
   const tabela = { 1: 'd2+1 turnos', 2: 'd4+2 turnos', 3: 'd8+3 turnos' };
   let efeitos = estado.efeitos;
   let texto;
   if (dado === 4) {
-    efeitos = aplicarEfeito(efeitos, 'caido', { texto: extra ? `2 rodadas + ${4 + extra} turnos` : '2 rodadas + 4 turnos', turnos: 4 + extra, rodadas: 2 });
-    texto = `Limite de PdE (d4 = 4): você cede ao cansaço e fica caído por 2 rodadas + ${4 + extra} turnos${nota}.`;
+    efeitos = aplicarEfeito(efeitos, 'caido', { texto: '2 rodadas + 4 turnos', turnos: 4, rodadas: 2 });
+    texto = 'Limite de PdE (d4 = 4): você cede ao cansaço e fica caído por 2 rodadas + 4 turnos.';
   } else {
     const d = resolverDuracao(tabela[dado], ctx);
-    efeitos = aplicarEfeito(efeitos, 'exausto', { texto: `${d.turnos + extra} turnos`, turnos: d.turnos + extra, rodadas: 0 });
-    texto = `Limite de PdE (d4 = ${dado}): exausto por ${d.turnos + extra} turnos${nota}.`;
+    efeitos = aplicarEfeito(efeitos, 'exausto', { texto: `${d.turnos} turnos`, turnos: d.turnos, rodadas: 0 });
+    texto = `Limite de PdE (d4 = ${dado}): exausto por ${d.turnos} turnos.`;
   }
   return { efeitos, texto };
 }
@@ -410,7 +407,7 @@ export function aplicarUso(estado, h, chave, ctx = {}, opcoes = {}) {
   // Limite de exaustão
   const parcial = { ...estado, pde, efeitos };
   if (pde >= LIMITE_PDE) {
-    const r = rolarLimitePdE(ctx, parcial, pde - LIMITE_PDE);
+    const r = rolarLimitePdE(ctx, parcial);
     efeitos = r.efeitos;
     pde = LIMITE_PDE - 1;
     avisos.push(r.texto);

@@ -65,7 +65,7 @@ export const TENDENCIAS = [
     tema: 'Joga pra irritar e se divertir vendo os outros estressados.',
     dom: {
       nome: 'Ragebait',
-      texto: 'Ao ganhar J vs J, pode receber +1 PdE para fazer um trash talk contra um alvo diferente em até 5 m, sem gastar outra ação [1 vez por rodada]; +1 bônus em trash talk nesse dom por indivíduo estressado em campo (dobra contra aliados).',
+      texto: 'Ao ganhar J vs J, +1 PdE pra fazer trash talk sem gastar ação; +1 bônus por estressado em campo (dobra contra aliados).',
     },
     pericia_adicional: ['criatividade', 'emocional', 'posse'],
     passiva_secundaria: {
@@ -168,7 +168,7 @@ export const TENDENCIAS = [
     pericia_adicional: ['posicionamento', 'precisao', 'constancia'],
     passiva_secundaria: {
       nome: 'Naipe indefinido',
-      texto: 'Ao ganhar em uma jogada, recebe +1 de bônus na próxima jogada se ela for de um atributo diferente do usado. O bônus se acumula, mas os atributos não podem se repetir em sequência.',
+      texto: 'Pode ativar zona dourada em setor diferente do seu, +3 PdE adicional se escolher.',
     },
   },
   {

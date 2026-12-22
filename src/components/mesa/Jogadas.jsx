@@ -188,7 +188,7 @@ export function Jogadas({ f, rolar, atualizar, toast, existe, abrirFita, registr
                         Justa de metal ativa (ignora a desvantagem e o −3 naturais)
                       </label>
                     )}
-                    <div className="mt-1 text-[12px] text-mudo">Atributo: {j.id === 'cabeceio' ? 'Destreza (perícia Agilidade)' : 'Ego'}</div>
+                    <div className="mt-1 text-[12px] text-mudo">Atributo: {j.id === 'cabeceio' ? 'Destreza' : 'Ego'}</div>
                   </div>
                 );
               }
