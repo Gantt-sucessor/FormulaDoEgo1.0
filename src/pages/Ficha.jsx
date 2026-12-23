@@ -92,6 +92,7 @@ export default function Ficha({ id }) {
 
       <AvisosFicha f={f} existe={existe} irPara={irPara} />
 
+      <div className="flex flex-wrap items-start gap-x-3">
       <BotaoSuplemento
         id="cavalaria_inglesa"
         ativo={sup.ativo('cavalaria_inglesa')}
@@ -106,6 +107,7 @@ export default function Ficha({ id }) {
         bloqueio={campanhaPermite(campanha, 'apice_da_mente') ? null : `A mesa "${campanha.nome}" não habilitou o Ápice da Mente.`}
         avisar={(m) => toast(`${m} Peça ao mestre para ativá-lo no painel da campanha.`, 'erro')}
       />
+      </div>
 
       {/* Abas (desktop) + recursos grudados no topo */}
       <div className="sticky top-[45px] z-20 -mx-3 border-b border-linha bg-fundo/95 px-3 backdrop-blur sm:-mx-5 sm:px-5">
