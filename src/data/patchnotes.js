@@ -44,6 +44,7 @@ export const PATCHES = [
     data: '2026-12-21',
     titulo: 'Dribles conforme o livro e Cópia 99%',
     itens: [
+      { tipo: 'novo', texto: 'Suplemento Ápice da Mente ganhou foto no botão e vídeo de abertura ao clicar.' },
       { tipo: 'correcao', texto: 'Investida agora mostra a distância "Agilidade + 1 m" na ficha.' },
       { tipo: 'correcao', texto: 'Visão Soberana nível 1 troca a perícia pedida pela sua maior (antes dizia atributo); o maior atributo só entra no nível 3.' },
       { tipo: 'correcao', texto: 'Passe alto agora tem DJ 16 (antes 20).' },

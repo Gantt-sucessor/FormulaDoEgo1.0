@@ -11,11 +11,11 @@ export const SUPLEMENTO_APICE = {
   nome: 'Ápice da Mente',
   autor: 'kuromi_heart',
   descricao: '2 armas novas, habilidades modulares para outras armas, a jogada Jiu-jitsu e as formações de time.',
-  // Sem foto nem vídeo por enquanto (o botão fica liso). Para ter foto: ponha o arquivo em public/assets/suplementos/
-  // e preencha imagemBotao (ex.: '/assets/suplementos/apice-botao.jpg?v=1'), como na Cavalaria Inglesa.
-  imagemBotao: null,
-  posicaoBotao: 'center',
-  video: null,
+  // Foto do botão e vídeo da animação: arquivos em public/assets/suplementos/ (como na Cavalaria Inglesa).
+  // posicaoBotao escolhe qual parte da foto (alta) aparece no botão (baixo). O vídeo toca inteiro (36 s) com som.
+  imagemBotao: '/assets/suplementos/apice-botao.jpg?v=1',
+  posicaoBotao: 'center 20%',
+  video: { arquivo: '/assets/suplementos/apice-video.mp4?v=1', inicio: 0, fim: null, volume: 0.9 },
   quadros: [],
 };
 
