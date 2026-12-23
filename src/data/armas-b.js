@@ -18,8 +18,8 @@ export const ARMAS_B = [
     passiva: null,
     habilidades: [
       { nome: 'Corte de asfalto', tipo: 'sem bola', frase: 'Se quiser, vem qualquer um, porque mesmo cego, eu tô vendo esse gol!', condicao: 'Apenas pode ser utilizada sem a bola',
-        esf: '+4 PdE', dis: '4 m/4 m', dur: 'instantâneo', tda: 'Ação egoísta + 2 reações', gex: '4 fôlegos',
-        texto: 'Ao declararem um passe para com você, pode ativar essa habilidade gastando as reações necessárias. Com a ativação de tal, defina um alvo em 4 m e outro a 4 m do primeiro para serem considerados “obstáculos”. Caso domine a bola recebida, avança até o primeiro, fazendo um corte com 2 vantagens contra tal e, caso ganhe, avança para o segundo “obstáculo” e faz outro corte com 2 vantagens.' },
+        esf: '+4 PdE', dis: '5 m/5 m', dur: 'instantâneo', tda: 'Ação egoísta + 2 reações', gex: '4 fôlegos',
+        texto: 'Ao declararem um passe para com você, pode ativar essa habilidade gastando as reações necessárias. Com a ativação de tal, defina um alvo em 5 m e outro a 5 m do primeiro para serem considerados “obstáculos”. Caso domine a bola recebida, avança até o primeiro, fazendo um corte com 2 vantagens contra tal e, caso ganhe, avança para o segundo “obstáculo” e faz outro corte com 2 vantagens.' },
       { nome: 'Gyro shot', tipo: 'com bola', simbolo: '✪', frase: 'Se essa luz decidiu me largar, não tem problema, no escuro eu sigo!', condicao: 'Apenas pode ser utilizada com a bola',
         esf: '+4 PdE', dis: 'DdC', dur: 'instantâneo', tda: 'Ação egoísta + ação tática',
         texto: 'Ao estar com a bola, pode ativar essa habilidade em seu turno. Com a ativação de tal, faz um chute curvo com +4 de bônus. Caso alguém tente interceptá-lo, antes deve rodar um teste de momento com dj igual sua trajetória x 4. Caso falhe, não entende a rotação da bola, ficando confuso por 3 turnos [incluindo este] e tendo -3 de bônus para interceptar [goleiros ignoram o bônus negativo].' },
@@ -27,8 +27,8 @@ export const ARMAS_B = [
         esf: '+4 PdE', dis: '4x4 m/DdC', dur: 'instantâneo', tda: '3 reações',
         texto: 'Ao chutar a bola e ela ainda estiver na sua trajetória, pode ativar essa habilidade gastando as reações necessárias. Com a ativação de tal, a bola quica no lugar da trajetória que estiver, assim todos em um raio de 4x4 m de onde ela bateu ficando confusos por 3 turnos e ela indo para uma nova trajetória, mas tendo +3 m de DdC e o goleiro tendo -3 de bônus em parar o chute.' },
       { nome: 'Minha melhor performance', tipo: 'fluxo', frase: 'Vejo cada inimigo na frente igual obstáculo que eu tenho que desviar!', condicao: 'Apenas utilizável uma vez em fluxo',
-        esf: '+6 PdE', dis: '8 m/DdC', dur: 'instantâneo', tda: 'Ação egoísta + ação tática', gex: '5 fôlegos',
-        texto: 'Ao estar com a bola, pode ativar essa habilidade em seu turno. Com a ativação de tal, cria uma “rota de melhor performance”, ou seja, uma linha de 8 m na direção que desejar, seja reto, curva, etc. Ao determinar a rota, avança por ela até o final, driblando todos no caminho com cortes e 2 vantagens. Ao fim do avanço, faz um chute curvo com +3 de bônus para cada jogador driblado.' },
+        esf: '+6 PdE', dis: '10 m/DdC', dur: 'instantâneo', tda: 'Ação egoísta + ação tática', gex: '5 fôlegos',
+        texto: 'Ao estar com a bola, pode ativar essa habilidade em seu turno. Com a ativação de tal, cria uma “rota de melhor performance”, ou seja, uma linha de 10 m na direção que desejar, seja reto, curva, etc. Ao determinar a rota, avança por ela até o final, driblando todos no caminho com cortes e 2 vantagens. Ao fim do avanço, faz um chute curvo com +3 de bônus para cada jogador driblado.' },
     ],
   },
   {

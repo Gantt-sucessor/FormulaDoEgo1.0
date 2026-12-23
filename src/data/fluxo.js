@@ -46,8 +46,8 @@ export const EFEITOS_AURA = [
 export const MARCAS_DESPERTAR = {
   facil: [
     { id: 'molejo_brasileiro', nome: 'Molejo brasileiro', texto: 'Drible 2 alvos em uma mesma rodada.', recompensa: 10 },
-    { id: 'passe_tijolo', nome: 'Passe tijolo', texto: 'Domine um passe com Dj acima de 14.', recompensa: 10 },
-    { id: 'jogador_libero', nome: 'Jogador Líbero', texto: 'Entre em um setor que não seja da sua posição (1x por rodada).', recompensa: 10 },
+    { id: 'passe_tijolo', nome: 'Passe tijolo', texto: 'Domine um passe com Dj acima de 16.', recompensa: 10 },
+    { id: 'jogador_libero', nome: 'Jogador Líbero', texto: 'Ganhe em uma jogada em um setor que não seja da sua posição.', recompensa: 10 },
     { id: 'eu_sou_a_injustica', nome: 'Eu sou a injustiça', texto: 'Ganhe em um jogo sujo/trash talk contra um alvo que já possua um efeito negativo.', recompensa: 10 },
     { id: 'eu_cai', nome: '"Eu... caí?"', texto: 'Zere os fôlegos de um jogador usando jogo de corpo.', recompensa: 10 },
     { id: 'all_in', nome: 'All In', texto: 'Ganhe em um teste que você possua 2 ou menos pontos na perícia necessária.', recompensa: 10 },

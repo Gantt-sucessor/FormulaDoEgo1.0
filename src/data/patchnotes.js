@@ -15,6 +15,20 @@ export const TIPOS_PATCH = {
 
 export const PATCHES = [
   {
+    id: '2026-12-21-livro-1-1',
+    versao: '2.16',
+    data: '2026-12-21',
+    titulo: 'Livro 1.1: regras e classes atualizadas',
+    itens: [
+      { tipo: 'novo', texto: 'Nova classe Hiena Impertinente (Degustar os restos, Esse é o meu momento!, Contato forçado, Último recurso, Adapt or die).' },
+      { tipo: 'melhoria', texto: 'Soberano Virtuoso agora tem a jogada Impacto e as habilidades Efeito Magnus, Execução, Com licença! e You’re f#cking blind.' },
+      { tipo: 'melhoria', texto: 'Nêmesis Cadavérico: IT’S MINE NOW!, Impact cancelado e YO BRO! reescritos. Arauto, Vândalo, Muralha, Serpente, Guardião, Devoto, Tirano e outras classes com números e textos ajustados.' },
+      { tipo: 'melhoria', texto: 'Cabeceio usa a perícia Agilidade nas duas formas. Chute de poder: DdC −3 m, sem diagonais. Domínio com dj natural 16. Passe antecipado com distância DdP. Marcação impede ações táticas e reações.' },
+      { tipo: 'correcao', texto: 'Passe alto voltou ao livro 1.1: DJ 20 + 2 por alvo no caminho. Limite de PdE: +2 turnos de malefício por PdE acima do limite.' },
+      { tipo: 'melhoria', texto: 'Lesionado (3ª vez) dá +1 PdE por jogada. Furtivo exige +1 reação do inimigo. Visões Monstruosa (Rainbow flick) e Somática (Tankar) trocadas. Trombadinha, Coringa e o talento Move it! atualizados.' },
+    ],
+  },
+  {
     id: '2026-12-21-dribles',
     versao: '2.15',
     data: '2026-12-21',
