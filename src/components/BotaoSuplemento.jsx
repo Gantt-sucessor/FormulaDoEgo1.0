@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
-import { SUPLEMENTO_CAVALARIA, MECANICAS_CAVALARIA } from '../data/cavalaria.js';
+import { SUPLEMENTOS } from '../lib/suplementos.js';
 import { AnimacaoSuplemento } from './AnimacaoSuplemento.jsx';
 
 // Botão compacto do suplemento (com foto de fundo opcional) + painel com as regras novas quando ligado.
 // A foto e os quadros da animação são configurados em data/cavalaria.js (imagemBotao, quadros).
-export function BotaoSuplemento({ ativo, alternar, bloqueio = null, avisar }) {
+export function BotaoSuplemento({ id = 'cavalaria_inglesa', ativo, alternar, bloqueio = null, avisar }) {
   const [aberto, setAberto] = useState(false);
   const [tocando, setTocando] = useState(false);
   const [foto, setFoto] = useState(null);
-  const { imagemBotao, posicaoBotao, quadros = [], video } = SUPLEMENTO_CAVALARIA;
+  const suplemento = SUPLEMENTOS[id];
+  const { imagemBotao, posicaoBotao, quadros = [], video, mecanicas = [], formacoes = [] } = suplemento;
   const temAnimacao = quadros.length > 0 || !!video?.arquivo;
 
   // Só usa a foto se o arquivo existir (sem ela, o botão fica no fundo liso)
@@ -40,7 +41,7 @@ export function BotaoSuplemento({ ativo, alternar, bloqueio = null, avisar }) {
         style={foto ? { '--foto': `url("${foto}")`, '--foto-pos': posicaoBotao || 'center' } : undefined}
         title={travado ? bloqueio : 'Ativa as armas, habilidades modulares e regras do suplemento'}
       >
-        <span className="suplemento-rotulo">⚔ {SUPLEMENTO_CAVALARIA.nome}</span>
+        <span className="suplemento-rotulo">⚔ {suplemento.nome}</span>
         <span className="suplemento-estado">{ativo ? 'ativado' : travado ? '🔒 bloqueado na mesa' : 'ativar'}</span>
       </button>
 
@@ -53,22 +54,35 @@ export function BotaoSuplemento({ ativo, alternar, bloqueio = null, avisar }) {
       {ativo && (
         <div className="painel mt-2 p-3!">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="min-w-0 flex-1 text-[14px] text-suave">{SUPLEMENTO_CAVALARIA.descricao}</p>
+            <p className="min-w-0 flex-1 text-[14px] text-suave">{suplemento.descricao}</p>
             <div className="flex gap-2">
               {temAnimacao && <button type="button" className="btn btn-mini btn-fantasma" onClick={() => setTocando(true)}>▶ Ver animação</button>}
               <button type="button" className="btn btn-mini btn-fantasma" onClick={() => setAberto((v) => !v)}>{aberto ? 'Esconder regras' : 'Ver regras'}</button>
             </div>
           </div>
-          {aberto && MECANICAS_CAVALARIA.map((m) => (
+          {aberto && mecanicas.map((m) => (
             <div key={m.id} className="mt-3">
               <h3 className="titulo-pagina !text-[16px]">{m.nome}</h3>
               {m.texto.map((p, i) => <p key={i} className="mt-1 text-[14px] text-suave">{p}</p>)}
             </div>
           ))}
+          {aberto && formacoes.length > 0 && (
+            <div className="mt-3">
+              <h3 className="titulo-pagina !text-[16px]">Formações</h3>
+              {formacoes.map((fm) => (
+                <details key={fm.id} className="retratil mt-2 rounded border border-linha bg-black/30 p-2">
+                  <summary className="cursor-pointer text-[14px] font-semibold text-placar">{fm.nome} · {fm.habilidade.nome}</summary>
+                  <p className="mt-1 text-[13px] italic text-mudo">“{fm.frase}”</p>
+                  <p className="mt-2 text-[13px] text-suave"><strong>Condições:</strong> {fm.condicoes.join(' ')}</p>
+                  <p className="mt-1 text-[13px] text-suave"><strong>Habilidade de capitão (1x por partida):</strong> {fm.habilidade.texto}</p>
+                </details>
+              ))}
+            </div>
+          )}
         </div>
       )}
 
-      {tocando && <AnimacaoSuplemento quadros={quadros} video={SUPLEMENTO_CAVALARIA.video} aoFim={() => setTocando(false)} />}
+      {tocando && <AnimacaoSuplemento quadros={quadros} video={video} aoFim={() => setTocando(false)} />}
     </div>
   );
 }

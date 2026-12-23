@@ -93,10 +93,18 @@ export default function Ficha({ id }) {
       <AvisosFicha f={f} existe={existe} irPara={irPara} />
 
       <BotaoSuplemento
+        id="cavalaria_inglesa"
         ativo={sup.ativo('cavalaria_inglesa')}
         alternar={() => sup.alternar('cavalaria_inglesa')}
         bloqueio={campanhaPermite(campanha, 'cavalaria_inglesa') ? null : `A mesa "${campanha.nome}" não habilitou a Cavalaria Inglesa.`}
         avisar={(m) => toast(`${m} Peça ao mestre para ativá-la no painel da campanha.`, 'erro')}
+      />
+      <BotaoSuplemento
+        id="apice_da_mente"
+        ativo={sup.ativo('apice_da_mente')}
+        alternar={() => sup.alternar('apice_da_mente')}
+        bloqueio={campanhaPermite(campanha, 'apice_da_mente') ? null : `A mesa "${campanha.nome}" não habilitou o Ápice da Mente.`}
+        avisar={(m) => toast(`${m} Peça ao mestre para ativá-lo no painel da campanha.`, 'erro')}
       />
 
       {/* Abas (desktop) + recursos grudados no topo */}

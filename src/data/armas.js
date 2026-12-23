@@ -16,5 +16,6 @@ import { ARMAS_A } from './armas-a.js';
 import { ARMAS_B } from './armas-b.js';
 import { ARMAS_C } from './armas-c.js';
 import { ARMAS_CAVALARIA } from './cavalaria.js';
+import { ARMAS_APICE } from './apice-da-mente.js';
 
-export const ARMAS = [...ARMAS_A, ...ARMAS_B, ...ARMAS_C, ...ARMAS_CAVALARIA];
+export const ARMAS = [...ARMAS_A, ...ARMAS_B, ...ARMAS_C, ...ARMAS_CAVALARIA, ...ARMAS_APICE];

@@ -15,6 +15,16 @@ export const TIPOS_PATCH = {
 
 export const PATCHES = [
   {
+    id: '2026-12-23-apice-da-mente',
+    versao: '2.17',
+    data: '2026-12-23',
+    titulo: 'Novo suplemento: Ápice da Mente',
+    itens: [
+      { tipo: 'novo', texto: 'Suplemento Ápice da Mente (kuromi_heart), com botão próprio na ficha: ative para liberar as armas Autoridade Lúgubre e Emissário Áureo, as habilidades modulares e as 6 formações de time.' },
+      { tipo: 'novo', texto: 'Emissário Áureo traz a jogada Jiu-jitsu. Autoridade Lúgubre usa fios (Show de marionetes). O mestre precisa habilitar o suplemento na mesa.' },
+    ],
+  },
+  {
     id: '2026-12-21-livro-1-1',
     versao: '2.16',
     data: '2026-12-21',

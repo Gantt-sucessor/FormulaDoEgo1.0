@@ -1,10 +1,12 @@
 import { useCallback } from 'react';
 import { ARMAS } from '../data/armas.js';
-import { SUPLEMENTO_CAVALARIA, HABILIDADES_MODULARES_CAVALARIA } from '../data/cavalaria.js';
+import { SUPLEMENTO_CAVALARIA, MECANICAS_CAVALARIA, HABILIDADES_MODULARES_CAVALARIA } from '../data/cavalaria.js';
+import { SUPLEMENTO_APICE, MECANICAS_APICE, FORMACOES_APICE, HABILIDADES_MODULARES_APICE } from '../data/apice-da-mente.js';
 
 // Registro dos suplementos. Para criar outro no futuro, é só adicionar uma entrada aqui.
 export const SUPLEMENTOS = {
-  [SUPLEMENTO_CAVALARIA.id]: { ...SUPLEMENTO_CAVALARIA, modulares: HABILIDADES_MODULARES_CAVALARIA },
+  [SUPLEMENTO_CAVALARIA.id]: { ...SUPLEMENTO_CAVALARIA, mecanicas: MECANICAS_CAVALARIA, modulares: HABILIDADES_MODULARES_CAVALARIA },
+  [SUPLEMENTO_APICE.id]: { ...SUPLEMENTO_APICE, mecanicas: MECANICAS_APICE, formacoes: FORMACOES_APICE, modulares: HABILIDADES_MODULARES_APICE },
 };
 
 /** Suplementos ligados na ficha (ignora ids desconhecidos). */

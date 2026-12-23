@@ -17,7 +17,7 @@ import {
   pontosPericiaMaximos, pontosPericiaUsados, tendenciaPrincipalDe, tendenciaSecundariaDe,
 } from '../lib/ficha.js';
 import { NIVEL_MINIMO_CATALISADOR, NIVEL_MINIMO_VISAO_3, NIVEL_MINIMO_RECOMPENSA_6 } from '../data/fluxo.js';
-import { armasDisponiveis, habilidadesModulares } from '../lib/suplementos.js';
+import { armasDisponiveis, habilidadesModulares, nomeSuplemento } from '../lib/suplementos.js';
 import { HabilidadeModular } from './HabilidadeModular.jsx';
 
 // As etapas, na ordem em que o personagem é montado. "oque" é a frase que explica o que decidir ali.
@@ -139,7 +139,7 @@ export function AbaPersonagem({ ficha, toast, criarFicha }) {
       <Secao id="sec-arma" titulo="Arma">
         {oque('sec-arma')}
         <Escolha valor={f.armaId} onChange={(v) => atualizar({ armaId: v })} opcoes={armasEscolha}
-          icone={(o) => <IconeArma id={o.id} nome={o.nome} tamanho={44} />} extra={(o) => <>{o.suplemento && <span className="chip">Cavalaria Inglesa</span>}<Estrelas n={o.dificuldade} /></>} />
+          icone={(o) => <IconeArma id={o.id} nome={o.nome} tamanho={44} />} extra={(o) => <>{o.suplemento && <span className="chip">{nomeSuplemento(o.suplemento)}</span>}<Estrelas n={o.dificuldade} /></>} />
         {arma && (
           <details className="retratil mt-4 rounded border border-linha bg-black/30 p-3">
             <summary className="cursor-pointer text-[15px] font-semibold text-placar">Ver detalhes da arma: capacidade, efeito e habilidades</summary>
