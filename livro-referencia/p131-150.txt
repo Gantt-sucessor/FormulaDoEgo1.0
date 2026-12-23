@@ -48,7 +48,7 @@ INÚTIL INÚTIL INÚTIL! — Esf +2PdE | Dis: pessoal | Dur: Emocional turnos (e
 --- SIMPLES (1 chama) ---
 CABEÇA-DURA — Esf +3PdE | Dis: ½DdC+3m | Dur: instantâneo | TdA: Ação egoísta+Reação — cabeceio ofensivo com +3 bônus, ignora malefícios de não estar no ar/flanqueamento, +3m distância.
 
-JUDAS — Esf +3PdE | Dis: DdP/pessoal | Dur: d4+2/d6+1 turnos | TdA: Ação egoísta+tática — passe longo pra um INIMIGO; se ele dominar sem interceptação: você ganha ego alto x2 por d4+2 turnos, resto do time recebe ego ferido por d6+1 turnos.
+MOVE IT! — Esf +3PdE | Dis: setor | Dur: instantâneo | TdA: Ação egoísta+reação — ao iniciar o 5º turno que um mesmo aliado esteja com a posse de bola e no mesmo setor que você, gastando as reações necessárias: avança até ele e faz um devorar de desarme com 1 vantagem; se tiver sucesso, empurra o aliado 2 m para trás e pode fazer uma investida.
 
 PONTO CEGO+SEM BOLA — Esf +2PdE | Dis: pessoal | Dur: Posicionamento+1 turnos | TdA: Ação egoísta | Prep: P/2 turnos — sem a bola: +2 fôlegos na rodada, +3 bônus escapar de marcação/roubo, fica furtivo. Acaba ao ganhar posse de bola.
 

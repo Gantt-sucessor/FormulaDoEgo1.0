@@ -44,6 +44,7 @@ export const PATCHES = [
     data: '2026-12-21',
     titulo: 'Dribles conforme o livro e Cópia 99%',
     itens: [
+      { tipo: 'correcao', texto: 'Talento Move it! corrigido: agora é o 5º turno do mesmo aliado com a bola no seu setor, com devorar de desarme (antes mostrava o texto do antigo Judas).' },
       { tipo: 'melhoria', texto: 'Os botões dos suplementos ficam lado a lado na ficha (e quebram de linha em telas estreitas).' },
       { tipo: 'novo', texto: 'Suplemento Ápice da Mente ganhou foto no botão e vídeo de abertura ao clicar.' },
       { tipo: 'correcao', texto: 'Investida agora mostra a distância "Agilidade + 1 m" na ficha.' },
