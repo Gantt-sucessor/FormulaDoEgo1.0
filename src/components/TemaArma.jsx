@@ -94,6 +94,37 @@ function desenharMonstro(ctx, m, img, w, h) {
   ctx.restore();
 }
 
+// Raios: linha quebrada do alto da tela até um ponto qualquer, com alguns ramos. Núcleo preto, contorno na cor do tema.
+function ramo(x0, y0, x1, y1, n, jit) {
+  const pts = [[x0, y0]];
+  for (let i = 1; i <= n; i += 1) {
+    const t = i / n, solto = i < n ? 1 : 0;
+    pts.push([x0 + (x1 - x0) * t + rnd(-jit, jit) * solto, y0 + (y1 - y0) * t + rnd(-jit * 0.4, jit * 0.4) * solto]);
+  }
+  return pts;
+}
+function novoRaio(w, h) {
+  const x0 = rnd(0.05, 0.95) * w, x1 = x0 + rnd(-0.22, 0.22) * w, y1 = rnd(0.35, 0.85) * h;
+  const pts = ramo(x0, -10, x1, y1, 16, 34);
+  const ramos = Array.from({ length: Math.floor(rnd(1, 4)) }, () => {
+    const [sx, sy] = pts[Math.floor(rnd(4, 12))];
+    return ramo(sx, sy, sx + rnd(-0.18, 0.18) * w, sy + rnd(0.08, 0.28) * h, 7, 20);
+  });
+  return { sets: [pts, ...ramos], vida: 1 };
+}
+function desenharRaio(ctx, rz, [r, g, b]) {
+  const a = rz.vida ** 1.5 * (rz.vida < 0.8 ? rnd(0.55, 1) : 1); // pisca ao apagar
+  rz.sets.forEach((set, k) => {
+    const e = k === 0 ? 1 : 0.55;
+    ctx.beginPath();
+    set.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.strokeStyle = `rgba(${r},${g},${b},${0.3 * a})`; ctx.lineWidth = 11 * e; ctx.stroke();
+    ctx.strokeStyle = `rgba(${r},${g},${b},${0.85 * a})`; ctx.lineWidth = 5.5 * e; ctx.stroke();
+    ctx.strokeStyle = `rgba(8,0,4,${0.96 * a})`; ctx.lineWidth = 2.6 * e; ctx.stroke();
+  });
+}
+
 // ---- Números (Fibonacci, como no mangá) ----
 const FIBONACCI = ['1', '2', '3', '5', '8', '13', '21', '34', '55', '89', '144', '233', '377', '610', '987', '1597', '2584', '4181', '6765', '10946', '17711', '28657', '46368', '75025', '121393'];
 const numeroAleatorio = () => {
@@ -172,7 +203,7 @@ function desenharNumero(ctx, p, x, y, ang, alfa, [r, g, b]) {
 
 export function TemaArma({ armaId, ativo = true }) {
   const canvas = useRef(null);
-  const estado = useRef({ tema: null, pecas: [], w: 0, h: 0, monstro: null });
+  const estado = useRef({ tema: null, pecas: [], w: 0, h: 0, monstro: null, raios: [], proximoRaio: 0 });
   const anterior = useRef(undefined);
   const [clarao, setClarao] = useState({ n: 0, cor: null });
   const tema = ativo ? temaDaArma(armaId) : null;
@@ -191,6 +222,9 @@ export function TemaArma({ armaId, ativo = true }) {
       e.pecas.push(...explosao(tema, e.w, e.h));
       setClarao((c) => ({ n: c.n + 1, cor: tema.cor }));
     }
+    e.raios = [];
+    e.proximoRaio = rnd(60, 160);
+    if (tema?.raios && anterior.current !== undefined && anterior.current !== armaId) e.raios.push(novoRaio(e.w, e.h), novoRaio(e.w, e.h), novoRaio(e.w, e.h));
     anterior.current = armaId;
     return () => aplicarCores(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -225,6 +259,21 @@ export function TemaArma({ armaId, ativo = true }) {
       const forma = FORMAS[t.forma] || FORMAS.orbe;
       const [r, g, b] = t.cor;
       ctx.globalCompositeOperation = t.mov === 'orbita' ? 'lighter' : 'source-over';
+
+      // Raios pretos com contorno colorido: caem de tempos em tempos e se apagam piscando.
+      if (t.raios) {
+        if (!reduzido) {
+          e.proximoRaio -= dt;
+          if (e.proximoRaio <= 0) { e.raios.push(novoRaio(e.w, e.h)); e.proximoRaio = rnd(110, 320); }
+        }
+        for (let i = e.raios.length - 1; i >= 0; i -= 1) {
+          const rz = e.raios[i];
+          rz.vida -= 0.04 * dt;
+          if (rz.vida <= 0) { e.raios.splice(i, 1); continue; }
+          if (rz.vida > 0.9) { ctx.fillStyle = `rgba(${t.cor[0]},${t.cor[1]},${t.cor[2]},0.05)`; ctx.fillRect(0, 0, e.w, e.h); } // clarão curto
+          desenharRaio(ctx, rz, t.cor);
+        }
+      }
 
       // Monstro ao fundo (atrás das peças): aparece, fica um pouco e some; depois espera e volta.
       if (t.monstro && e.monstro) {

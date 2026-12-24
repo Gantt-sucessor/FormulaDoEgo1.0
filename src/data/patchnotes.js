@@ -44,6 +44,7 @@ export const PATCHES = [
     data: '2026-12-21',
     titulo: 'Dribles conforme o livro e Cópia 99%',
     itens: [
+      { tipo: 'novo', texto: 'Tema do Tirano Atroz: raios pretos com contorno vermelho caindo do alto, brasas subindo e o leão rugindo ao fundo da ficha.' },
       { tipo: 'novo', texto: 'Tema da Abelha Anárquica: fumaça âmbar subindo e o monstro do Bachira surgindo como névoa ao fundo da ficha, com as bordas dissolvidas no ambiente (botão "Tema ligado").' },
       { tipo: 'novo', texto: 'Card do jogador na criação do personagem: os 6 números mudam conforme você preenche atributos e perícias, a moldura muda com o nível e as cores seguem a arma. Foto da arma ou a sua (salva na ficha e visível na ficha pública), e dá para baixar como imagem (nomes longos encolhem para caber).' },
       { tipo: 'correcao', texto: 'Percepção espacial: no modo de percepção total vale qualquer perícia de Cognição (antes dizia só Visão de jogo).' },
