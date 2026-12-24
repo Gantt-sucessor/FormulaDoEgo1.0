@@ -10,6 +10,7 @@
 // planeta: true (opcional): planeta em órbita elíptica com um satélite e a bola trocando passes (uma-dois) entre eles.
 // rastros: true ou { cadaSegundos: [min, max] } (opcional): riscos de velocidade que cruzam a tela de lado a lado.
 // trem: true ou { cadaSegundos: [min, max] } (opcional): um trem-bala (silhueta com janelas) cruza a tela em alta velocidade.
+// equalizador: true (opcional): barras de equalizador pulsando no ritmo (~100 bpm) na parte de baixo da tela.
 // raios: true (opcional): raios pretos de contorno colorido caindo do alto de tempos em tempos.
 // monstro: { imagem } (opcional): figura grande que aparece e some ao fundo, de tempos em tempos.
 // imagem (opcional): peça em PNG transparente usada no lugar do desenho (public/assets/temas/).
@@ -44,6 +45,8 @@ export const TEMAS_ARMAS = {
   trem_sonico: { cor: [205, 210, 222], forma: 'risco', mov: 'corta', trem: { cadaSegundos: [6, 12] } },
   // Sadista Frígido: flocos de neve azul-gelo caindo e balançando devagar.
   sadista_frigido: { cor: [80, 175, 255], forma: 'floco', mov: 'cai' },
+  // Ritmista Limítrofe (breakdance): notas musicais subindo e um equalizador pulsando no batimento no pé da tela.
+  ritmista_limitrofe: { cor: [255, 205, 45], forma: 'nota', mov: 'sobe', equalizador: true },
   // Os temas das outras armas serão adicionados aos poucos, uma linha por arma.
 };
 

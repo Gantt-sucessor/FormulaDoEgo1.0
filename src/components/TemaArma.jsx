@@ -205,6 +205,22 @@ function desenharTrem(ctx, tr, [r, g, b]) {
   ctx.restore();
 }
 
+// Equalizador: barras no pé da tela que pulsam no batimento (~100 bpm), cada uma com seu próprio balanço.
+function desenharEqualizador(ctx, e, agora, parado, [r, g, b]) {
+  const n = Math.max(24, Math.round(e.w / 26)), larg = e.w / n, maxH = Math.min(e.h * 0.22, 190);
+  const bat = parado ? 0.5 : (1 - ((agora % 600) / 600)) ** 2;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < n; i += 1) {
+    const ruido = parado ? 0.6 : 0.5 + 0.5 * Math.sin(agora / (230 + (i % 7) * 40) + i * 1.9) * Math.cos(agora / 710 + i * 0.6);
+    const altura = maxH * (0.12 + 0.88 * Math.abs(ruido)) * (0.55 + 0.45 * bat);
+    const gr = ctx.createLinearGradient(0, e.h, 0, e.h - altura);
+    gr.addColorStop(0, `rgba(${r},${g},${b},0.2)`); gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
+    ctx.fillStyle = gr; ctx.fillRect(i * larg + larg * 0.18, e.h - altura, larg * 0.64, altura);
+    ctx.fillStyle = `rgba(${r},${g},${b},${0.2 + 0.25 * bat})`; ctx.fillRect(i * larg + larg * 0.18, e.h - altura, larg * 0.64, 2); // topo da barra
+  }
+  ctx.restore();
+}
+
 // Radar de torre de vigia: anéis, mira, feixe girando com rastro e pontinhos que acendem quando o feixe passa.
 function novoBlip() { return { ang: rnd(0, Math.PI * 2), raio: rnd(0.18, 0.95), tam: rnd(2.5, 5) }; }
 function desenharRadar(ctx, e, agora, parado, [r, g, b]) {
@@ -529,6 +545,7 @@ export function TemaArma({ armaId, ativo = true }) {
           desenharTrem(ctx, tr, t.cor);
         }
       }
+      if (t.equalizador) desenharEqualizador(ctx, e, agora, reduzido, t.cor);
       if (t.radar) desenharRadar(ctx, e, agora, reduzido, t.cor);
       if (t.correntes) CORRENTES.forEach((cfg, i) => desenharCorrente(ctx, cfg, i, reduzido ? 0 : agora, e.h, e.w, t.cor));
 

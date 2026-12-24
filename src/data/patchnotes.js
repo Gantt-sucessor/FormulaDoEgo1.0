@@ -44,6 +44,7 @@ export const PATCHES = [
     data: '2026-12-21',
     titulo: 'Dribles conforme o livro e Cópia 99%',
     itens: [
+      { tipo: 'novo', texto: 'Tema do Ritmista Limítrofe: notas musicais amarelas subindo e um equalizador pulsando no ritmo no pé da tela.' },
       { tipo: 'novo', texto: 'Tema do Sadista Frígido: flocos de neve azul-gelo caindo e balançando devagar pela ficha.' },
       { tipo: 'novo', texto: 'Tema do Trem Sônico: riscos de velocidade em cinza claro e, de tempos em tempos, um trem-bala que cruza a tela disparado, com janelas acesas.' },
       { tipo: 'novo', texto: 'Tema do Shinobi Absconso: shurikens verdes girando e caindo, e rastros de velocidade cruzando a tela de vez em quando.' },
