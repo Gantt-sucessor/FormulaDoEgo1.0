@@ -89,7 +89,7 @@ function desenharCarta(ctx, p, alfa, [r, g, b]) {
 }
 
 // Espada que cai do alto, se crava no chão, vibra e some. t vai de 0 a 1.
-function novaEspada(w, h) { return { x: rnd(0.12, 0.88) * w, chao: rnd(0.8, 0.95) * h, t: 0, dur: seg([4.5, 6]), tom: rnd(-0.18, 0.18), tam: Math.min(h * 0.5, 520) }; }
+function novaEspada(w, h) { return { x: rnd(0.12, 0.88) * w, chao: rnd(0.8, 0.95) * h, t: 0, dur: seg([4.5, 6]), tom: rnd(-0.18, 0.18), tam: Math.min(h * 0.68, 700) }; }
 function desenharEspada(ctx, sw, [r, g, b], img) {
   const queda = 0.16; // fração do tempo gasta caindo
   const k = Math.min(1, sw.t / queda), cai = k * k;
