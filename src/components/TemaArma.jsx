@@ -81,13 +81,14 @@ function novoMonstro(w, h, agora) {
 }
 function desenharMonstro(ctx, m, img, w, h) {
   if (m.espera > 0 || !img) return;
-  const alfa = 0.34 * Math.sin(Math.PI * Math.min(1, m.t)) ** 1.5;
+  const alfa = 0.55 * Math.sin(Math.PI * Math.min(1, m.t)) ** 1.5;
   if (alfa < 0.01) return;
   const alt = m.altura * (1 + 0.08 * m.t);
   const larg = (alt * img.naturalWidth) / img.naturalHeight;
   const cx = m.lado < 0 ? w * 0.2 : w * 0.8;
   ctx.save();
   ctx.globalAlpha = alfa;
+  ctx.globalCompositeOperation = 'screen'; // mistura como luz/fumaça: o escuro do fundo some, só o brilho fica
   ctx.translate(cx, h * 1.04); ctx.rotate(m.gira * (m.t - 0.5)); ctx.scale(m.lado < 0 ? -1 : 1, 1);
   ctx.drawImage(img, -larg / 2, -alt, larg, alt);
   ctx.restore();

@@ -11,7 +11,7 @@ export const TEMAS_ARMAS = {
   // Números de Fibonacci girando em espiral pelo site, aparecendo e sumindo, em rosa neon.
   regente_inefavel: { cor: [255, 70, 180], mov: 'orbita' },
   // Bachira: fumaça âmbar subindo e o monstro aparecendo e sumindo ao fundo (recorte em public/assets/temas/).
-  abelha_anarquica: { cor: [214, 140, 50], forma: 'fumaca', mov: 'sobe', monstro: { imagem: '/assets/temas/bachira-monstro.png' } },
+  abelha_anarquica: { cor: [214, 140, 50], forma: 'fumaca', mov: 'sobe', monstro: { imagem: '/assets/temas/bachira-monstro-2.png' } },
   // Os temas das outras armas serão adicionados aos poucos, uma linha por arma.
 };
 
