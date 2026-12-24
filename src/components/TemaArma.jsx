@@ -75,13 +75,15 @@ function imagemPorSrc(src) {
   const i = imagens.get(src);
   return i.complete && i.naturalWidth ? i : null;
 }
-function novoMonstro(w, h, agora) {
+// Tempos em SEGUNDOS no tema (cadaSegundos = pausa entre aparições, duracaoSegundos = tempo na tela); o laço usa quadros (60 por segundo).
+const seg = ([a, b]) => rnd(a, b) * 60;
+function novoMonstro(w, h, agora, cfg = {}) {
   const lado = Math.random() < 0.5 ? -1 : 1;
-  return { lado, altura: h * rnd(0.6, 0.9), t: 0, dur: rnd(420, 640), espera: agora ? 0 : rnd(240, 620), gira: rnd(-0.05, 0.05) };
+  return { lado, altura: h * rnd(0.6, 0.9), t: 0, dur: seg(cfg.duracaoSegundos || [7, 10.5]), espera: agora ? 0 : seg(cfg.cadaSegundos || [4, 10]), gira: rnd(-0.05, 0.05), opac: cfg.opacidade ?? 0.55 };
 }
 function desenharMonstro(ctx, m, img, w, h) {
   if (m.espera > 0 || !img) return;
-  const alfa = 0.55 * Math.sin(Math.PI * Math.min(1, m.t)) ** 1.5;
+  const alfa = m.opac * Math.sin(Math.PI * Math.min(1, m.t)) ** 1.5;
   if (alfa < 0.01) return;
   const alt = m.altura * (1 + 0.08 * m.t);
   const larg = (alt * img.naturalWidth) / img.naturalHeight;
@@ -216,14 +218,14 @@ export function TemaArma({ armaId, ativo = true }) {
     if (!e.w) { e.w = window.innerWidth; e.h = window.innerHeight; }
     e.tema = tema;
     const qtd = !tema ? 0 : tema.mov === 'orbita' ? 44 : tema.mov === 'corta' ? 14 : tema.forma === 'fumaca' ? 16 : tema.imagem ? 20 : 34;
-    e.monstro = tema?.monstro ? novoMonstro(e.w, e.h, anterior.current !== undefined && anterior.current !== armaId) : null;
+    e.monstro = tema?.monstro ? novoMonstro(e.w, e.h, anterior.current !== undefined && anterior.current !== armaId, tema.monstro) : null;
     e.pecas = Array.from({ length: qtd }, () => nova(tema, e.w, e.h, true));
     if (tema && anterior.current !== undefined && anterior.current !== armaId) {
       e.pecas.push(...explosao(tema, e.w, e.h));
       setClarao((c) => ({ n: c.n + 1, cor: tema.cor }));
     }
     e.raios = [];
-    e.proximoRaio = rnd(60, 160);
+    e.proximoRaio = rnd(1, 2.5) * 60;
     if (tema?.raios && anterior.current !== undefined && anterior.current !== armaId) e.raios.push(novoRaio(e.w, e.h), novoRaio(e.w, e.h), novoRaio(e.w, e.h));
     anterior.current = armaId;
     return () => aplicarCores(null);
@@ -264,7 +266,7 @@ export function TemaArma({ armaId, ativo = true }) {
       if (t.raios) {
         if (!reduzido) {
           e.proximoRaio -= dt;
-          if (e.proximoRaio <= 0) { e.raios.push(novoRaio(e.w, e.h)); e.proximoRaio = rnd(110, 320); }
+          if (e.proximoRaio <= 0) { e.raios.push(novoRaio(e.w, e.h)); e.proximoRaio = seg(t.raios.cadaSegundos || [2, 5]); }
         }
         for (let i = e.raios.length - 1; i >= 0; i -= 1) {
           const rz = e.raios[i];
@@ -279,7 +281,7 @@ export function TemaArma({ armaId, ativo = true }) {
       if (t.monstro && e.monstro) {
         const m = e.monstro;
         if (!reduzido) {
-          if (m.espera > 0) m.espera -= dt; else { m.t += dt / m.dur; if (m.t >= 1) e.monstro = novoMonstro(e.w, e.h, false); }
+          if (m.espera > 0) m.espera -= dt; else { m.t += dt / m.dur; if (m.t >= 1) e.monstro = novoMonstro(e.w, e.h, false, t.monstro); }
         }
         desenharMonstro(ctx, m, imagemPorSrc(t.monstro.imagem), e.w, e.h);
       }
