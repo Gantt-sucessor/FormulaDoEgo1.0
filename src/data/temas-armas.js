@@ -8,6 +8,7 @@
 // radar: true (opcional): radar girando ao fundo (anéis, feixe e pontinhos que acendem quando o feixe passa).
 // espadas: true ou { cadaSegundos: [min, max] } (opcional): uma espada cai do alto e se crava no chão, vibra e some.
 // planeta: true (opcional): planeta em órbita elíptica com um satélite e a bola trocando passes (uma-dois) entre eles.
+// rastros: true ou { cadaSegundos: [min, max] } (opcional): riscos de velocidade que cruzam a tela de lado a lado.
 // raios: true (opcional): raios pretos de contorno colorido caindo do alto de tempos em tempos.
 // monstro: { imagem } (opcional): figura grande que aparece e some ao fundo, de tempos em tempos.
 // imagem (opcional): peça em PNG transparente usada no lugar do desenho (public/assets/temas/).
@@ -36,6 +37,8 @@ export const TEMAS_ARMAS = {
   esqualo_sideral: { cor: [236, 72, 200], forma: 'brasa', mov: 'flutua', planeta: true },
   // Karasu (Corvo Pejorativo): penas roxas caindo e balançando, e o corvo da aura dele surgindo ao fundo.
   corvo_pejorativo: { cor: [150, 85, 240], forma: 'pena', mov: 'cai', monstro: { imagem: '/assets/temas/corvo-corvo.png', cadaSegundos: [5, 12], duracaoSegundos: [6, 9], opacidade: 0.7 } },
+  // Eita (Shinobi Absconso): shurikens verdes girando e caindo; de vez em quando um rastro de velocidade cruza a tela (ele "rouba gols das sombras").
+  shinobi_absconso: { cor: [90, 235, 45], forma: 'shuriken', mov: 'cai', rastros: { cadaSegundos: [3, 7] } },
   // Os temas das outras armas serão adicionados aos poucos, uma linha por arma.
 };
 

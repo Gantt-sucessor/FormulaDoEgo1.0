@@ -57,7 +57,7 @@ const FORMAS = {
   folha: (c, s) => { c.moveTo(0, -s * 0.6); c.quadraticCurveTo(s * 0.55, 0, 0, s * 0.6); c.quadraticCurveTo(-s * 0.55, 0, 0, -s * 0.6); },
   pena: (c, s) => { c.moveTo(0, -s * 0.8); c.quadraticCurveTo(s * 0.3, 0, 0, s * 0.8); c.quadraticCurveTo(-s * 0.3, 0, 0, -s * 0.8); },
   estrela: (c, s) => poligono(c, 5, s * 0.6, 0.45),
-  shuriken: (c, s) => poligono(c, 4, s * 0.6, 0.28),
+  shuriken: (c, s) => { poligono(c, 4, s * 0.6, 0.28); c.moveTo(s * 0.09, 0); c.arc(0, 0, s * 0.09, 0, Math.PI * 2, true); },
   caco: (c, s) => { c.moveTo(-s * 0.5, s * 0.4); c.lineTo(-s * 0.1, -s * 0.6); c.lineTo(s * 0.55, s * 0.2); c.closePath(); },
   cruz: (c, s) => { c.rect(-s * 0.12, -s * 0.5, s * 0.24, s); c.rect(-s * 0.5, -s * 0.12, s, s * 0.24); },
   tijolo: (c, s) => { c.rect(-s * 0.8, -s * 0.4, s * 1.6, s * 0.8); },
@@ -161,6 +161,19 @@ function desenharPlaneta(ctx, e, agora, parado, [r, g, b]) {
     ctx.beginPath(); ctx.moveTo(P.x, P.y); ctx.lineTo(bx, by); ctx.strokeStyle = `rgba(255,220,250,${0.3 * (1 - Math.abs(u - 0.5))})`; ctx.lineWidth = 1.5; ctx.stroke();
     ctx.beginPath(); ctx.arc(bx, by, 4.5, 0, volta); ctx.fillStyle = 'rgba(255,240,252,0.9)'; ctx.fill();
   }
+  ctx.restore();
+}
+
+// Rastro de velocidade: risco que cruza a tela rapidamente, mais forte na frente e sumindo atrás.
+function novoRastro(w, h) { const dir = Math.random() < 0.5 ? 1 : -1; return { y: rnd(0.08, 0.92) * h, x: dir > 0 ? -w * 0.5 : w * 1.5, dir, comp: rnd(0.35, 0.7) * w, vel: rnd(0.045, 0.075) * w, esp: rnd(1.5, 4), vida: 1 }; }
+function desenharRastro(ctx, rs, [r, g, b]) {
+  const x1 = rs.x, x0 = rs.x - rs.dir * rs.comp;
+  const gr = ctx.createLinearGradient(x0, 0, x1, 0);
+  gr.addColorStop(0, `rgba(${r},${g},${b},0)`); gr.addColorStop(1, `rgba(${Math.min(255, r + 90)},${Math.min(255, g + 20)},${Math.min(255, b + 90)},0.55)`);
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  ctx.strokeStyle = gr; ctx.lineCap = 'round';
+  ctx.lineWidth = rs.esp * 3; ctx.globalAlpha = 0.25; ctx.beginPath(); ctx.moveTo(x0, rs.y); ctx.lineTo(x1, rs.y); ctx.stroke();
+  ctx.lineWidth = rs.esp; ctx.globalAlpha = 1; ctx.stroke();
   ctx.restore();
 }
 
@@ -328,6 +341,7 @@ function nova(tema, w, h, espalhada) {
   else if (mov === 'sobe') { p.vy = -rnd(0.5, 1.4); p.vx = rnd(-0.15, 0.15); if (!espalhada) p.y = h + s * 2; }
   else if (mov === 'corta') { p.vx = rnd(9, 20); p.rot = 0; p.vr = 0; p.a = rnd(0.1, 0.3); if (!espalhada) p.x = -s * 6; }
   else { p.vx = rnd(-0.35, 0.35); p.vy = rnd(-0.35, 0.35); }
+  if (tema.forma === 'shuriken') { p.s = rnd(16, 40); p.vr = (Math.random() < 0.5 ? -1 : 1) * rnd(0.05, 0.13); p.a = 0.14 + ((p.s - 16) / 24) * 0.22; p.vy = rnd(0.9, 2); p.vx = rnd(-0.25, 0.25); }
   if (tema.forma === 'carta') { p.s = rnd(26, 52); p.naipe = Math.floor(rnd(0, 4)); p.a = 0.14 + ((p.s - 26) / 26) * 0.2; p.rot = rnd(-0.7, 0.7); p.vr = rnd(-0.008, 0.008); p.vy = rnd(0.6, 1.4); }
   if (tema.forma === 'caveira') { p.rot = rnd(-0.35, 0.35); p.vr = rnd(-0.004, 0.004); p.a = rnd(0.12, 0.3); }
   return p;
@@ -459,6 +473,19 @@ export function TemaArma({ armaId, ativo = true }) {
         }
       }
       if (t.planeta) desenharPlaneta(ctx, e, agora, reduzido, t.cor);
+      if (t.rastros) {
+        if (!e.rastros) { e.rastros = []; e.proxRastro = seg([1, 2]); }
+        if (!reduzido) {
+          e.proxRastro -= dt;
+          if (e.proxRastro <= 0) { const n = 1 + (Math.random() < 0.35 ? 1 : 0); for (let k = 0; k < n; k += 1) e.rastros.push(novoRastro(e.w, e.h)); e.proxRastro = seg(t.rastros.cadaSegundos || [3, 7]); }
+        }
+        for (let i = e.rastros.length - 1; i >= 0; i -= 1) {
+          const rs = e.rastros[i];
+          rs.x += rs.dir * rs.vel * dt;
+          if ((rs.dir > 0 && rs.x - rs.comp > e.w) || (rs.dir < 0 && rs.x + rs.comp < 0)) { e.rastros.splice(i, 1); continue; }
+          desenharRastro(ctx, rs, t.cor);
+        }
+      }
       if (t.radar) desenharRadar(ctx, e, agora, reduzido, t.cor);
       if (t.correntes) CORRENTES.forEach((cfg, i) => desenharCorrente(ctx, cfg, i, reduzido ? 0 : agora, e.h, e.w, t.cor));
 
