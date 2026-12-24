@@ -20,6 +20,8 @@ export const TEMAS_ARMAS = {
   tirano_atroz: { cor: [225, 30, 45], forma: 'brasa', mov: 'sobe', raios: { cadaSegundos: [2, 5] }, monstro: { imagem: '/assets/temas/tirano-leao-2.png', cadaSegundos: [4, 10], duracaoSegundos: [7, 10.5], opacidade: 0.75 } },
   // Chigiri: "44°" em rosa magenta caindo (o ângulo da zona dourada dele) e a pantera surgindo ao fundo.
   felino_celere: { cor: [255, 45, 200], mov: 'cai', texto: '44°', fonte: '800 italic {s}px "Barlow Condensed", Impact, sans-serif', monstro: { imagem: '/assets/temas/felino-pantera.png', cadaSegundos: [5, 12], duracaoSegundos: [6, 9], opacidade: 0.7 } },
+  // Nagi: caveirinhas azul-ciano subindo devagar (almas) e a caveira da aura dele surgindo ao fundo.
+  espectro_inanime: { cor: [70, 200, 235], forma: 'caveira', mov: 'sobe', monstro: { imagem: '/assets/temas/espectro-caveira.png', cadaSegundos: [5, 12], duracaoSegundos: [6, 9], opacidade: 0.7 } },
   // Os temas das outras armas serão adicionados aos poucos, uma linha por arma.
 };
 

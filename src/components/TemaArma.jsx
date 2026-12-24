@@ -36,6 +36,14 @@ function poligono(ctx, n, raio, interno = 1, giro = -Math.PI / 2) {
 
 const FORMAS = {
   puzzle: (c, s) => { c.rect(-s / 2, -s / 2, s, s); c.moveTo(s * 0.2, -s / 2); c.arc(0, -s / 2, s * 0.2, 0, Math.PI * 2); c.moveTo(s / 2 + s * 0.2, 0); c.arc(s / 2, 0, s * 0.2, 0, Math.PI * 2); },
+  // Caveira: crânio redondo + mandíbula; olhos e nariz vazados (desenhados no sentido contrário para furar)
+  caveira: (c, s) => {
+    c.arc(0, -s * 0.1, s * 0.42, 0, Math.PI * 2);
+    c.rect(-s * 0.22, s * 0.2, s * 0.44, s * 0.3);
+    c.moveTo(-s * 0.06, -s * 0.1); c.arc(-s * 0.17, -s * 0.1, s * 0.11, 0, Math.PI * 2, true);
+    c.moveTo(s * 0.28, -s * 0.1); c.arc(s * 0.17, -s * 0.1, s * 0.11, 0, Math.PI * 2, true);
+    c.moveTo(0, s * 0.02); c.lineTo(-s * 0.05, s * 0.14); c.lineTo(s * 0.05, s * 0.14); c.closePath();
+  },
   hex: (c, s) => poligono(c, 6, s * 0.6, 1, 0),
   brasa: (c, s) => { c.arc(0, 0, s * 0.22, 0, Math.PI * 2); },
   orbe: (c, s) => { c.arc(0, 0, s * 0.5, 0, Math.PI * 2); },
@@ -175,6 +183,7 @@ function nova(tema, w, h, espalhada) {
   else if (mov === 'sobe') { p.vy = -rnd(0.5, 1.4); p.vx = rnd(-0.15, 0.15); if (!espalhada) p.y = h + s * 2; }
   else if (mov === 'corta') { p.vx = rnd(9, 20); p.rot = 0; p.vr = 0; p.a = rnd(0.1, 0.3); if (!espalhada) p.x = -s * 6; }
   else { p.vx = rnd(-0.35, 0.35); p.vy = rnd(-0.35, 0.35); }
+  if (tema.forma === 'caveira') { p.rot = rnd(-0.35, 0.35); p.vr = rnd(-0.004, 0.004); p.a = rnd(0.12, 0.3); }
   return p;
 }
 
