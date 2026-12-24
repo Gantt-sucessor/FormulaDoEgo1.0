@@ -44,6 +44,7 @@ export const PATCHES = [
     data: '2026-12-21',
     titulo: 'Dribles conforme o livro e Cópia 99%',
     itens: [
+      { tipo: 'novo', texto: 'Tema do Corvo Pejorativo: penas roxas caindo e balançando, e o corvo da aura dele surgindo ao fundo da ficha.' },
       { tipo: 'novo', texto: 'Tema do Esqualo Sideral: um planeta rosa em órbita com um satélite roxo, onde a bola faz uma-dois entre os dois, e estrelas flutuando ao fundo.' },
       { tipo: 'novo', texto: 'Tema do Vândalo Duelista: respingos de tinta de grafite caindo em laranja claro e, de tempos em tempos, uma espada que cai do alto e se crava no chão.' },
       { tipo: 'novo', texto: 'Tema do Arauto Vigilante: radar de torre de vigia girando ao fundo, com pontinhos que acendem quando o feixe passa, e fagulhas verdes caindo.' },

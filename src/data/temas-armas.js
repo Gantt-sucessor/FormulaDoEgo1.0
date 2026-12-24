@@ -34,6 +34,8 @@ export const TEMAS_ARMAS = {
   vandalo_duelista: { cor: [255, 175, 85], forma: 'respingo', mov: 'cai', espadas: { cadaSegundos: [4, 9] } },
   // Esqualo Sideral (Kurona): um planeta rosa percorrendo sua órbita com um satélite roxo; a bola faz "uma-dois" entre os dois. Estrelas ao fundo.
   esqualo_sideral: { cor: [236, 72, 200], forma: 'brasa', mov: 'flutua', planeta: true },
+  // Karasu (Corvo Pejorativo): penas roxas caindo e balançando, e o corvo da aura dele surgindo ao fundo.
+  corvo_pejorativo: { cor: [150, 85, 240], forma: 'pena', mov: 'cai', monstro: { imagem: '/assets/temas/corvo-corvo.png', cadaSegundos: [5, 12], duracaoSegundos: [6, 9], opacidade: 0.7 } },
   // Os temas das outras armas serão adicionados aos poucos, uma linha por arma.
 };
 
