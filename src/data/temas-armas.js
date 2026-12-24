@@ -4,6 +4,7 @@
 // monstro também aceita: cadaSegundos: [min, max] (pausa entre aparições), duracaoSegundos: [min, max] (tempo na tela), opacidade (0 a 1).
 // raios aceita true ou { cadaSegundos: [min, max] }.
 // texto: '44°' (opcional, com mov 'cai'): texto caindo no lugar das peças; fonte: '800 italic {s}px Impact' ({s} = tamanho).
+// forma 'carta': ases de baralho girando · correntes: true (opcional): correntes balançando nas bordas da tela.
 // raios: true (opcional): raios pretos de contorno colorido caindo do alto de tempos em tempos.
 // monstro: { imagem } (opcional): figura grande que aparece e some ao fundo, de tempos em tempos.
 // imagem (opcional): peça em PNG transparente usada no lugar do desenho (public/assets/temas/).
@@ -22,6 +23,8 @@ export const TEMAS_ARMAS = {
   felino_celere: { cor: [255, 45, 200], mov: 'cai', texto: '44°', fonte: '800 italic {s}px "Barlow Condensed", Impact, sans-serif', monstro: { imagem: '/assets/temas/felino-pantera.png', cadaSegundos: [5, 12], duracaoSegundos: [6, 9], opacidade: 0.7 } },
   // Nagi: caveirinhas azul-ciano subindo devagar (almas) e a caveira da aura dele surgindo ao fundo.
   espectro_inanime: { cor: [70, 200, 235], forma: 'caveira', mov: 'sobe', monstro: { imagem: '/assets/temas/espectro-caveira-3.png', cadaSegundos: [5, 12], duracaoSegundos: [6, 9], opacidade: 0.7 } },
+  // Kunigami: cartas de baralho (ases) caindo e girando, e correntes balançando pelas bordas, em vermelho-alaranjado de coringa.
+  carrasco_sintetico: { cor: [232, 92, 38], forma: 'carta', mov: 'cai', correntes: true },
   // Os temas das outras armas serão adicionados aos poucos, uma linha por arma.
 };
 

@@ -67,6 +67,38 @@ const TRACO = {
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 
+// Carta de baralho (ás) girando: some de lado quando vira. Naipe escolhido por peça.
+const NAIPES = ['♥', '♦', '♠', '♣'];
+function desenharCarta(ctx, p, alfa, [r, g, b]) {
+  const larg = p.s * 0.68;
+  ctx.scale(Math.cos(p.fase), 1);
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(-larg / 2, -p.s / 2, larg, p.s, p.s * 0.08); else ctx.rect(-larg / 2, -p.s / 2, larg, p.s);
+  ctx.fillStyle = `rgba(238,232,226,${Math.min(1, alfa * 0.85)})`; ctx.fill();
+  ctx.strokeStyle = `rgba(${r},${g},${b},${Math.min(1, alfa * 1.8)})`; ctx.lineWidth = 1.5; ctx.stroke();
+  const vermelho = p.naipe < 2;
+  ctx.fillStyle = vermelho ? `rgba(200,30,30,${Math.min(1, alfa * 1.6)})` : `rgba(25,20,22,${Math.min(1, alfa * 1.6)})`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `${p.s * 0.52}px serif`; ctx.fillText(NAIPES[p.naipe], 0, p.s * 0.04);
+  ctx.font = `bold ${p.s * 0.2}px serif`; ctx.fillText('A', -larg * 0.3, -p.s * 0.37);
+}
+
+// Corrente pendurada do alto da tela, balançando devagar (elos de frente e de lado, alternados).
+const CORRENTES = [{ x: 0.025, c: 0.62 }, { x: 0.07, c: 0.4 }, { x: 0.955, c: 0.55 }, { x: 0.915, c: 0.72 }];
+function desenharCorrente(ctx, cfg, i, agora, h, w, [r, g, b]) {
+  const elo = 24, passo = elo * 0.78, n = Math.floor((h * cfg.c) / passo);
+  for (let k = 0; k < n; k += 1) {
+    const f = k / n;
+    const x = cfg.x * w + Math.sin(agora / 2200 + i * 1.7 + k * 0.1) * (3 + k * 0.45);
+    const alfa = 0.34 * (1 - f * 0.75);
+    ctx.save(); ctx.translate(x, k * passo); ctx.rotate(Math.sin(agora / 2200 + i * 1.7 + k * 0.1) * 0.05);
+    ctx.beginPath(); ctx.ellipse(0, 0, k % 2 ? elo * 0.09 : elo * 0.3, elo * 0.5, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(${r},${g},${b},${alfa})`; ctx.lineWidth = 3.6; ctx.stroke();
+    ctx.strokeStyle = `rgba(12,8,8,${alfa * 2})`; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.restore();
+  }
+}
+
 // Imagens dos temas (opcional: tema.imagem). Carregam uma vez e ficam em cache.
 const imagens = new Map();
 function imagemDo(tema) {
@@ -183,6 +215,7 @@ function nova(tema, w, h, espalhada) {
   else if (mov === 'sobe') { p.vy = -rnd(0.5, 1.4); p.vx = rnd(-0.15, 0.15); if (!espalhada) p.y = h + s * 2; }
   else if (mov === 'corta') { p.vx = rnd(9, 20); p.rot = 0; p.vr = 0; p.a = rnd(0.1, 0.3); if (!espalhada) p.x = -s * 6; }
   else { p.vx = rnd(-0.35, 0.35); p.vy = rnd(-0.35, 0.35); }
+  if (tema.forma === 'carta') { p.s = rnd(26, 52); p.naipe = Math.floor(rnd(0, 4)); p.a = 0.14 + ((p.s - 26) / 26) * 0.2; p.rot = rnd(-0.7, 0.7); p.vr = rnd(-0.008, 0.008); p.vy = rnd(0.6, 1.4); }
   if (tema.forma === 'caveira') { p.rot = rnd(-0.35, 0.35); p.vr = rnd(-0.004, 0.004); p.a = rnd(0.12, 0.3); }
   return p;
 }
@@ -299,6 +332,8 @@ export function TemaArma({ armaId, ativo = true }) {
         desenharMonstro(ctx, m, imagemPorSrc(t.monstro.imagem), e.w, e.h);
       }
 
+      if (t.correntes) CORRENTES.forEach((cfg, i) => desenharCorrente(ctx, cfg, i, reduzido ? 0 : agora, e.h, e.w, t.cor));
+
       for (let i = e.pecas.length - 1; i >= 0; i -= 1) {
         const p = e.pecas[i];
 
@@ -325,6 +360,7 @@ export function TemaArma({ armaId, ativo = true }) {
         // --- Peças e imagens ---
         if (reduzido && !p.explosao) { /* sem movimento: peças ficam paradas */ } else {
           p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+          if (t.forma === 'carta') p.fase += 0.012 * dt;
           if ((t.mov === 'flutua' || t.forma === 'fumaca') && !p.explosao) { p.fase += 0.01 * dt; p.vx += Math.cos(p.fase) * 0.004; p.vy += Math.sin(p.fase) * 0.004; }
           if (p.explosao) { p.vx *= 0.96; p.vy *= 0.96; p.vida -= 0.014 * dt; if (p.vida <= 0) { e.pecas.splice(i, 1); continue; } }
           else {
@@ -341,6 +377,8 @@ export function TemaArma({ armaId, ativo = true }) {
         if (img) {
           ctx.globalAlpha = Math.min(1, alfa);
           ctx.drawImage(img, -p.s / 2, -(p.s * img.naturalHeight) / img.naturalWidth / 2, p.s, (p.s * img.naturalHeight) / img.naturalWidth);
+        } else if (t.forma === 'carta') {
+          desenharCarta(ctx, p, alfa, t.cor);
         } else if (t.forma === 'fumaca') {
           const raio = p.s * 4;
           const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, raio);
