@@ -44,6 +44,11 @@ const FORMAS = {
     c.moveTo(s * 0.28, -s * 0.1); c.arc(s * 0.17, -s * 0.1, s * 0.11, 0, Math.PI * 2, true);
     c.moveTo(0, s * 0.02); c.lineTo(-s * 0.05, s * 0.14); c.lineTo(s * 0.05, s * 0.14); c.closePath();
   },
+  // Respingo de tinta: gota central e gotinhas ao redor
+  respingo: (c, s) => {
+    c.arc(0, 0, s * 0.22, 0, Math.PI * 2);
+    [[0.34, -0.12, 0.08], [-0.3, 0.2, 0.06], [0.12, 0.36, 0.07], [-0.16, -0.34, 0.05], [0.4, 0.22, 0.04]].forEach(([x, y, r]) => { c.moveTo(s * (x + r), s * y); c.arc(s * x, s * y, s * r, 0, Math.PI * 2); });
+  },
   hex: (c, s) => poligono(c, 6, s * 0.6, 1, 0),
   brasa: (c, s) => { c.arc(0, 0, s * 0.22, 0, Math.PI * 2); },
   orbe: (c, s) => { c.arc(0, 0, s * 0.5, 0, Math.PI * 2); },
@@ -81,6 +86,43 @@ function desenharCarta(ctx, p, alfa, [r, g, b]) {
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.font = `${p.s * 0.52}px serif`; ctx.fillText(NAIPES[p.naipe], 0, p.s * 0.04);
   ctx.font = `bold ${p.s * 0.2}px serif`; ctx.fillText('A', -larg * 0.3, -p.s * 0.37);
+}
+
+// Espada que cai do alto, se crava no chão, vibra e some. t vai de 0 a 1.
+function novaEspada(w, h) { return { x: rnd(0.12, 0.88) * w, chao: rnd(0.8, 0.95) * h, t: 0, dur: seg([4.5, 6]), tom: rnd(-0.18, 0.18), tam: Math.min(h * 0.3, 320) }; }
+function desenharEspada(ctx, sw, [r, g, b]) {
+  const queda = 0.16; // fração do tempo gasta caindo
+  const k = Math.min(1, sw.t / queda), cai = k * k;
+  const depois = Math.max(0, (sw.t - queda) / (1 - queda));
+  const alfa = sw.t < 0.04 ? sw.t / 0.04 : depois > 0.6 ? Math.max(0, 1 - (depois - 0.6) / 0.4) : 1;
+  const vib = depois > 0 ? Math.sin(depois * 60) * 0.09 * Math.exp(-depois * 7) : 0;
+  const ponta = sw.chao - (1 - cai) * (sw.chao + sw.tam * 1.4); // y da ponta: vem de cima até o chão
+  const L = sw.tam, lam = L * 0.62, larg = L * 0.07;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.translate(sw.x, ponta); ctx.rotate(sw.tom + vib); // origem = ponta da lâmina; a espada sobe (y negativo)
+  ctx.beginPath();
+  ctx.moveTo(0, 0); ctx.lineTo(-larg, -lam * 0.12); ctx.lineTo(-larg, -lam); ctx.lineTo(larg, -lam); ctx.lineTo(larg, -lam * 0.12); ctx.closePath();
+  const gr = ctx.createLinearGradient(-larg, 0, larg, 0);
+  gr.addColorStop(0, `rgba(${r},${g},${b},${0.1 * alfa})`); gr.addColorStop(0.5, `rgba(255,240,215,${0.5 * alfa})`); gr.addColorStop(1, `rgba(${r},${g},${b},${0.1 * alfa})`);
+  ctx.fillStyle = gr; ctx.fill();
+  ctx.strokeStyle = `rgba(${r},${g},${b},${0.8 * alfa})`; ctx.lineWidth = 1.6; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, -lam * 0.1); ctx.lineTo(0, -lam * 0.95); ctx.strokeStyle = `rgba(255,245,230,${0.35 * alfa})`; ctx.lineWidth = 1; ctx.stroke();
+  ctx.fillStyle = `rgba(${r},${g},${b},${0.7 * alfa})`; // guarda
+  ctx.fillRect(-larg * 3, -lam - larg * 0.7, larg * 6, larg * 1.4);
+  ctx.fillStyle = `rgba(${r},${g},${b},${0.45 * alfa})`; // empunhadura
+  ctx.fillRect(-larg * 0.55, -lam - L * 0.2, larg * 1.1, L * 0.2);
+  ctx.beginPath(); ctx.arc(0, -lam - L * 0.22, larg * 0.9, 0, Math.PI * 2); ctx.fillStyle = `rgba(${r},${g},${b},${0.7 * alfa})`; ctx.fill(); // pomo
+  ctx.restore();
+  // impacto: anel que se abre no chão e faíscas
+  if (depois > 0 && depois < 0.35) {
+    const f = depois / 0.35;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    ctx.beginPath(); ctx.ellipse(sw.x, sw.chao, 20 + f * 120, 5 + f * 26, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(${r},${g},${b},${0.55 * (1 - f)})`; ctx.lineWidth = 2; ctx.stroke();
+    for (let i = 0; i < 8; i += 1) { const an = Math.PI + (i / 7) * Math.PI, d = f * (40 + (i % 3) * 30); ctx.beginPath(); ctx.arc(sw.x + Math.cos(an) * d * 1.6, sw.chao + Math.sin(an) * d, 2, 0, Math.PI * 2); ctx.fillStyle = `rgba(255,225,170,${0.7 * (1 - f)})`; ctx.fill(); }
+    ctx.restore();
+  }
 }
 
 // Radar de torre de vigia: anéis, mira, feixe girando com rastro e pontinhos que acendem quando o feixe passa.
@@ -364,6 +406,19 @@ export function TemaArma({ armaId, ativo = true }) {
         desenharMonstro(ctx, m, imagemPorSrc(t.monstro.imagem), e.w, e.h);
       }
 
+      if (t.espadas) {
+        if (!e.espadas) { e.espadas = []; e.proxEspada = seg([1, 3]); }
+        if (!reduzido) {
+          e.proxEspada -= dt;
+          if (e.proxEspada <= 0) { e.espadas.push(novaEspada(e.w, e.h)); e.proxEspada = seg(t.espadas.cadaSegundos || [4, 9]); }
+        }
+        for (let i = e.espadas.length - 1; i >= 0; i -= 1) {
+          const sw = e.espadas[i];
+          sw.t += dt / sw.dur;
+          if (sw.t >= 1) { e.espadas.splice(i, 1); continue; }
+          desenharEspada(ctx, sw, t.cor);
+        }
+      }
       if (t.radar) desenharRadar(ctx, e, agora, reduzido, t.cor);
       if (t.correntes) CORRENTES.forEach((cfg, i) => desenharCorrente(ctx, cfg, i, reduzido ? 0 : agora, e.h, e.w, t.cor));
 

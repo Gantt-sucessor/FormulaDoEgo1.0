@@ -44,6 +44,7 @@ export const PATCHES = [
     data: '2026-12-21',
     titulo: 'Dribles conforme o livro e Cópia 99%',
     itens: [
+      { tipo: 'novo', texto: 'Tema do Vândalo Duelista: respingos de tinta de grafite caindo em laranja claro e, de tempos em tempos, uma espada que cai do alto e se crava no chão.' },
       { tipo: 'novo', texto: 'Tema do Arauto Vigilante: radar de torre de vigia girando ao fundo, com pontinhos que acendem quando o feixe passa, e fagulhas verdes caindo.' },
       { tipo: 'novo', texto: 'Tema do Carrasco Sintético: ases de baralho caindo e girando, e correntes balançando nas bordas da ficha, em vermelho-alaranjado.' },
       { tipo: 'novo', texto: 'Tema do Espectro Inânime: caveirinhas azul-ciano subindo como almas e a caveira da aura dele surgindo ao fundo da ficha.' },

@@ -6,6 +6,7 @@
 // texto: '44°' (opcional, com mov 'cai'): texto caindo no lugar das peças; fonte: '800 italic {s}px Impact' ({s} = tamanho).
 // forma 'carta': ases de baralho girando · correntes: true (opcional): correntes balançando nas bordas da tela.
 // radar: true (opcional): radar girando ao fundo (anéis, feixe e pontinhos que acendem quando o feixe passa).
+// espadas: true ou { cadaSegundos: [min, max] } (opcional): uma espada cai do alto e se crava no chão, vibra e some.
 // raios: true (opcional): raios pretos de contorno colorido caindo do alto de tempos em tempos.
 // monstro: { imagem } (opcional): figura grande que aparece e some ao fundo, de tempos em tempos.
 // imagem (opcional): peça em PNG transparente usada no lugar do desenho (public/assets/temas/).
@@ -28,6 +29,8 @@ export const TEMAS_ARMAS = {
   carrasco_sintetico: { cor: [232, 92, 38], forma: 'carta', mov: 'cai', correntes: true },
   // Isagi (Arauto Vigilante): radar de torre de vigia varrendo a tela com pontinhos que acendem ao ser "vistos", e fagulhas verdes caindo.
   arauto_vigilante: { cor: [40, 225, 190], forma: 'brasa', mov: 'cai', radar: true },
+  // Vândalo Duelista: respingos de tinta (grafite de rua) caindo em laranja claro e, de tempos em tempos, uma espada que cai e se crava no chão.
+  vandalo_duelista: { cor: [255, 175, 85], forma: 'respingo', mov: 'cai', espadas: { cadaSegundos: [4, 9] } },
   // Os temas das outras armas serão adicionados aos poucos, uma linha por arma.
 };
 
