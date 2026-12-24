@@ -12,6 +12,7 @@ import { HabilidadeLivro, TextoLivro } from './Habilidade.jsx';
 import { Retratil } from './Retratil.jsx';
 import { Escolha } from './Escolha.jsx';
 import { ResumoMovel, ResumoLateral } from './ResumoPersonagem.jsx';
+import { CartaoJogador } from './CartaoJogador.jsx';
 import {
   NIVEL_MAXIMO, categoriaDe, catalisadoresDaOtica, limiteHabilidadesCategoria, nivelCategoria, oticaDe,
   pontosPericiaMaximos, pontosPericiaUsados, tendenciaPrincipalDe, tendenciaSecundariaDe,
@@ -354,10 +355,16 @@ export function AbaPersonagem({ ficha, toast, criarFicha }) {
     <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
       <div className="min-w-0 space-y-4">
         {cabecalho}
-        <div className="lg:hidden"><ResumoMovel itens={itens} aoIr={irPara} /></div>
+        <div className="space-y-3 lg:hidden">
+          <details className="painel"><summary className="cursor-pointer text-[15px] font-semibold">Ver o card do meu jogador</summary><div className="mt-3"><CartaoJogador f={f} fichaId={ficha.registro?.id} toast={toast} /></div></details>
+          <ResumoMovel itens={itens} aoIr={irPara} />
+        </div>
         {conteudo}
       </div>
-      <div className="sticky top-36 hidden lg:block"><ResumoLateral itens={itens} aoIr={irPara} existe={existe} /></div>
+      <div className="sticky top-36 hidden max-h-[calc(100vh-10rem)] space-y-3 overflow-y-auto lg:block">
+        <div className="painel"><CartaoJogador f={f} fichaId={ficha.registro?.id} toast={toast} /></div>
+        <ResumoLateral itens={itens} aoIr={irPara} existe={existe} />
+      </div>
     </div>
   );
 }
