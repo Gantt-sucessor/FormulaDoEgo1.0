@@ -100,12 +100,19 @@ export async function cartaoComoImagem({ nome, arma, nivel, posicao, stats, over
   g.font = '800 120px sans-serif'; g.fillText(String(overall), 40, 150);
   g.font = '700 38px sans-serif'; g.fillText(posicao || '—', 46, 200);
   g.fillStyle = rgb(corBorda); g.font = '700 28px sans-serif'; g.fillText(`NV ${nivel}`, 46, 240);
-  g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = '800 54px sans-serif';
-  g.fillText((nome || 'SEU JOGADOR').toUpperCase().slice(0, 18), W / 2, 566);
-  g.font = '600 24px sans-serif'; g.fillStyle = rgb(cor, 1); g.fillText((arma || 'sem arma').toUpperCase(), W / 2, 604);
+  // Texto que encolhe até caber na largura (nomes e armas longos não ficam cortados).
+  const caber = (texto, tamanho, peso, largura) => {
+    let t = tamanho;
+    do { g.font = `${peso} ${t}px sans-serif`; t -= 2; } while (g.measureText(texto).width > largura && t > 14);
+  };
+  g.textAlign = 'center'; g.fillStyle = '#fff';
+  const nomeTxt = (nome || 'SEU JOGADOR').toUpperCase();
+  caber(nomeTxt, 54, 800, 500); g.fillText(nomeTxt, W / 2, 530);
+  const armaTxt = (arma || 'sem arma').toUpperCase();
+  g.fillStyle = rgb(cor, 1); caber(armaTxt, 24, 600, 480); g.fillText(armaTxt, W / 2, 566);
   g.fillStyle = '#fff';
   stats.forEach((s, i) => {
-    const x = 120 + (i % 3) * 180; const y = 672 + Math.floor(i / 3) * 72;
+    const x = 120 + (i % 3) * 180; const y = 626 + Math.floor(i / 3) * 72;
     g.font = '800 40px sans-serif'; g.fillText(String(s.valor), x, y);
     g.font = '600 20px sans-serif'; g.fillStyle = 'rgba(255,255,255,.7)'; g.fillText(s.sigla, x, y + 24); g.fillStyle = '#fff';
   });

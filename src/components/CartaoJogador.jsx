@@ -32,6 +32,8 @@ function Numero({ valor, className }) {
 }
 
 const rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+/** Nomes longos usam letra menor para caber no card. */
+const nomeTamanho = (nome) => { const n = (nome || '').trim().length; return n <= 12 ? 20 : n <= 18 ? 17 : n <= 26 ? 14 : 12; };
 const FORMA = 'polygon(8% 0, 50% 3%, 92% 0, 100% 6%, 100% 90%, 50% 100%, 0 90%, 0 6%)';
 
 /** Card do jogador: os números mudam conforme a ficha é preenchida. A foto é a da arma ou a que o jogador escolher. */
@@ -112,9 +114,9 @@ export function CartaoJogador({ f, fichaId, toast, atualizar, somenteLeitura = f
               <span className="mt-1 block text-[15px] font-bold">{POSICOES[f.posicao] || '—'}</span>
               <span className="mt-1 block text-[12px] font-bold" style={{ color: rgb(raridade.cor) }}>NV {f.nivel}</span>
             </div>
-            <div className="absolute inset-x-0 bottom-[5%] px-[9%] text-center">
-              <div className="truncate text-[20px] font-extrabold uppercase tracking-wide drop-shadow">{f.nome.trim() || 'Seu jogador'}</div>
-              <div className="mb-1.5 truncate text-[11px] font-semibold uppercase tracking-widest" style={{ color: rgb(cor) }}>{arma?.nome || 'sem arma'}</div>
+            <div className="absolute inset-x-0 bottom-[10%] px-[9%] text-center">
+              <div className="line-clamp-2 break-words font-extrabold uppercase leading-tight tracking-wide drop-shadow" style={{ fontSize: nomeTamanho(f.nome) }}>{f.nome.trim() || 'Seu jogador'}</div>
+              <div className="mb-1.5 mt-0.5 truncate text-[11px] font-semibold uppercase tracking-widest" style={{ color: rgb(cor) }}>{arma?.nome || 'sem arma'}</div>
               <div className="grid grid-cols-3 gap-y-1">
                 {stats.map((s) => (
                   <div key={s.id} className="leading-tight">
