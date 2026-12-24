@@ -5,6 +5,7 @@
 // raios aceita true ou { cadaSegundos: [min, max] }.
 // texto: '44°' (opcional, com mov 'cai'): texto caindo no lugar das peças; fonte: '800 italic {s}px Impact' ({s} = tamanho).
 // forma 'carta': ases de baralho girando · correntes: true (opcional): correntes balançando nas bordas da tela.
+// radar: true (opcional): radar girando ao fundo (anéis, feixe e pontinhos que acendem quando o feixe passa).
 // raios: true (opcional): raios pretos de contorno colorido caindo do alto de tempos em tempos.
 // monstro: { imagem } (opcional): figura grande que aparece e some ao fundo, de tempos em tempos.
 // imagem (opcional): peça em PNG transparente usada no lugar do desenho (public/assets/temas/).
@@ -25,6 +26,8 @@ export const TEMAS_ARMAS = {
   espectro_inanime: { cor: [70, 200, 235], forma: 'caveira', mov: 'sobe', monstro: { imagem: '/assets/temas/espectro-caveira-3.png', cadaSegundos: [5, 12], duracaoSegundos: [6, 9], opacidade: 0.7 } },
   // Kunigami: cartas de baralho (ases) caindo e girando, e correntes balançando pelas bordas, em vermelho-alaranjado de coringa.
   carrasco_sintetico: { cor: [232, 92, 38], forma: 'carta', mov: 'cai', correntes: true },
+  // Isagi (Arauto Vigilante): radar de torre de vigia varrendo a tela com pontinhos que acendem ao ser "vistos", e fagulhas verdes caindo.
+  arauto_vigilante: { cor: [40, 225, 190], forma: 'brasa', mov: 'cai', radar: true },
   // Os temas das outras armas serão adicionados aos poucos, uma linha por arma.
 };
 

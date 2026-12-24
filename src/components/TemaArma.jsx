@@ -83,6 +83,38 @@ function desenharCarta(ctx, p, alfa, [r, g, b]) {
   ctx.font = `bold ${p.s * 0.2}px serif`; ctx.fillText('A', -larg * 0.3, -p.s * 0.37);
 }
 
+// Radar de torre de vigia: anéis, mira, feixe girando com rastro e pontinhos que acendem quando o feixe passa.
+function novoBlip() { return { ang: rnd(0, Math.PI * 2), raio: rnd(0.18, 0.95), tam: rnd(2.5, 5) }; }
+function desenharRadar(ctx, e, agora, parado, [r, g, b]) {
+  const cx = e.w * 0.5, cy = e.h * 0.52, R = Math.min(Math.max(e.w, e.h) * 0.55, Math.max(e.w, e.h) * 0.62);
+  const volta = Math.PI * 2, a = parado ? 4.2 : (agora / 5200) % volta; // uma volta a cada ~5 s
+  if (!e.blips) e.blips = Array.from({ length: 9 }, novoBlip);
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.lineWidth = 1.2;
+  for (let k = 1; k <= 4; k += 1) { ctx.beginPath(); ctx.arc(cx, cy, (R * k) / 4, 0, volta); ctx.strokeStyle = `rgba(${r},${g},${b},${k === 4 ? 0.2 : 0.1})`; ctx.stroke(); }
+  ctx.beginPath(); ctx.moveTo(cx - R, cy); ctx.lineTo(cx + R, cy); ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy + R); ctx.strokeStyle = `rgba(${r},${g},${b},0.08)`; ctx.stroke();
+  for (let t = 0; t < 36; t += 1) { const an = (t * volta) / 36, c = t % 3 === 0 ? 0.07 : 0.04; ctx.beginPath(); ctx.moveTo(cx + Math.cos(an) * R * 0.965, cy + Math.sin(an) * R * 0.965); ctx.lineTo(cx + Math.cos(an) * R, cy + Math.sin(an) * R); ctx.strokeStyle = `rgba(${r},${g},${b},${c * 2})`; ctx.stroke(); }
+  // rastro do feixe
+  if (ctx.createConicGradient) {
+    const rastro = 1.1, gr = ctx.createConicGradient(a - rastro, cx, cy), f = rastro / volta;
+    gr.addColorStop(0, `rgba(${r},${g},${b},0)`); gr.addColorStop(f, `rgba(${r},${g},${b},0.2)`); gr.addColorStop(Math.min(0.9999, f + 0.0005), `rgba(${r},${g},${b},0)`); gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(cx, cy, R, 0, volta); ctx.fill();
+  }
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); ctx.strokeStyle = `rgba(${r},${g},${b},0.4)`; ctx.lineWidth = 1.6; ctx.stroke();
+  // pontinhos: acendem quando o feixe passa e vão apagando; quando apagam, mudam de lugar
+  e.blips.forEach((bl, i) => {
+    const depois = (((a - bl.ang) % volta) + volta) % volta, f = parado ? 0.6 : Math.max(0, 1 - depois / (volta * 0.75));
+    if (f <= 0.02) { if (!parado && depois > volta * 0.9 && Math.random() < 0.05) e.blips[i] = novoBlip(); return; }
+    const x = cx + Math.cos(bl.ang) * R * bl.raio, y = cy + Math.sin(bl.ang) * R * bl.raio;
+    const gl = ctx.createRadialGradient(x, y, 0, x, y, bl.tam * 4);
+    gl.addColorStop(0, `rgba(${r},${g},${b},${0.55 * f})`); gl.addColorStop(1, `rgba(${r},${g},${b},0)`);
+    ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(x, y, bl.tam * 4, 0, volta); ctx.fill();
+    ctx.fillStyle = `rgba(220,255,245,${0.8 * f})`; ctx.beginPath(); ctx.arc(x, y, bl.tam * 0.6, 0, volta); ctx.fill();
+  });
+  ctx.restore();
+}
+
 // Corrente pendurada do alto da tela, balançando devagar (elos de frente e de lado, alternados).
 const CORRENTES = [{ x: 0.025, c: 0.62 }, { x: 0.07, c: 0.4 }, { x: 0.955, c: 0.55 }, { x: 0.915, c: 0.72 }];
 function desenharCorrente(ctx, cfg, i, agora, h, w, [r, g, b]) {
@@ -332,6 +364,7 @@ export function TemaArma({ armaId, ativo = true }) {
         desenharMonstro(ctx, m, imagemPorSrc(t.monstro.imagem), e.w, e.h);
       }
 
+      if (t.radar) desenharRadar(ctx, e, agora, reduzido, t.cor);
       if (t.correntes) CORRENTES.forEach((cfg, i) => desenharCorrente(ctx, cfg, i, reduzido ? 0 : agora, e.h, e.w, t.cor));
 
       for (let i = e.pecas.length - 1; i >= 0; i -= 1) {
