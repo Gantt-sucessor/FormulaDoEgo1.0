@@ -3,6 +3,7 @@
 // mov 'orbita': números girando ao redor do site (sem forma/imagem).
 // monstro também aceita: cadaSegundos: [min, max] (pausa entre aparições), duracaoSegundos: [min, max] (tempo na tela), opacidade (0 a 1).
 // raios aceita true ou { cadaSegundos: [min, max] }.
+// texto: '44°' (opcional, com mov 'cai'): texto caindo no lugar das peças; fonte: '800 italic {s}px Impact' ({s} = tamanho).
 // raios: true (opcional): raios pretos de contorno colorido caindo do alto de tempos em tempos.
 // monstro: { imagem } (opcional): figura grande que aparece e some ao fundo, de tempos em tempos.
 // imagem (opcional): peça em PNG transparente usada no lugar do desenho (public/assets/temas/).
@@ -17,6 +18,8 @@ export const TEMAS_ARMAS = {
   abelha_anarquica: { cor: [214, 140, 50], forma: 'fumaca', mov: 'sobe', monstro: { imagem: '/assets/temas/bachira-monstro-2.png', cadaSegundos: [4, 10], duracaoSegundos: [7, 10.5], opacidade: 0.55 } },
   // Barou: raios pretos com contorno vermelho caindo do alto, brasas e o leão rugindo ao fundo.
   tirano_atroz: { cor: [225, 30, 45], forma: 'brasa', mov: 'sobe', raios: { cadaSegundos: [2, 5] }, monstro: { imagem: '/assets/temas/tirano-leao-2.png', cadaSegundos: [4, 10], duracaoSegundos: [7, 10.5], opacidade: 0.75 } },
+  // Chigiri: "44°" em rosa magenta caindo (o ângulo da zona dourada dele) e a pantera surgindo ao fundo.
+  felino_celere: { cor: [255, 45, 200], mov: 'cai', texto: '44°', fonte: '800 italic {s}px "Barlow Condensed", Impact, sans-serif', monstro: { imagem: '/assets/temas/felino-pantera.png', cadaSegundos: [5, 12], duracaoSegundos: [6, 9], opacidade: 0.7 } },
   // Os temas das outras armas serão adicionados aos poucos, uma linha por arma.
 };
 

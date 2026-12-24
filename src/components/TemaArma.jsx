@@ -162,6 +162,10 @@ function posicaoOrbita(p, w, h) {
 
 function nova(tema, w, h, espalhada) {
   if (tema.mov === 'orbita') return novaOrbita(espalhada);
+  if (tema.texto) { // texto caindo (ex.: "44°"): os maiores caem mais rápido e brilham mais, como se estivessem mais perto
+    const s = rnd(20, 70);
+    return { x: rnd(0, w), y: espalhada ? rnd(0, h) : -s * 2, s, rot: rnd(-0.12, 0.12), vr: 0, a: 0.16 + ((s - 20) / 50) * 0.5, vx: rnd(-0.15, 0.15), vy: 0.7 + s / 28, fase: 0, txt: tema.texto, fonte: tema.fonte };
+  }
   const { mov } = tema;
   const s = tema.imagem ? rnd(46, 100) : mov === 'corta' ? rnd(6, 14) : rnd(12, 30);
   // Com imagem: as maiores (mais "perto") ficam mais fortes; as menores, mais discretas
@@ -176,7 +180,7 @@ function nova(tema, w, h, espalhada) {
 
 function explosao(tema, w, h) {
   const cx = w / 2, cy = Math.min(h * 0.4, 320);
-  const numeros = tema.mov === 'orbita';
+  const numeros = tema.mov === 'orbita' || !!tema.texto;
   const n = numeros ? 46 : tema.imagem ? 28 : 70;
   return Array.from({ length: n }, () => {
     const ang = rnd(0, Math.PI * 2), v = rnd(numeros ? 3 : 4, numeros ? 10 : 13);
@@ -184,7 +188,7 @@ function explosao(tema, w, h) {
       x: cx, y: cy, rot: numeros ? 0 : rnd(0, 6.28), vr: numeros ? 0 : rnd(-0.12, 0.12),
       s: numeros ? rnd(20, 56) : tema.imagem ? rnd(50, 110) : rnd(14, 34),
       a: numeros ? 0.95 : tema.imagem ? 0.9 : 0.7, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, fase: 0, vida: 1, explosao: true,
-      txt: numeros ? numeroAleatorio() : undefined,
+      txt: numeros ? (tema.texto || numeroAleatorio()) : undefined, fonte: tema.fonte,
     };
   });
 }
@@ -192,7 +196,7 @@ function explosao(tema, w, h) {
 function desenharNumero(ctx, p, x, y, ang, alfa, [r, g, b]) {
   ctx.save();
   ctx.translate(x, y); ctx.rotate(ang);
-  ctx.font = `italic 600 ${p.s}px ${FONTE_NUMEROS}`;
+  ctx.font = p.fonte ? p.fonte.replace('{s}', p.s) : `italic 600 ${p.s}px ${FONTE_NUMEROS}`;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.lineJoin = 'round';
   // halo largo e suave + traço + núcleo mais claro: brilho rosa sem usar sombra (mais leve)
@@ -217,7 +221,7 @@ export function TemaArma({ armaId, ativo = true }) {
     const e = estado.current;
     if (!e.w) { e.w = window.innerWidth; e.h = window.innerHeight; }
     e.tema = tema;
-    const qtd = !tema ? 0 : tema.mov === 'orbita' ? 44 : tema.mov === 'corta' ? 14 : tema.forma === 'fumaca' ? 16 : tema.imagem ? 20 : 34;
+    const qtd = !tema ? 0 : tema.mov === 'orbita' ? 44 : tema.mov === 'corta' ? 14 : tema.forma === 'fumaca' ? 16 : tema.texto ? 26 : tema.imagem ? 20 : 34;
     e.monstro = tema?.monstro ? novoMonstro(e.w, e.h, anterior.current !== undefined && anterior.current !== armaId, tema.monstro) : null;
     e.pecas = Array.from({ length: qtd }, () => nova(tema, e.w, e.h, true));
     if (tema && anterior.current !== undefined && anterior.current !== armaId) {
@@ -260,7 +264,7 @@ export function TemaArma({ armaId, ativo = true }) {
       const traco = TRACO[t.forma];
       const forma = FORMAS[t.forma] || FORMAS.orbe;
       const [r, g, b] = t.cor;
-      ctx.globalCompositeOperation = t.mov === 'orbita' ? 'lighter' : 'source-over';
+      ctx.globalCompositeOperation = t.mov === 'orbita' || t.texto ? 'lighter' : 'source-over';
 
       // Raios pretos com contorno colorido: caem de tempos em tempos e se apagam piscando.
       if (t.raios) {
@@ -320,6 +324,7 @@ export function TemaArma({ armaId, ativo = true }) {
             if (p.y > e.h + m) { p.y = -m; if (t.mov === 'cai') p.x = rnd(0, e.w); } else if (p.y < -m) { p.y = e.h + m; if (t.mov === 'sobe') p.x = rnd(0, e.w); }
           }
         }
+        if (p.txt) { desenharNumero(ctx, p, p.x, p.y, p.rot, p.a, t.cor); continue; }
         const alfa = p.explosao ? p.a * p.vida : p.a;
         ctx.save();
         ctx.translate(p.x, p.y); ctx.rotate(p.rot);
