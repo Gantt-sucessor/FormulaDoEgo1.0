@@ -90,7 +90,7 @@ function desenharCarta(ctx, p, alfa, [r, g, b]) {
 
 // Espada que cai do alto, se crava no chão, vibra e some. t vai de 0 a 1.
 function novaEspada(w, h) { return { x: rnd(0.12, 0.88) * w, chao: rnd(0.8, 0.95) * h, t: 0, dur: seg([4.5, 6]), tom: rnd(-0.18, 0.18), tam: Math.min(h * 0.3, 320) }; }
-function desenharEspada(ctx, sw, [r, g, b]) {
+function desenharEspada(ctx, sw, [r, g, b], img) {
   const queda = 0.16; // fração do tempo gasta caindo
   const k = Math.min(1, sw.t / queda), cai = k * k;
   const depois = Math.max(0, (sw.t - queda) / (1 - queda));
@@ -101,6 +101,10 @@ function desenharEspada(ctx, sw, [r, g, b]) {
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
   ctx.translate(sw.x, ponta); ctx.rotate(sw.tom + vib); // origem = ponta da lâmina; a espada sobe (y negativo)
+  if (img) { // espada em imagem (ponta no centro da borda de baixo)
+    const hh = L * 1.05, ww = (hh * img.naturalWidth) / img.naturalHeight;
+    ctx.globalAlpha = Math.min(1, alfa * 0.95); ctx.drawImage(img, -ww / 2, -hh, ww, hh);
+  } else {
   ctx.beginPath();
   ctx.moveTo(0, 0); ctx.lineTo(-larg, -lam * 0.12); ctx.lineTo(-larg, -lam); ctx.lineTo(larg, -lam); ctx.lineTo(larg, -lam * 0.12); ctx.closePath();
   const gr = ctx.createLinearGradient(-larg, 0, larg, 0);
@@ -113,6 +117,7 @@ function desenharEspada(ctx, sw, [r, g, b]) {
   ctx.fillStyle = `rgba(${r},${g},${b},${0.45 * alfa})`; // empunhadura
   ctx.fillRect(-larg * 0.55, -lam - L * 0.2, larg * 1.1, L * 0.2);
   ctx.beginPath(); ctx.arc(0, -lam - L * 0.22, larg * 0.9, 0, Math.PI * 2); ctx.fillStyle = `rgba(${r},${g},${b},${0.7 * alfa})`; ctx.fill(); // pomo
+  }
   ctx.restore();
   // impacto: anel que se abre no chão e faíscas
   if (depois > 0 && depois < 0.35) {
@@ -244,6 +249,22 @@ function desenharCorrentesOrbita(ctx, e, agora, parado, [r, g, b]) {
       ctx.restore();
     }
   });
+  ctx.restore();
+}
+
+// Figura grande que gira devagar em volta de um ponto da tela (ex.: tubarão circulando, floco de neve gigante).
+// cfg: { imagem, tam (fração do menor lado da tela, altura), pivo: [x, y] no PNG (0 a 1), centro: [x, y] na tela, voltaSegundos (negativo = anti-horário), opacidade }
+function desenharFigura(ctx, e, agora, parado, cfg) {
+  const img = imagemPorSrc(cfg.imagem);
+  if (!img || !img.complete || !img.naturalWidth) return;
+  const dh = Math.min(e.w, e.h) * (cfg.tam || 0.8), dw = (dh * img.naturalWidth) / img.naturalHeight;
+  const pv = cfg.pivo || [0.5, 0.5], ct = cfg.centro || [0.5, 0.5];
+  const ang = parado ? 0 : (agora / ((cfg.voltaSegundos || 90) * 1000)) * Math.PI * 2;
+  const respira = parado ? 1 : 0.88 + 0.12 * Math.sin(agora / 2300);
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = (cfg.opacidade ?? 0.5) * respira;
+  ctx.translate(e.w * ct[0], e.h * ct[1]); ctx.rotate(ang);
+  ctx.drawImage(img, -pv[0] * dw, -pv[1] * dh, dw, dh);
   ctx.restore();
 }
 
@@ -540,9 +561,11 @@ export function TemaArma({ armaId, ativo = true }) {
           const sw = e.espadas[i];
           sw.t += dt / sw.dur;
           if (sw.t >= 1) { e.espadas.splice(i, 1); continue; }
-          desenharEspada(ctx, sw, t.cor);
+          const ie = t.espadas.imagem ? imagemPorSrc(t.espadas.imagem) : null;
+          desenharEspada(ctx, sw, t.cor, ie && ie.complete && ie.naturalWidth ? ie : null);
         }
       }
+      if (t.figura) desenharFigura(ctx, e, agora, reduzido, t.figura);
       if (t.planeta) desenharPlaneta(ctx, e, agora, reduzido, t.cor);
       if (t.rastros) {
         if (!e.rastros) { e.rastros = []; e.proxRastro = seg([1, 2]); }

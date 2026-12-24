@@ -12,6 +12,8 @@
 // trem: true ou { cadaSegundos: [min, max] } (opcional): um trem-bala (silhueta com janelas) cruza a tela em alta velocidade.
 // equalizador: true (opcional): barras de equalizador pulsando no ritmo (~100 bpm) na parte de baixo da tela.
 // correntesOrbita: true (opcional): duas correntes em volta da tela, girando em órbita (elos de frente e de lado).
+// figura: { imagem, tam, pivo, centro, voltaSegundos, opacidade } (opcional): figura grande girando devagar em volta de um ponto (tubarão, floco gigante).
+// espadas também aceita imagem: '/assets/temas/espada.png' (PNG com a ponta no meio da borda de baixo).
 // raios: true (opcional): raios pretos de contorno colorido caindo do alto de tempos em tempos.
 // monstro: { imagem } (opcional): figura grande que aparece e some ao fundo, de tempos em tempos.
 // imagem (opcional): peça em PNG transparente usada no lugar do desenho (public/assets/temas/).
@@ -25,7 +27,7 @@ export const TEMAS_ARMAS = {
   // Bachira: fumaça âmbar subindo e o monstro aparecendo e sumindo ao fundo (recorte em public/assets/temas/).
   abelha_anarquica: { cor: [214, 140, 50], forma: 'fumaca', mov: 'sobe', monstro: { imagem: '/assets/temas/bachira-monstro-2.png', cadaSegundos: [4, 10], duracaoSegundos: [7, 10.5], opacidade: 0.55 } },
   // Barou: raios pretos com contorno vermelho caindo do alto, brasas e o leão rugindo ao fundo.
-  tirano_atroz: { cor: [225, 30, 45], forma: 'brasa', mov: 'sobe', raios: { cadaSegundos: [2, 5] }, monstro: { imagem: '/assets/temas/tirano-leao-2.png', cadaSegundos: [4, 10], duracaoSegundos: [7, 10.5], opacidade: 0.75 } },
+  tirano_atroz: { cor: [225, 30, 45], forma: 'brasa', mov: 'sobe', raios: { cadaSegundos: [2, 5] }, monstro: { imagem: '/assets/temas/tirano-leao-3.png', cadaSegundos: [4, 10], duracaoSegundos: [7, 10.5], opacidade: 0.75 } },
   // Chigiri: "44°" em rosa magenta caindo (o ângulo da zona dourada dele) e a pantera surgindo ao fundo.
   felino_celere: { cor: [255, 45, 200], mov: 'cai', texto: '44°', fonte: '800 italic {s}px "Barlow Condensed", Impact, sans-serif', monstro: { imagem: '/assets/temas/felino-pantera.png', cadaSegundos: [5, 12], duracaoSegundos: [6, 9], opacidade: 0.7 } },
   // Nagi: caveirinhas azul-ciano subindo devagar (almas) e a caveira da aura dele surgindo ao fundo.
@@ -34,18 +36,18 @@ export const TEMAS_ARMAS = {
   carrasco_sintetico: { cor: [232, 92, 38], forma: 'carta', mov: 'cai', correntes: true },
   // Isagi (Arauto Vigilante): radar de torre de vigia varrendo a tela com pontinhos que acendem ao ser "vistos", e fagulhas verdes caindo.
   arauto_vigilante: { cor: [40, 225, 190], forma: 'brasa', mov: 'cai', radar: true },
-  // Vândalo Duelista: respingos de tinta (grafite de rua) caindo em laranja claro e, de tempos em tempos, uma espada que cai e se crava no chão.
-  vandalo_duelista: { cor: [255, 175, 85], forma: 'respingo', mov: 'cai', espadas: { cadaSegundos: [4, 9] } },
-  // Esqualo Sideral (Kurona): um planeta rosa percorrendo sua órbita com um satélite roxo; a bola faz "uma-dois" entre os dois. Estrelas ao fundo.
-  esqualo_sideral: { cor: [236, 72, 200], forma: 'brasa', mov: 'flutua', planeta: true },
+  // Vândalo Duelista: respingos de tinta (grafite de rua) caindo em laranja claro e, de tempos em tempos, uma espada (imagem) que cai e se crava no chão.
+  vandalo_duelista: { cor: [255, 175, 85], forma: 'respingo', mov: 'cai', espadas: { cadaSegundos: [4, 9], imagem: '/assets/temas/espada.png' } },
+  // Esqualo Sideral (Kurona): um tubarão rosa e roxo circulando o sistema solar, com um planeta rosa percorrendo sua órbita e um satélite roxo; a bola faz "uma-dois" entre os dois. Estrelas ao fundo.
+  esqualo_sideral: { cor: [236, 72, 200], forma: 'brasa', mov: 'flutua', planeta: true, figura: { imagem: '/assets/temas/tubarao.png', tam: 1.25, pivo: [0.45, 0.58], voltaSegundos: 70, opacidade: 0.5 } },
   // Karasu (Corvo Pejorativo): penas roxas caindo e balançando, e o corvo da aura dele surgindo ao fundo.
   corvo_pejorativo: { cor: [150, 85, 240], forma: 'pena', mov: 'cai', monstro: { imagem: '/assets/temas/corvo-corvo.png', cadaSegundos: [5, 12], duracaoSegundos: [6, 9], opacidade: 0.7 } },
   // Eita (Shinobi Absconso): shurikens verdes girando e caindo; de vez em quando um rastro de velocidade cruza a tela (ele "rouba gols das sombras").
   shinobi_absconso: { cor: [90, 235, 45], forma: 'shuriken', mov: 'cai', rastros: { cadaSegundos: [3, 7] } },
   // Trem Sônico: riscos de velocidade cinza claro e, de tempos em tempos, um trem-bala passa disparado pela tela.
   trem_sonico: { cor: [205, 210, 222], forma: 'risco', mov: 'corta', trem: { cadaSegundos: [6, 12] } },
-  // Sadista Frígido: flocos de neve azul-gelo caindo e balançando devagar.
-  sadista_frigido: { cor: [80, 175, 255], forma: 'floco', mov: 'cai' },
+  // Sadista Frígido: flocos de neve azul-gelo caindo e balançando devagar, com um floco gigante girando bem devagar no meio.
+  sadista_frigido: { cor: [80, 175, 255], forma: 'floco', mov: 'cai', figura: { imagem: '/assets/temas/floco-grande.png', tam: 0.8, voltaSegundos: 160, opacidade: 0.55 } },
   // Ritmista Limítrofe (breakdance): notas musicais subindo e um equalizador pulsando no batimento no pé da tela.
   ritmista_limitrofe: { cor: [255, 205, 45], forma: 'nota', mov: 'sobe', equalizador: true },
   // Igarashi (Devoto Iluminado): correntes pálidas girando em órbita pela tela como no mangá, correntes penduradas nas bordas e faíscas de luz subindo.
