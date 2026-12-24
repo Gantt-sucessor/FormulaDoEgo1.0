@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ARMAS } from '../data/armas.js';
+import { definirFotoCard } from '../api/fichas.js';
 import { caminhoIconeArma } from '../data/icones-armas.js';
 import {
   POSICOES, statsDoCartao, overallDe, raridadeDe, corDoCartao, lerFoto, guardarFoto, prepararFoto, cartaoComoImagem,
@@ -34,37 +35,55 @@ const rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 const FORMA = 'polygon(8% 0, 50% 3%, 92% 0, 100% 6%, 100% 90%, 50% 100%, 0 90%, 0 6%)';
 
 /** Card do jogador: os números mudam conforme a ficha é preenchida. A foto é a da arma ou a que o jogador escolher. */
-export function CartaoJogador({ f, fichaId, toast }) {
+export function CartaoJogador({ f, fichaId, toast, atualizar, somenteLeitura = false }) {
   const arma = ARMAS.find((a) => a.id === f.armaId);
   const stats = statsDoCartao(f);
   const overall = overallDe(stats);
   const raridade = raridadeDe(f.nivel);
   const cor = corDoCartao(f);
-  const [fotoPropria, setFotoPropria] = useState(() => lerFoto(fichaId));
+  const [fotoLocal, setFotoLocal] = useState(() => lerFoto(fichaId));
   const [armaFalhou, setArmaFalhou] = useState(false);
   const entrada = useRef(null);
+  const fotoPropria = f.fotoCard || fotoLocal;
 
-  useEffect(() => { setFotoPropria(lerFoto(fichaId)); }, [fichaId]);
+  useEffect(() => { setFotoLocal(lerFoto(fichaId)); }, [fichaId]);
   useEffect(() => { setArmaFalhou(false); }, [f.armaId]);
 
   const fotoArma = f.armaId && !armaFalhou ? caminhoIconeArma(f.armaId) : null;
   const foto = fotoPropria || fotoArma;
   const mostrarToast = (m, t) => (toast ? toast(m, t) : undefined);
+  const semColuna = (e) => /foto_card/i.test(e?.message || '') || /column|coluna/i.test(e?.message || '');
+
+  const gravar = async (url) => {
+    guardarFoto(fichaId, url); // cópia neste aparelho (vale mesmo se o banco falhar)
+    setFotoLocal(url);
+    if (!fichaId) return mostrarToast(url ? 'Foto escolhida. Ela vai para a ficha assim que você criá-la.' : 'Foto removida.');
+    try {
+      await definirFotoCard(fichaId, url);
+      atualizar?.({ fotoCard: url });
+      return mostrarToast(url ? 'Foto do card salva na ficha.' : 'Foto do card removida.');
+    } catch (e) {
+      return mostrarToast(semColuna(e)
+        ? 'O banco ainda não tem a coluna da foto (rode supabase/migracao-foto-card.sql). Por enquanto ela fica só neste aparelho.'
+        : 'Não consegui salvar a foto na ficha; ela ficou só neste aparelho.', 'erro');
+    }
+  };
+
+  // Ficha recém-criada com foto escolhida antes: manda para o banco uma vez.
+  const enviada = useRef(false);
+  useEffect(() => {
+    if (somenteLeitura || !fichaId || !fotoLocal || f.fotoCard || enviada.current) return;
+    enviada.current = true;
+    definirFotoCard(fichaId, fotoLocal).then(() => atualizar?.({ fotoCard: fotoLocal })).catch(() => {});
+  }, [fichaId, fotoLocal, f.fotoCard]);
 
   const escolher = async (e) => {
     const arquivo = e.target.files?.[0];
     e.target.value = '';
     if (!arquivo) return;
-    try {
-      const url = await prepararFoto(arquivo);
-      if (!guardarFoto(fichaId, url)) return mostrarToast('A foto é grande demais para guardar neste aparelho. Tente uma menor.', 'erro');
-      setFotoPropria(url);
-      return mostrarToast('Foto do card trocada (fica salva neste aparelho).');
-    } catch (err) {
-      return mostrarToast(err.message, 'erro');
-    }
+    try { await gravar(await prepararFoto(arquivo)); } catch (err) { mostrarToast(err.message, 'erro'); }
   };
-  const voltarFotoDaArma = () => { guardarFoto(fichaId, ''); setFotoPropria(''); };
+  const voltarFotoDaArma = () => gravar('');
 
   const baixar = async () => {
     const url = await cartaoComoImagem({
@@ -83,7 +102,7 @@ export function CartaoJogador({ f, fichaId, toast }) {
           }}>
             {foto ? (
               <img src={foto} alt="" className="absolute inset-x-0 top-0 h-[78%] w-full object-cover object-top"
-                onError={() => (fotoPropria ? setFotoPropria('') : setArmaFalhou(true))} />
+                onError={() => (fotoPropria ? setFotoLocal('') : setArmaFalhou(true))} />
             ) : (
               <div className="absolute inset-x-0 top-[10%] flex justify-center text-[110px] leading-none opacity-30" aria-hidden>👤</div>
             )}
@@ -109,12 +128,12 @@ export function CartaoJogador({ f, fichaId, toast }) {
         </div>
       </div>
       <div className="mt-2 flex flex-wrap justify-center gap-2">
-        <button type="button" className="btn btn-mini btn-fantasma" onClick={() => entrada.current?.click()}>📷 {fotoPropria ? 'Trocar foto' : fotoArma ? 'Usar outra foto' : 'Escolher foto'}</button>
-        {fotoPropria && fotoArma && <button type="button" className="btn btn-mini btn-fantasma" onClick={voltarFotoDaArma}>Foto da arma</button>}
+        {!somenteLeitura && <button type="button" className="btn btn-mini btn-fantasma" onClick={() => entrada.current?.click()}>📷 {fotoPropria ? 'Trocar foto' : fotoArma ? 'Usar outra foto' : 'Escolher foto'}</button>}
+        {!somenteLeitura && fotoPropria && fotoArma && <button type="button" className="btn btn-mini btn-fantasma" onClick={voltarFotoDaArma}>Foto da arma</button>}
         <button type="button" className="btn btn-mini btn-fantasma" onClick={baixar}>⬇ Baixar card</button>
-        <input ref={entrada} type="file" accept="image/*" className="hidden" onChange={escolher} />
+        {!somenteLeitura && <input ref={entrada} type="file" accept="image/*" className="hidden" onChange={escolher} />}
       </div>
-      <p className="mt-1 text-center text-[12px] text-mudo">Card {raridade.nome} · a foto fica salva só neste aparelho.</p>
+      <p className="mt-1 text-center text-[12px] text-mudo">Card {raridade.nome}{somenteLeitura ? '' : ' · a foto fica salva na ficha'}.</p>
     </div>
   );
 }

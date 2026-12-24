@@ -33,6 +33,12 @@ export async function atualizarFicha(id, campos) {
   return data;
 }
 
+/** Guarda a foto do card (data URL) na ficha. Dá erro de coluna se a migração foto-card ainda não foi rodada. */
+export async function definirFotoCard(id, foto) {
+  const { error } = await supabase.from('fichas').update({ foto_card: foto || null }).eq('id', id);
+  if (error) throw error;
+}
+
 export async function vincularFichaACampanha(fichaId, campanhaId) {
   return atualizarFicha(fichaId, { campanha_id: campanhaId });
 }

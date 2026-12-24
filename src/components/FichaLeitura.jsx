@@ -8,6 +8,7 @@ import { Pericias } from './Pericias.jsx';
 import { ArmaDetalhe } from './ArmaDetalhe.jsx';
 import { HabilidadeLivro, TextoLivro } from './Habilidade.jsx';
 import { Retratil } from './Retratil.jsx';
+import { CartaoJogador } from './CartaoJogador.jsx';
 import { buscarEfeito } from '../regras/efeitos.js';
 import { listarHabilidadesAtivas } from '../lib/habilidadesAtivas.js';
 import {
@@ -49,6 +50,8 @@ export function FichaLeitura({ row }) {
           </div>
         </div>
       </div>
+
+      <div className="painel"><CartaoJogador f={f} fichaId={row.id} somenteLeitura /></div>
 
       <Secao titulo="Status">
         <div className="grid grid-cols-2 gap-2 min-[520px]:grid-cols-3 md:grid-cols-6">

@@ -38,7 +38,7 @@ export const guardarFoto = (id, dataUrl) => {
 };
 
 /** Lê um arquivo de imagem, recorta em 3:4 (centro) e reduz para caber no armazenamento do navegador. */
-export function prepararFoto(arquivo, largura = 480) {
+export function prepararFoto(arquivo, largura = 360) {
   return new Promise((resolve, reject) => {
     const leitor = new FileReader();
     leitor.onerror = () => reject(new Error('Não consegui ler o arquivo.'));

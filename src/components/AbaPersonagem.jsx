@@ -356,13 +356,13 @@ export function AbaPersonagem({ ficha, toast, criarFicha }) {
       <div className="min-w-0 space-y-4">
         {cabecalho}
         <div className="space-y-3 lg:hidden">
-          <details className="painel"><summary className="cursor-pointer text-[15px] font-semibold">Ver o card do meu jogador</summary><div className="mt-3"><CartaoJogador f={f} fichaId={ficha.registro?.id} toast={toast} /></div></details>
+          <details className="painel"><summary className="cursor-pointer text-[15px] font-semibold">Ver o card do meu jogador</summary><div className="mt-3"><CartaoJogador f={f} fichaId={ficha.registro?.id} toast={toast} atualizar={atualizar} /></div></details>
           <ResumoMovel itens={itens} aoIr={irPara} />
         </div>
         {conteudo}
       </div>
       <div className="sticky top-36 hidden max-h-[calc(100vh-10rem)] space-y-3 overflow-y-auto lg:block">
-        <div className="painel"><CartaoJogador f={f} fichaId={ficha.registro?.id} toast={toast} /></div>
+        <div className="painel"><CartaoJogador f={f} fichaId={ficha.registro?.id} toast={toast} atualizar={atualizar} /></div>
         <ResumoLateral itens={itens} aoIr={irPara} existe={existe} />
       </div>
     </div>

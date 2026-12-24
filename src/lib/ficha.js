@@ -24,7 +24,7 @@ export function fichaVazia() {
     efeitos: [], acoes: acoesVazias(), comBola: true, usadasFluxo: [], turno: 0, rodada: 1,
     fluxo: fluxoVazio(), catalisador: { id: '', potencial: 0 },
     periciaChute: 'precisao', periciaPasse: 'visao_de_jogo',
-    suplementos: [],
+    suplementos: [], fotoCard: '',
   };
 }
 
@@ -70,6 +70,7 @@ export function fichaDoBanco(r) {
     periciaChute: cat.periciaChute || 'precisao',
     periciaPasse: cat.periciaPasse || 'visao_de_jogo',
     suplementos: r.suplementos || [],
+    fotoCard: r.foto_card || '',
   };
 }
 
