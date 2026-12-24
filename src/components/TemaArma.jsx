@@ -125,6 +125,45 @@ function desenharEspada(ctx, sw, [r, g, b]) {
   }
 }
 
+// Planeta em órbita com satélite; a bola faz "uma-dois" entre os dois de tempos em tempos.
+function desenharPlaneta(ctx, e, agora, parado, [r, g, b]) {
+  const volta = Math.PI * 2, ms = parado ? 9000 : agora;
+  const viol = [Math.round(r * 0.62), Math.round(g * 1.2), 255];
+  const cx = e.w * 0.5, cy = e.h * 0.5, rx = e.w * 0.44, ry = Math.min(e.h * 0.24, rx * 0.55), inc = -0.32;
+  const ponto = (an, ax, ay) => ({ x: cx + Math.cos(an) * ax * Math.cos(inc) - Math.sin(an) * ay * Math.sin(inc), y: cy + Math.cos(an) * ax * Math.sin(inc) + Math.sin(an) * ay * Math.cos(inc) });
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  // trilha da órbita
+  ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, inc, 0, volta); ctx.setLineDash([3, 10]); ctx.strokeStyle = `rgba(${r},${g},${b},0.16)`; ctx.lineWidth = 1.2; ctx.stroke(); ctx.setLineDash([]);
+  const P = ponto((ms / 26000) % volta, rx, ry);
+  const R = Math.max(26, Math.min(e.w, e.h) * 0.05);
+  // anel do planeta (metade de trás)
+  const anel = (frente) => { ctx.beginPath(); ctx.ellipse(P.x, P.y, R * 1.9, R * 0.5, -0.35, frente ? 0 : Math.PI, frente ? Math.PI : volta); ctx.strokeStyle = `rgba(${viol[0]},${viol[1]},${viol[2]},${frente ? 0.45 : 0.25})`; ctx.lineWidth = 2; ctx.stroke(); };
+  anel(false);
+  const gp = ctx.createRadialGradient(P.x - R * 0.35, P.y - R * 0.35, R * 0.1, P.x, P.y, R);
+  gp.addColorStop(0, `rgba(255,190,240,0.75)`); gp.addColorStop(0.5, `rgba(${r},${g},${b},0.5)`); gp.addColorStop(1, `rgba(${viol[0]},${viol[1]},${viol[2]},0.12)`);
+  ctx.fillStyle = gp; ctx.beginPath(); ctx.arc(P.x, P.y, R, 0, volta); ctx.fill();
+  const ha = ctx.createRadialGradient(P.x, P.y, R, P.x, P.y, R * 3); ha.addColorStop(0, `rgba(${r},${g},${b},0.16)`); ha.addColorStop(1, `rgba(${r},${g},${b},0)`);
+  ctx.fillStyle = ha; ctx.beginPath(); ctx.arc(P.x, P.y, R * 3, 0, volta); ctx.fill();
+  anel(true);
+  // satélite roxo girando em volta do planeta
+  const sa = (ms / 5200) % volta, rs = R * 3.1;
+  const S = { x: P.x + Math.cos(sa) * rs, y: P.y + Math.sin(sa) * rs * 0.5 };
+  ctx.beginPath(); ctx.ellipse(P.x, P.y, rs, rs * 0.5, 0, 0, volta); ctx.strokeStyle = `rgba(${viol[0]},${viol[1]},${viol[2]},0.14)`; ctx.lineWidth = 1; ctx.stroke();
+  const rr = R * 0.36, gs = ctx.createRadialGradient(S.x - rr * 0.3, S.y - rr * 0.3, 1, S.x, S.y, rr * 2.2);
+  gs.addColorStop(0, `rgba(235,215,255,0.8)`); gs.addColorStop(0.4, `rgba(${viol[0]},${viol[1]},${viol[2]},0.55)`); gs.addColorStop(1, `rgba(${viol[0]},${viol[1]},${viol[2]},0)`);
+  ctx.fillStyle = gs; ctx.beginPath(); ctx.arc(S.x, S.y, rr * 2.2, 0, volta); ctx.fill();
+  // uma-dois: a cada ~4,5 s a bola vai do planeta ao satélite e volta
+  const ciclo = 4500, f = (ms % ciclo) / ciclo;
+  if (f < 0.34) {
+    const u = f / 0.34, tri = u < 0.5 ? u * 2 : (1 - u) * 2, k = tri * tri * (3 - 2 * tri);
+    const bx = P.x + (S.x - P.x) * k, by = P.y + (S.y - P.y) * k;
+    ctx.beginPath(); ctx.moveTo(P.x, P.y); ctx.lineTo(bx, by); ctx.strokeStyle = `rgba(255,220,250,${0.3 * (1 - Math.abs(u - 0.5))})`; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(bx, by, 4.5, 0, volta); ctx.fillStyle = 'rgba(255,240,252,0.9)'; ctx.fill();
+  }
+  ctx.restore();
+}
+
 // Radar de torre de vigia: anéis, mira, feixe girando com rastro e pontinhos que acendem quando o feixe passa.
 function novoBlip() { return { ang: rnd(0, Math.PI * 2), raio: rnd(0.18, 0.95), tam: rnd(2.5, 5) }; }
 function desenharRadar(ctx, e, agora, parado, [r, g, b]) {
@@ -419,6 +458,7 @@ export function TemaArma({ armaId, ativo = true }) {
           desenharEspada(ctx, sw, t.cor);
         }
       }
+      if (t.planeta) desenharPlaneta(ctx, e, agora, reduzido, t.cor);
       if (t.radar) desenharRadar(ctx, e, agora, reduzido, t.cor);
       if (t.correntes) CORRENTES.forEach((cfg, i) => desenharCorrente(ctx, cfg, i, reduzido ? 0 : agora, e.h, e.w, t.cor));
 

@@ -7,6 +7,7 @@
 // forma 'carta': ases de baralho girando · correntes: true (opcional): correntes balançando nas bordas da tela.
 // radar: true (opcional): radar girando ao fundo (anéis, feixe e pontinhos que acendem quando o feixe passa).
 // espadas: true ou { cadaSegundos: [min, max] } (opcional): uma espada cai do alto e se crava no chão, vibra e some.
+// planeta: true (opcional): planeta em órbita elíptica com um satélite e a bola trocando passes (uma-dois) entre eles.
 // raios: true (opcional): raios pretos de contorno colorido caindo do alto de tempos em tempos.
 // monstro: { imagem } (opcional): figura grande que aparece e some ao fundo, de tempos em tempos.
 // imagem (opcional): peça em PNG transparente usada no lugar do desenho (public/assets/temas/).
@@ -31,6 +32,8 @@ export const TEMAS_ARMAS = {
   arauto_vigilante: { cor: [40, 225, 190], forma: 'brasa', mov: 'cai', radar: true },
   // Vândalo Duelista: respingos de tinta (grafite de rua) caindo em laranja claro e, de tempos em tempos, uma espada que cai e se crava no chão.
   vandalo_duelista: { cor: [255, 175, 85], forma: 'respingo', mov: 'cai', espadas: { cadaSegundos: [4, 9] } },
+  // Esqualo Sideral (Kurona): um planeta rosa percorrendo sua órbita com um satélite roxo; a bola faz "uma-dois" entre os dois. Estrelas ao fundo.
+  esqualo_sideral: { cor: [236, 72, 200], forma: 'brasa', mov: 'flutua', planeta: true },
   // Os temas das outras armas serão adicionados aos poucos, uma linha por arma.
 };
 
