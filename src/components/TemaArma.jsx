@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { temaDaArma } from '../data/temas-armas.js';
+import { DESENHOS_TEMA } from '../lib/desenhosTema.js';
 
 /* ============================================================
    TEMA DA ARMA — muda as cores do site e anima peças temáticas atrás do conteúdo.
@@ -77,6 +78,16 @@ function imagemDo(tema) {
 }
 
 // Figura grande (monstro) que surge e some ao fundo de tempos em tempos.
+// monstro.desenho = nome de uma figura desenhada no código (lib/desenhosTema.js), em vez de uma imagem.
+const desenhos = new Map();
+function figuraDoMonstro(cfg, cor) {
+  if (!cfg) return null;
+  if (cfg.desenho) {
+    if (!desenhos.has(cfg.desenho)) desenhos.set(cfg.desenho, DESENHOS_TEMA[cfg.desenho]?.(cor) || null);
+    return desenhos.get(cfg.desenho);
+  }
+  return imagemPorSrc(cfg.imagem);
+}
 function imagemPorSrc(src) {
   if (!src) return null;
   if (!imagens.has(src)) { const i = new Image(); i.src = src; imagens.set(src, i); }
@@ -94,7 +105,7 @@ function desenharMonstro(ctx, m, img, w, h) {
   const alfa = m.opac * Math.sin(Math.PI * Math.min(1, m.t)) ** 1.5;
   if (alfa < 0.01) return;
   const alt = m.altura * (1 + 0.08 * m.t);
-  const larg = (alt * img.naturalWidth) / img.naturalHeight;
+  const larg = (alt * (img.naturalWidth || img.width)) / (img.naturalHeight || img.height);
   const cx = m.lado < 0 ? w * 0.2 : w * 0.8;
   ctx.save();
   ctx.globalAlpha = alfa;
@@ -296,7 +307,7 @@ export function TemaArma({ armaId, ativo = true }) {
         if (!reduzido) {
           if (m.espera > 0) m.espera -= dt; else { m.t += dt / m.dur; if (m.t >= 1) e.monstro = novoMonstro(e.w, e.h, false, t.monstro); }
         }
-        desenharMonstro(ctx, m, imagemPorSrc(t.monstro.imagem), e.w, e.h);
+        desenharMonstro(ctx, m, figuraDoMonstro(t.monstro, t.cor), e.w, e.h);
       }
 
       for (let i = e.pecas.length - 1; i >= 0; i -= 1) {

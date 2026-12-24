@@ -44,7 +44,7 @@ export const PATCHES = [
     data: '2026-12-21',
     titulo: 'Dribles conforme o livro e Cópia 99%',
     itens: [
-      { tipo: 'novo', texto: 'Tema do Espectro Inânime: caveirinhas azul-ciano subindo como almas e a caveira da aura dele surgindo ao fundo da ficha.' },
+      { tipo: 'novo', texto: 'Tema do Espectro Inânime: caveirinhas azul-ciano subindo como almas e a caveira da aura dele (desenhada no código, de frente) surgindo ao fundo da ficha.' },
       { tipo: 'novo', texto: 'Tema do Felino Célere: "44°" em rosa magenta caindo pela ficha e a pantera surgindo como névoa ao fundo.' },
       { tipo: 'novo', texto: 'Tema do Tirano Atroz: raios pretos com contorno vermelho caindo do alto, brasas subindo e o leão rugindo ao fundo da ficha.' },
       { tipo: 'novo', texto: 'Tema da Abelha Anárquica: fumaça âmbar subindo e o monstro do Bachira surgindo como névoa ao fundo da ficha, com as bordas dissolvidas no ambiente (botão "Tema ligado").' },
