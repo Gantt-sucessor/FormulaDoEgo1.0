@@ -68,6 +68,31 @@ function imagemDo(tema) {
   return i.complete && i.naturalWidth ? i : null;
 }
 
+// Figura grande (monstro) que surge e some ao fundo de tempos em tempos.
+function imagemPorSrc(src) {
+  if (!src) return null;
+  if (!imagens.has(src)) { const i = new Image(); i.src = src; imagens.set(src, i); }
+  const i = imagens.get(src);
+  return i.complete && i.naturalWidth ? i : null;
+}
+function novoMonstro(w, h, agora) {
+  const lado = Math.random() < 0.5 ? -1 : 1;
+  return { lado, altura: h * rnd(0.6, 0.9), t: 0, dur: rnd(420, 640), espera: agora ? 0 : rnd(240, 620), gira: rnd(-0.05, 0.05) };
+}
+function desenharMonstro(ctx, m, img, w, h) {
+  if (m.espera > 0 || !img) return;
+  const alfa = 0.34 * Math.sin(Math.PI * Math.min(1, m.t)) ** 1.5;
+  if (alfa < 0.01) return;
+  const alt = m.altura * (1 + 0.08 * m.t);
+  const larg = (alt * img.naturalWidth) / img.naturalHeight;
+  const cx = m.lado < 0 ? w * 0.2 : w * 0.8;
+  ctx.save();
+  ctx.globalAlpha = alfa;
+  ctx.translate(cx, h * 1.04); ctx.rotate(m.gira * (m.t - 0.5)); ctx.scale(m.lado < 0 ? -1 : 1, 1);
+  ctx.drawImage(img, -larg / 2, -alt, larg, alt);
+  ctx.restore();
+}
+
 // ---- Números (Fibonacci, como no mangá) ----
 const FIBONACCI = ['1', '2', '3', '5', '8', '13', '21', '34', '55', '89', '144', '233', '377', '610', '987', '1597', '2584', '4181', '6765', '10946', '17711', '28657', '46368', '75025', '121393'];
 const numeroAleatorio = () => {
@@ -146,7 +171,7 @@ function desenharNumero(ctx, p, x, y, ang, alfa, [r, g, b]) {
 
 export function TemaArma({ armaId, ativo = true }) {
   const canvas = useRef(null);
-  const estado = useRef({ tema: null, pecas: [], w: 0, h: 0 });
+  const estado = useRef({ tema: null, pecas: [], w: 0, h: 0, monstro: null });
   const anterior = useRef(undefined);
   const [clarao, setClarao] = useState({ n: 0, cor: null });
   const tema = ativo ? temaDaArma(armaId) : null;
@@ -158,7 +183,8 @@ export function TemaArma({ armaId, ativo = true }) {
     const e = estado.current;
     if (!e.w) { e.w = window.innerWidth; e.h = window.innerHeight; }
     e.tema = tema;
-    const qtd = !tema ? 0 : tema.mov === 'orbita' ? 44 : tema.mov === 'corta' ? 14 : tema.imagem ? 20 : 34;
+    const qtd = !tema ? 0 : tema.mov === 'orbita' ? 44 : tema.mov === 'corta' ? 14 : tema.forma === 'fumaca' ? 16 : tema.imagem ? 20 : 34;
+    e.monstro = tema?.monstro ? novoMonstro(e.w, e.h, anterior.current !== undefined && anterior.current !== armaId) : null;
     e.pecas = Array.from({ length: qtd }, () => nova(tema, e.w, e.h, true));
     if (tema && anterior.current !== undefined && anterior.current !== armaId) {
       e.pecas.push(...explosao(tema, e.w, e.h));
@@ -199,6 +225,15 @@ export function TemaArma({ armaId, ativo = true }) {
       const [r, g, b] = t.cor;
       ctx.globalCompositeOperation = t.mov === 'orbita' ? 'lighter' : 'source-over';
 
+      // Monstro ao fundo (atrás das peças): aparece, fica um pouco e some; depois espera e volta.
+      if (t.monstro && e.monstro) {
+        const m = e.monstro;
+        if (!reduzido) {
+          if (m.espera > 0) m.espera -= dt; else { m.t += dt / m.dur; if (m.t >= 1) e.monstro = novoMonstro(e.w, e.h, false); }
+        }
+        desenharMonstro(ctx, m, imagemPorSrc(t.monstro.imagem), e.w, e.h);
+      }
+
       for (let i = e.pecas.length - 1; i >= 0; i -= 1) {
         const p = e.pecas[i];
 
@@ -225,7 +260,7 @@ export function TemaArma({ armaId, ativo = true }) {
         // --- Peças e imagens ---
         if (reduzido && !p.explosao) { /* sem movimento: peças ficam paradas */ } else {
           p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
-          if (t.mov === 'flutua' && !p.explosao) { p.fase += 0.01 * dt; p.vx += Math.cos(p.fase) * 0.004; p.vy += Math.sin(p.fase) * 0.004; }
+          if ((t.mov === 'flutua' || t.forma === 'fumaca') && !p.explosao) { p.fase += 0.01 * dt; p.vx += Math.cos(p.fase) * 0.004; p.vy += Math.sin(p.fase) * 0.004; }
           if (p.explosao) { p.vx *= 0.96; p.vy *= 0.96; p.vida -= 0.014 * dt; if (p.vida <= 0) { e.pecas.splice(i, 1); continue; } }
           else {
             const m = p.s * 6;
@@ -240,6 +275,11 @@ export function TemaArma({ armaId, ativo = true }) {
         if (img) {
           ctx.globalAlpha = Math.min(1, alfa);
           ctx.drawImage(img, -p.s / 2, -(p.s * img.naturalHeight) / img.naturalWidth / 2, p.s, (p.s * img.naturalHeight) / img.naturalWidth);
+        } else if (t.forma === 'fumaca') {
+          const raio = p.s * 4;
+          const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, raio);
+          gr.addColorStop(0, `rgba(${r},${g},${b},${Math.min(1, alfa * 1.6)})`); gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
+          ctx.fillStyle = gr; ctx.arc(0, 0, raio, 0, Math.PI * 2); ctx.fill();
         } else if (traco) {
           traco(ctx, p.s); ctx.strokeStyle = `rgba(${r},${g},${b},${alfa})`; ctx.lineWidth = Math.max(1.5, p.s * 0.14); ctx.lineCap = 'round'; ctx.stroke();
         } else {

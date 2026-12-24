@@ -44,6 +44,7 @@ export const PATCHES = [
     data: '2026-12-21',
     titulo: 'Dribles conforme o livro e Cópia 99%',
     itens: [
+      { tipo: 'novo', texto: 'Tema da Abelha Anárquica: fumaça âmbar subindo e o monstro do Bachira aparecendo e sumindo ao fundo da ficha (botão "Tema ligado").' },
       { tipo: 'novo', texto: 'Card do jogador na criação do personagem: os 6 números mudam conforme você preenche atributos e perícias, a moldura muda com o nível e as cores seguem a arma. Foto da arma ou a sua (salva na ficha e visível na ficha pública), e dá para baixar como imagem (nomes longos encolhem para caber).' },
       { tipo: 'correcao', texto: 'Percepção espacial: no modo de percepção total vale qualquer perícia de Cognição (antes dizia só Visão de jogo).' },
       { tipo: 'correcao', texto: 'Talento Move it! corrigido: agora é o 5º turno do mesmo aliado com a bola no seu setor, com devorar de desarme (antes mostrava o texto do antigo Judas).' },
