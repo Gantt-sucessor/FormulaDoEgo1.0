@@ -9,6 +9,7 @@
 // espadas: true ou { cadaSegundos: [min, max] } (opcional): uma espada cai do alto e se crava no chão, vibra e some.
 // planeta: true (opcional): planeta em órbita elíptica com um satélite e a bola trocando passes (uma-dois) entre eles.
 // rastros: true ou { cadaSegundos: [min, max] } (opcional): riscos de velocidade que cruzam a tela de lado a lado.
+// trem: true ou { cadaSegundos: [min, max] } (opcional): um trem-bala (silhueta com janelas) cruza a tela em alta velocidade.
 // raios: true (opcional): raios pretos de contorno colorido caindo do alto de tempos em tempos.
 // monstro: { imagem } (opcional): figura grande que aparece e some ao fundo, de tempos em tempos.
 // imagem (opcional): peça em PNG transparente usada no lugar do desenho (public/assets/temas/).
@@ -39,6 +40,8 @@ export const TEMAS_ARMAS = {
   corvo_pejorativo: { cor: [150, 85, 240], forma: 'pena', mov: 'cai', monstro: { imagem: '/assets/temas/corvo-corvo.png', cadaSegundos: [5, 12], duracaoSegundos: [6, 9], opacidade: 0.7 } },
   // Eita (Shinobi Absconso): shurikens verdes girando e caindo; de vez em quando um rastro de velocidade cruza a tela (ele "rouba gols das sombras").
   shinobi_absconso: { cor: [90, 235, 45], forma: 'shuriken', mov: 'cai', rastros: { cadaSegundos: [3, 7] } },
+  // Trem Sônico: riscos de velocidade cinza claro e, de tempos em tempos, um trem-bala passa disparado pela tela.
+  trem_sonico: { cor: [205, 210, 222], forma: 'risco', mov: 'corta', trem: { cadaSegundos: [6, 12] } },
   // Os temas das outras armas serão adicionados aos poucos, uma linha por arma.
 };
 

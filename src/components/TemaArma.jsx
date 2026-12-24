@@ -177,6 +177,34 @@ function desenharRastro(ctx, rs, [r, g, b]) {
   ctx.restore();
 }
 
+// Trem-bala: vagões com janelas acesas e nariz inclinado, cruzando a tela rápido, com rastro de vento atrás.
+function novoTrem(w, h) { const dir = Math.random() < 0.5 ? 1 : -1, vag = 6, comp = w * 0.17; return { dir, y: rnd(0.62, 0.9) * h, alt: Math.max(26, Math.min(h * 0.075, 70)), vag, comp, total: vag * (comp + 6), x: dir > 0 ? 0 : w, vel: w * 0.021, w }; }
+function desenharTrem(ctx, tr, [r, g, b]) {
+  // espelha para a esquerda quando dir < 0: tudo é desenhado como se fosse para a direita
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  ctx.translate(tr.x, tr.y); ctx.scale(tr.dir, 1);
+  const { alt, comp, vag } = tr, frente = 0; // a frente está em x = frente; os vagões ficam atrás (x negativo)
+  // vento atrás do trem
+  const vento = ctx.createLinearGradient(-tr.total - comp, 0, frente, 0);
+  vento.addColorStop(0, `rgba(${r},${g},${b},0)`); vento.addColorStop(1, `rgba(${r},${g},${b},0.16)`);
+  ctx.fillStyle = vento; ctx.fillRect(-tr.total - comp, -alt * 0.9, tr.total + comp, alt * 1.8);
+  for (let i = 0; i < vag; i += 1) {
+    const x1 = frente - i * (comp + 6), x0 = x1 - comp;
+    ctx.beginPath();
+    if (i === 0) { ctx.moveTo(x0, -alt); ctx.lineTo(x1 - alt * 1.6, -alt); ctx.quadraticCurveTo(x1 - alt * 0.3, -alt * 0.9, x1 + alt * 0.5, -alt * 0.15); ctx.lineTo(x1 + alt * 0.5, 0); ctx.lineTo(x0, 0); }
+    else ctx.rect(x0, -alt, comp, alt);
+    ctx.closePath();
+    ctx.fillStyle = `rgba(${r},${g},${b},0.22)`; ctx.fill();
+    ctx.strokeStyle = `rgba(${r},${g},${b},0.5)`; ctx.lineWidth = 1.4; ctx.stroke();
+    // janelas acesas
+    ctx.fillStyle = 'rgba(235,240,250,0.55)';
+    const nj = 7, aj = alt * 0.28, lj = (comp - alt * 0.6) / nj;
+    for (let j = 0; j < nj; j += 1) { const jx = x0 + alt * 0.3 + j * lj; if (i === 0 && jx + lj * 0.7 > x1 - alt * 1.7) break; ctx.fillRect(jx, -alt * 0.72, lj * 0.7, aj); }
+    ctx.fillStyle = `rgba(${r},${g},${b},0.4)`; ctx.fillRect(x0, -alt * 0.18, comp, alt * 0.05); // faixa lateral
+  }
+  ctx.restore();
+}
+
 // Radar de torre de vigia: anéis, mira, feixe girando com rastro e pontinhos que acendem quando o feixe passa.
 function novoBlip() { return { ang: rnd(0, Math.PI * 2), raio: rnd(0.18, 0.95), tam: rnd(2.5, 5) }; }
 function desenharRadar(ctx, e, agora, parado, [r, g, b]) {
@@ -484,6 +512,20 @@ export function TemaArma({ armaId, ativo = true }) {
           rs.x += rs.dir * rs.vel * dt;
           if ((rs.dir > 0 && rs.x - rs.comp > e.w) || (rs.dir < 0 && rs.x + rs.comp < 0)) { e.rastros.splice(i, 1); continue; }
           desenharRastro(ctx, rs, t.cor);
+        }
+      }
+      if (t.trem) {
+        if (e.proxTrem === undefined) { e.trens = []; e.proxTrem = seg([1.5, 3]); }
+        if (!reduzido) {
+          e.proxTrem -= dt;
+          if (e.proxTrem <= 0) { e.trens.push(novoTrem(e.w, e.h)); e.proxTrem = seg(t.trem.cadaSegundos || [6, 12]); }
+        }
+        for (let i = e.trens.length - 1; i >= 0; i -= 1) {
+          const tr = e.trens[i];
+          tr.x += tr.dir * tr.vel * dt;
+          const fora = tr.dir > 0 ? tr.x - tr.total - tr.comp > tr.w : tr.x + tr.total + tr.comp < 0;
+          if (fora) { e.trens.splice(i, 1); continue; }
+          desenharTrem(ctx, tr, t.cor);
         }
       }
       if (t.radar) desenharRadar(ctx, e, agora, reduzido, t.cor);
