@@ -89,7 +89,7 @@ function desenharCarta(ctx, p, alfa, [r, g, b]) {
 }
 
 // Espada que cai do alto, se crava no chão, vibra e some. t vai de 0 a 1.
-function novaEspada(w, h) { return { x: rnd(0.12, 0.88) * w, chao: rnd(0.8, 0.95) * h, t: 0, dur: seg([4.5, 6]), tom: rnd(-0.18, 0.18), tam: Math.min(h * 0.3, 320) }; }
+function novaEspada(w, h) { return { x: rnd(0.12, 0.88) * w, chao: rnd(0.8, 0.95) * h, t: 0, dur: seg([4.5, 6]), tom: rnd(-0.18, 0.18), tam: Math.min(h * 0.5, 520) }; }
 function desenharEspada(ctx, sw, [r, g, b], img) {
   const queda = 0.16; // fração do tempo gasta caindo
   const k = Math.min(1, sw.t / queda), cai = k * k;
@@ -131,7 +131,7 @@ function desenharEspada(ctx, sw, [r, g, b], img) {
 }
 
 // Planeta em órbita com satélite; a bola faz "uma-dois" entre os dois de tempos em tempos.
-function desenharPlaneta(ctx, e, agora, parado, [r, g, b]) {
+function desenharPlaneta(ctx, e, agora, parado, [r, g, b], cfg) {
   const volta = Math.PI * 2, ms = parado ? 9000 : agora;
   const viol = [Math.round(r * 0.62), Math.round(g * 1.2), 255];
   const cx = e.w * 0.5, cy = e.h * 0.5, rx = e.w * 0.44, ry = Math.min(e.h * 0.24, rx * 0.55), inc = -0.32;
@@ -158,6 +158,18 @@ function desenharPlaneta(ctx, e, agora, parado, [r, g, b]) {
   const rr = R * 0.36, gs = ctx.createRadialGradient(S.x - rr * 0.3, S.y - rr * 0.3, 1, S.x, S.y, rr * 2.2);
   gs.addColorStop(0, `rgba(235,215,255,0.8)`); gs.addColorStop(0.4, `rgba(${viol[0]},${viol[1]},${viol[2]},0.55)`); gs.addColorStop(1, `rgba(${viol[0]},${viol[1]},${viol[2]},0)`);
   ctx.fillStyle = gs; ctx.beginPath(); ctx.arc(S.x, S.y, rr * 2.2, 0, volta); ctx.fill();
+  // tubarão nadando na mesma órbita do planeta, com a cabeça na frente; vira de lado (achata) ao inverter o sentido na horizontal
+  const tub = cfg && cfg.tubarao ? imagemPorSrc(cfg.tubarao) : null;
+  if (tub && tub.complete && tub.naturalWidth) {
+    const at = parado ? 3.4 : (ms / 19000 + Math.PI) % volta, A = ponto(at, rx, ry), B = ponto(at + 0.02, rx, ry);
+    const dx = B.x - A.x, dy = B.y - A.y, v = Math.hypot(dx, dy) || 1, sinal = dx >= 0 ? 1 : -1;
+    const sx = -Math.max(-1, Math.min(1, dx / (v * 0.4))); // a imagem olha para a esquerda: espelha para ir à direita
+    const dh = Math.min(e.w, e.h) * 0.3, dw = (dh * tub.naturalWidth) / tub.naturalHeight;
+    ctx.save();
+    ctx.globalAlpha = 0.8; ctx.translate(A.x, A.y); ctx.rotate(Math.atan2(dy * sinal, dx * sinal)); ctx.scale(sx, 1);
+    ctx.drawImage(tub, -dw * 0.45, -dh * 0.55, dw, dh);
+    ctx.restore();
+  }
   // uma-dois: a cada ~4,5 s a bola vai do planeta ao satélite e volta
   const ciclo = 4500, f = (ms % ciclo) / ciclo;
   if (f < 0.34) {
@@ -566,7 +578,7 @@ export function TemaArma({ armaId, ativo = true }) {
         }
       }
       if (t.figura) desenharFigura(ctx, e, agora, reduzido, t.figura);
-      if (t.planeta) desenharPlaneta(ctx, e, agora, reduzido, t.cor);
+      if (t.planeta) desenharPlaneta(ctx, e, agora, reduzido, t.cor, t.planeta);
       if (t.rastros) {
         if (!e.rastros) { e.rastros = []; e.proxRastro = seg([1, 2]); }
         if (!reduzido) {

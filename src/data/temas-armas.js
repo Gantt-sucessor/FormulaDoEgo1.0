@@ -13,7 +13,7 @@
 // equalizador: true (opcional): barras de equalizador pulsando no ritmo (~100 bpm) na parte de baixo da tela.
 // correntesOrbita: true (opcional): duas correntes em volta da tela, girando em órbita (elos de frente e de lado).
 // figura: { imagem, tam, pivo, centro, voltaSegundos, opacidade } (opcional): figura grande girando devagar em volta de um ponto (tubarão, floco gigante).
-// espadas também aceita imagem: '/assets/temas/espada.png' (PNG com a ponta no meio da borda de baixo).
+// espadas também aceita imagem: '/assets/temas/espada-2.png' (PNG com a ponta no meio da borda de baixo; sem fundo).
 // raios: true (opcional): raios pretos de contorno colorido caindo do alto de tempos em tempos.
 // monstro: { imagem } (opcional): figura grande que aparece e some ao fundo, de tempos em tempos.
 // imagem (opcional): peça em PNG transparente usada no lugar do desenho (public/assets/temas/).
@@ -37,9 +37,9 @@ export const TEMAS_ARMAS = {
   // Isagi (Arauto Vigilante): radar de torre de vigia varrendo a tela com pontinhos que acendem ao ser "vistos", e fagulhas verdes caindo.
   arauto_vigilante: { cor: [40, 225, 190], forma: 'brasa', mov: 'cai', radar: true },
   // Vândalo Duelista: respingos de tinta (grafite de rua) caindo em laranja claro e, de tempos em tempos, uma espada (imagem) que cai e se crava no chão.
-  vandalo_duelista: { cor: [255, 175, 85], forma: 'respingo', mov: 'cai', espadas: { cadaSegundos: [4, 9], imagem: '/assets/temas/espada.png' } },
+  vandalo_duelista: { cor: [255, 175, 85], forma: 'respingo', mov: 'cai', espadas: { cadaSegundos: [4, 9], imagem: '/assets/temas/espada-2.png' } },
   // Esqualo Sideral (Kurona): um tubarão rosa e roxo circulando o sistema solar, com um planeta rosa percorrendo sua órbita e um satélite roxo; a bola faz "uma-dois" entre os dois. Estrelas ao fundo.
-  esqualo_sideral: { cor: [236, 72, 200], forma: 'brasa', mov: 'flutua', planeta: true, figura: { imagem: '/assets/temas/tubarao.png', tam: 1.25, pivo: [0.45, 0.58], voltaSegundos: 70, opacidade: 0.5 } },
+  esqualo_sideral: { cor: [236, 72, 200], forma: 'brasa', mov: 'flutua', planeta: { tubarao: '/assets/temas/tubarao.png' } },
   // Karasu (Corvo Pejorativo): penas roxas caindo e balançando, e o corvo da aura dele surgindo ao fundo.
   corvo_pejorativo: { cor: [150, 85, 240], forma: 'pena', mov: 'cai', monstro: { imagem: '/assets/temas/corvo-corvo.png', cadaSegundos: [5, 12], duracaoSegundos: [6, 9], opacidade: 0.7 } },
   // Eita (Shinobi Absconso): shurikens verdes girando e caindo; de vez em quando um rastro de velocidade cruza a tela (ele "rouba gols das sombras").

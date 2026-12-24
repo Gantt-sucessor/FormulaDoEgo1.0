@@ -44,7 +44,7 @@ export const PATCHES = [
     data: '2026-12-21',
     titulo: 'Dribles conforme o livro e Cópia 99%',
     itens: [
-      { tipo: 'melhoria', texto: 'Temas retocados: o leão do Tirano Atroz está mais bem desenhado (rosto, olho e presas), a espada do Vândalo Duelista agora é uma imagem, o Esqualo Sideral ganhou um tubarão circulando o sistema solar e o Sadista Frígido um floco de neve gigante no meio.' },
+      { tipo: 'melhoria', texto: 'Temas retocados: o leão do Tirano Atroz está mais bem desenhado (rosto, olho e presas), a espada do Vândalo Duelista agora é uma imagem, o Esqualo Sideral ganhou um tubarão nadando na órbita do planeta e o Sadista Frígido um floco de neve gigante no meio.' },
       { tipo: 'novo', texto: 'Tema do Devoto Iluminado: correntes pálidas girando em órbita pela tela, correntes penduradas nas bordas e faíscas de luz subindo.' },
       { tipo: 'novo', texto: 'Tema do Ritmista Limítrofe: notas musicais amarelas subindo e um equalizador pulsando no ritmo no pé da tela.' },
       { tipo: 'novo', texto: 'Tema do Sadista Frígido: flocos de neve azul-gelo caindo e balançando devagar pela ficha.' },
