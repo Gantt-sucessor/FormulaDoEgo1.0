@@ -5,7 +5,7 @@
 // raios aceita true ou { cadaSegundos: [min, max] }.
 // texto: '44°' (opcional, com mov 'cai'): texto caindo no lugar das peças; fonte: '800 italic {s}px Impact' ({s} = tamanho).
 // raios: true (opcional): raios pretos de contorno colorido caindo do alto de tempos em tempos.
-// monstro: { imagem } ou { desenho: 'caveira' } (figura desenhada no código, sem arquivo) (opcional): figura grande que aparece e some ao fundo, de tempos em tempos.
+// monstro: { imagem } (opcional): figura grande que aparece e some ao fundo, de tempos em tempos.
 // imagem (opcional): peça em PNG transparente usada no lugar do desenho (public/assets/temas/).
 // Formas disponíveis: puzzle, hex, brasa, risco, orbe, losango, engrenagem, folha, estrela, floco, nota, caco,
 //                     pena, cruz, tijolo, quadrado, shuriken.
@@ -21,7 +21,7 @@ export const TEMAS_ARMAS = {
   // Chigiri: "44°" em rosa magenta caindo (o ângulo da zona dourada dele) e a pantera surgindo ao fundo.
   felino_celere: { cor: [255, 45, 200], mov: 'cai', texto: '44°', fonte: '800 italic {s}px "Barlow Condensed", Impact, sans-serif', monstro: { imagem: '/assets/temas/felino-pantera.png', cadaSegundos: [5, 12], duracaoSegundos: [6, 9], opacidade: 0.7 } },
   // Nagi: caveirinhas azul-ciano subindo devagar (almas) e a caveira da aura dele surgindo ao fundo.
-  espectro_inanime: { cor: [70, 200, 235], forma: 'caveira', mov: 'sobe', monstro: { desenho: 'caveira', cadaSegundos: [5, 12], duracaoSegundos: [6, 9], opacidade: 0.7 } },
+  espectro_inanime: { cor: [70, 200, 235], forma: 'caveira', mov: 'sobe', monstro: { imagem: '/assets/temas/espectro-caveira.png', cadaSegundos: [5, 12], duracaoSegundos: [6, 9], opacidade: 0.7 } },
   // Os temas das outras armas serão adicionados aos poucos, uma linha por arma.
 };
 
