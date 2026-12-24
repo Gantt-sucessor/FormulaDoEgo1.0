@@ -16,7 +16,7 @@ export const TEMAS_ARMAS = {
   // Bachira: fumaça âmbar subindo e o monstro aparecendo e sumindo ao fundo (recorte em public/assets/temas/).
   abelha_anarquica: { cor: [214, 140, 50], forma: 'fumaca', mov: 'sobe', monstro: { imagem: '/assets/temas/bachira-monstro-2.png', cadaSegundos: [4, 10], duracaoSegundos: [7, 10.5], opacidade: 0.55 } },
   // Barou: raios pretos com contorno vermelho caindo do alto, brasas e o leão rugindo ao fundo.
-  tirano_atroz: { cor: [225, 30, 45], forma: 'brasa', mov: 'sobe', raios: { cadaSegundos: [2, 5] }, monstro: { imagem: '/assets/temas/tirano-leao.png', cadaSegundos: [4, 10], duracaoSegundos: [7, 10.5], opacidade: 0.55 } },
+  tirano_atroz: { cor: [225, 30, 45], forma: 'brasa', mov: 'sobe', raios: { cadaSegundos: [2, 5] }, monstro: { imagem: '/assets/temas/tirano-leao-2.png', cadaSegundos: [4, 10], duracaoSegundos: [7, 10.5], opacidade: 0.75 } },
   // Os temas das outras armas serão adicionados aos poucos, uma linha por arma.
 };
 
