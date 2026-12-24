@@ -221,6 +221,32 @@ function desenharEqualizador(ctx, e, agora, parado, [r, g, b]) {
   ctx.restore();
 }
 
+// Correntes em órbita: elos ao longo de uma elipse inclinada que gira devagar; a parte de trás fica menor e mais apagada.
+const ORBITAS = [{ rx: 0.46, ry: 0.3, inc: -0.35, vel: 1 / 14000, fase: 0 }, { rx: 0.34, ry: 0.44, inc: 0.5, vel: -1 / 19000, fase: 2 }];
+function desenharCorrentesOrbita(ctx, e, agora, parado, [r, g, b]) {
+  const cx = e.w * 0.5, cy = e.h * 0.5;
+  ctx.save();
+  ORBITAS.forEach((o, oi) => {
+    const rx = o.rx * e.w, ry = o.ry * e.h, perim = Math.PI * (3 * (rx + ry) - Math.sqrt((3 * rx + ry) * (rx + 3 * ry)));
+    const n = Math.max(30, Math.round(perim / 22)), giro = parado ? o.fase : agora * o.vel * Math.PI * 2 + o.fase;
+    const ci = Math.cos(o.inc), si = Math.sin(o.inc);
+    for (let k = 0; k < n; k += 1) {
+      const th = (k / n) * Math.PI * 2 + giro, ex = Math.cos(th) * rx, ey = Math.sin(th) * ry;
+      const x = cx + ex * ci - ey * si, y = cy + ex * si + ey * ci;
+      const dx = -Math.sin(th) * rx, dy = Math.cos(th) * ry;
+      const tang = Math.atan2(dx * si + dy * ci, dx * ci - dy * si);
+      const prof = 0.5 + 0.5 * Math.sin(th + oi); // 0 = atrás, 1 = na frente
+      const tam = 6 + prof * 5, alfa = 0.1 + prof * 0.26;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(tang);
+      ctx.beginPath(); ctx.ellipse(0, 0, tam * 1.15, k % 2 ? tam * 0.28 : tam * 0.62, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(${r},${g},${b},${alfa})`; ctx.lineWidth = 2.2 + prof * 1.4; ctx.stroke();
+      ctx.strokeStyle = `rgba(12,10,8,${alfa * 1.6})`; ctx.lineWidth = 1 + prof * 0.6; ctx.stroke();
+      ctx.restore();
+    }
+  });
+  ctx.restore();
+}
+
 // Radar de torre de vigia: anéis, mira, feixe girando com rastro e pontinhos que acendem quando o feixe passa.
 function novoBlip() { return { ang: rnd(0, Math.PI * 2), raio: rnd(0.18, 0.95), tam: rnd(2.5, 5) }; }
 function desenharRadar(ctx, e, agora, parado, [r, g, b]) {
@@ -547,6 +573,7 @@ export function TemaArma({ armaId, ativo = true }) {
       }
       if (t.equalizador) desenharEqualizador(ctx, e, agora, reduzido, t.cor);
       if (t.radar) desenharRadar(ctx, e, agora, reduzido, t.cor);
+      if (t.correntesOrbita) desenharCorrentesOrbita(ctx, e, agora, reduzido, t.cor);
       if (t.correntes) CORRENTES.forEach((cfg, i) => desenharCorrente(ctx, cfg, i, reduzido ? 0 : agora, e.h, e.w, t.cor));
 
       for (let i = e.pecas.length - 1; i >= 0; i -= 1) {

@@ -11,6 +11,7 @@
 // rastros: true ou { cadaSegundos: [min, max] } (opcional): riscos de velocidade que cruzam a tela de lado a lado.
 // trem: true ou { cadaSegundos: [min, max] } (opcional): um trem-bala (silhueta com janelas) cruza a tela em alta velocidade.
 // equalizador: true (opcional): barras de equalizador pulsando no ritmo (~100 bpm) na parte de baixo da tela.
+// correntesOrbita: true (opcional): duas correntes em volta da tela, girando em órbita (elos de frente e de lado).
 // raios: true (opcional): raios pretos de contorno colorido caindo do alto de tempos em tempos.
 // monstro: { imagem } (opcional): figura grande que aparece e some ao fundo, de tempos em tempos.
 // imagem (opcional): peça em PNG transparente usada no lugar do desenho (public/assets/temas/).
@@ -47,6 +48,8 @@ export const TEMAS_ARMAS = {
   sadista_frigido: { cor: [80, 175, 255], forma: 'floco', mov: 'cai' },
   // Ritmista Limítrofe (breakdance): notas musicais subindo e um equalizador pulsando no batimento no pé da tela.
   ritmista_limitrofe: { cor: [255, 205, 45], forma: 'nota', mov: 'sobe', equalizador: true },
+  // Igarashi (Devoto Iluminado): correntes pálidas girando em órbita pela tela como no mangá, correntes penduradas nas bordas e faíscas de luz subindo.
+  devoto_iluminado: { cor: [235, 218, 160], forma: 'brasa', mov: 'sobe', correntes: true, correntesOrbita: true },
   // Os temas das outras armas serão adicionados aos poucos, uma linha por arma.
 };
 

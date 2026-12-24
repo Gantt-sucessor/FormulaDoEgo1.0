@@ -44,6 +44,7 @@ export const PATCHES = [
     data: '2026-12-21',
     titulo: 'Dribles conforme o livro e Cópia 99%',
     itens: [
+      { tipo: 'novo', texto: 'Tema do Devoto Iluminado: correntes pálidas girando em órbita pela tela, correntes penduradas nas bordas e faíscas de luz subindo.' },
       { tipo: 'novo', texto: 'Tema do Ritmista Limítrofe: notas musicais amarelas subindo e um equalizador pulsando no ritmo no pé da tela.' },
       { tipo: 'novo', texto: 'Tema do Sadista Frígido: flocos de neve azul-gelo caindo e balançando devagar pela ficha.' },
       { tipo: 'novo', texto: 'Tema do Trem Sônico: riscos de velocidade em cinza claro e, de tempos em tempos, um trem-bala que cruza a tela disparado, com janelas acesas.' },
