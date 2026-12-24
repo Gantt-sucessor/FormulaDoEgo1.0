@@ -103,7 +103,7 @@ export function CartaoJogador({ f, fichaId, toast, atualizar, somenteLeitura = f
             clipPath: FORMA, background: `linear-gradient(135deg, ${rgb(cor, 0.5)}, #06080f 50%, ${rgb(cor, 0.3)})`,
           }}>
             {foto ? (
-              <img src={foto} alt="" className="absolute inset-x-0 top-0 h-[78%] w-full object-cover object-top"
+              <img src={foto} alt="" className="absolute inset-0 h-full w-full object-cover object-top"
                 onError={() => (fotoPropria ? setFotoLocal('') : setArmaFalhou(true))} />
             ) : (
               <div className="absolute inset-x-0 top-[10%] flex justify-center text-[110px] leading-none opacity-30" aria-hidden>👤</div>

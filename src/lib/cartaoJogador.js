@@ -89,9 +89,9 @@ export async function cartaoComoImagem({ nome, arma, nivel, posicao, stats, over
   g.fillStyle = fundo; g.fillRect(0, 0, W, H);
   const foto = await carregar(fotoSrc);
   if (foto) {
-    const esc = Math.max(W / foto.width, (H * 0.8) / foto.height);
+    const esc = Math.max(W / foto.width, H / foto.height);
     const w = foto.width * esc; const h = foto.height * esc;
-    g.drawImage(foto, (W - w) / 2, 20, w, h);
+    g.drawImage(foto, (W - w) / 2, 0, w, h);
   }
   const veu = g.createLinearGradient(0, H * 0.45, 0, H);
   veu.addColorStop(0, 'rgba(0,0,0,0)'); veu.addColorStop(0.75, 'rgba(0,0,0,.92)');
