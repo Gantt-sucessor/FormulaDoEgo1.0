@@ -42,6 +42,8 @@ export const TEMAS_ARMAS = {
   shinobi_absconso: { cor: [90, 235, 45], forma: 'shuriken', mov: 'cai', rastros: { cadaSegundos: [3, 7] } },
   // Trem Sônico: riscos de velocidade cinza claro e, de tempos em tempos, um trem-bala passa disparado pela tela.
   trem_sonico: { cor: [205, 210, 222], forma: 'risco', mov: 'corta', trem: { cadaSegundos: [6, 12] } },
+  // Sadista Frígido: flocos de neve azul-gelo caindo e balançando devagar.
+  sadista_frigido: { cor: [80, 175, 255], forma: 'floco', mov: 'cai' },
   // Os temas das outras armas serão adicionados aos poucos, uma linha por arma.
 };
 
