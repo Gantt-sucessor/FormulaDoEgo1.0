@@ -456,6 +456,7 @@ function nova(tema, w, h, espalhada) {
   else { p.vx = rnd(-0.35, 0.35); p.vy = rnd(-0.35, 0.35); }
   if (tema.forma === 'shuriken') { p.s = rnd(16, 40); p.vr = (Math.random() < 0.5 ? -1 : 1) * rnd(0.05, 0.13); p.a = 0.14 + ((p.s - 16) / 24) * 0.22; p.vy = rnd(0.9, 2); p.vx = rnd(-0.25, 0.25); }
   if (tema.forma === 'floco') { p.s = rnd(10, 34); p.a = 0.14 + ((p.s - 10) / 24) * 0.34; p.vy = 0.35 + p.s / 40; p.vx = rnd(-0.2, 0.2); p.vr = rnd(-0.012, 0.012); }
+  if (tema.cor2 && Math.random() < 0.5) p.c2 = true; // segunda cor (ex.: verde e roxo)
   if (tema.forma === 'carta') { p.s = rnd(26, 52); p.naipe = Math.floor(rnd(0, 4)); p.a = 0.14 + ((p.s - 26) / 26) * 0.2; p.rot = rnd(-0.7, 0.7); p.vr = rnd(-0.008, 0.008); p.vy = rnd(0.6, 1.4); }
   if (tema.forma === 'caveira') { p.rot = rnd(-0.35, 0.35); p.vr = rnd(-0.004, 0.004); p.a = rnd(0.12, 0.3); }
   return p;
@@ -623,6 +624,7 @@ export function TemaArma({ armaId, ativo = true }) {
 
       for (let i = e.pecas.length - 1; i >= 0; i -= 1) {
         const p = e.pecas[i];
+        const [r, g, b] = p.c2 && t.cor2 ? t.cor2 : t.cor; // cor desta peça (alterna com cor2 se o tema tiver)
 
         // --- Números em órbita ---
         if (p.orb) {

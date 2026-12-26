@@ -15,6 +15,7 @@
 // figura: { imagem, tam, pivo, centro, voltaSegundos, opacidade } (opcional): figura grande girando devagar em volta de um ponto (tubarão, floco gigante).
 // espadas também aceita imagem: '/assets/temas/espada-3.png' (PNG com a ponta no meio da borda de baixo; sem fundo).
 // monstro.tamanho: [min, max] (opcional): altura da figura em fração da altura da tela (padrão [0.6, 0.9]).
+// cor2: [r, g, b] (opcional): segunda cor; metade das peças usa cada uma (ex.: verde e roxo).
 // raios: true (opcional): raios pretos de contorno colorido caindo do alto de tempos em tempos.
 // monstro: { imagem } (opcional): figura grande que aparece e some ao fundo, de tempos em tempos.
 // imagem (opcional): peça em PNG transparente usada no lugar do desenho (public/assets/temas/).
@@ -59,6 +60,8 @@ export const TEMAS_ARMAS = {
   amalgamo_lugubre: { cor: [40, 170, 90], forma: 'olho', mov: 'flutua', monstro: { imagem: '/assets/temas/amalgamo-bocas.png', cadaSegundos: [4, 9], duracaoSegundos: [7, 11], opacidade: 0.75, tamanho: [0.8, 1.1] } },
   // Hiena Impertinente: pegadas de pata laranja caindo pela ficha e a hiena surgindo ao fundo.
   hiena_impertinente: { cor: [238, 125, 35], forma: 'pata', mov: 'cai', monstro: { imagem: '/assets/temas/hiena.png', cadaSegundos: [5, 12], duracaoSegundos: [6, 9], opacidade: 0.6, tamanho: [0.7, 1] } },
+  // Serpente Sentinela: escamas (losangos) verdes e roxas flutuando juntas e a serpente surgindo ao fundo.
+  serpente_sentinela: { cor: [95, 225, 110], cor2: [175, 95, 255], forma: 'losango', mov: 'flutua', monstro: { imagem: '/assets/temas/serpente-cabeca.png', cadaSegundos: [5, 12], duracaoSegundos: [6, 9], opacidade: 0.7, tamanho: [0.65, 0.95] } },
   // Os temas das outras armas serão adicionados aos poucos, uma linha por arma.
 };
 

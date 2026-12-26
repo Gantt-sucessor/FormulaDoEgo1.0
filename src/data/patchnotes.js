@@ -45,6 +45,7 @@ export const PATCHES = [
     titulo: 'Dribles conforme o livro e Cópia 99%',
     itens: [
       { tipo: 'melhoria', texto: 'Temas retocados: o leão do Tirano Atroz está mais bem desenhado (rosto, olho e presas), a espada do Vândalo Duelista agora é uma imagem, o Esqualo Sideral ganhou um tubarão nadando na órbita do planeta e o Sadista Frígido um floco de neve gigante e transparente no meio.' },
+      { tipo: 'novo', texto: 'Tema da Serpente Sentinela: escamas verdes e roxas flutuando juntas e a serpente surgindo ao fundo de tempos em tempos.' },
       { tipo: 'novo', texto: 'Tema da Hiena Impertinente: pegadas de pata laranja caindo pela ficha e a hiena surgindo ao fundo de tempos em tempos.' },
       { tipo: 'novo', texto: 'Tema do Amálgamo Lúgubre: olhos soltos em verde escuro flutuando e o emaranhado de bocas e olhos surgindo ao fundo, sem forma definida.' },
       { tipo: 'novo', texto: 'Tema do Ímpio Lascivo: brasas rosas subindo e os dois dragões (cabeça e corpo) surgindo bem grandes ao fundo de tempos em tempos.' },
