@@ -14,6 +14,7 @@
 // correntesOrbita: true (opcional): duas correntes em volta da tela, girando em órbita (elos de frente e de lado).
 // figura: { imagem, tam, pivo, centro, voltaSegundos, opacidade } (opcional): figura grande girando devagar em volta de um ponto (tubarão, floco gigante).
 // espadas também aceita imagem: '/assets/temas/espada-3.png' (PNG com a ponta no meio da borda de baixo; sem fundo).
+// asas: true (opcional): asas de dragão (rosa) batendo devagar atrás da ficha.
 // raios: true (opcional): raios pretos de contorno colorido caindo do alto de tempos em tempos.
 // monstro: { imagem } (opcional): figura grande que aparece e some ao fundo, de tempos em tempos.
 // imagem (opcional): peça em PNG transparente usada no lugar do desenho (public/assets/temas/).
@@ -47,11 +48,13 @@ export const TEMAS_ARMAS = {
   // Trem Sônico: riscos de velocidade cinza claro e, de tempos em tempos, um trem-bala passa disparado pela tela.
   trem_sonico: { cor: [205, 210, 222], forma: 'risco', mov: 'corta', trem: { cadaSegundos: [6, 12] } },
   // Sadista Frígido: flocos de neve azul-gelo caindo e balançando devagar, com um floco gigante girando bem devagar no meio.
-  sadista_frigido: { cor: [80, 175, 255], forma: 'floco', mov: 'cai', figura: { imagem: '/assets/temas/floco-grande.png', tam: 0.8, voltaSegundos: 160, opacidade: 0.55 } },
+  sadista_frigido: { cor: [80, 175, 255], forma: 'floco', mov: 'cai', figura: { imagem: '/assets/temas/floco-grande.png', tam: 0.8, voltaSegundos: 160, opacidade: 0.25 } },
   // Ritmista Limítrofe (breakdance): notas musicais subindo e um equalizador pulsando no batimento no pé da tela.
   ritmista_limitrofe: { cor: [255, 205, 45], forma: 'nota', mov: 'sobe', equalizador: true },
   // Igarashi (Devoto Iluminado): correntes pálidas girando em órbita pela tela como no mangá, correntes penduradas nas bordas e faíscas de luz subindo.
   devoto_iluminado: { cor: [235, 218, 160], forma: 'brasa', mov: 'sobe', correntes: true, correntesOrbita: true },
+  // Shidou (Ímpio Lascivo): asas de dragão rosa batendo atrás da ficha, brasas rosas subindo e o dragão (cabeça e corpo) surgindo ao fundo.
+  impio_lascivo: { cor: [245, 70, 185], forma: 'brasa', mov: 'sobe', asas: true, monstro: { imagem: '/assets/temas/impio-dragao.png', cadaSegundos: [5, 12], duracaoSegundos: [6, 9], opacidade: 0.6 } },
   // Os temas das outras armas serão adicionados aos poucos, uma linha por arma.
 };
 
