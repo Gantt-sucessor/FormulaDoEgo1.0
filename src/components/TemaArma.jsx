@@ -54,6 +54,11 @@ const FORMAS = {
     c.moveTo(-s * 0.62, 0); c.quadraticCurveTo(0, -s * 0.62, s * 0.62, 0); c.quadraticCurveTo(0, s * 0.62, -s * 0.62, 0);
     c.moveTo(s * 0.2, 0); c.arc(0, 0, s * 0.2, 0, Math.PI * 2, true);
   },
+  // Pegada de pata: almofada e quatro dedos
+  pata: (c, s) => {
+    c.ellipse(0, s * 0.2, s * 0.3, s * 0.23, 0, 0, Math.PI * 2);
+    [[-0.34, -0.1], [-0.12, -0.32], [0.12, -0.32], [0.34, -0.1]].forEach(([x, y]) => { c.moveTo(s * (x + 0.11), s * y); c.ellipse(s * x, s * y, s * 0.11, s * 0.14, 0, 0, Math.PI * 2); });
+  },
   hex: (c, s) => poligono(c, 6, s * 0.6, 1, 0),
   brasa: (c, s) => { c.arc(0, 0, s * 0.22, 0, Math.PI * 2); },
   orbe: (c, s) => { c.arc(0, 0, s * 0.5, 0, Math.PI * 2); },

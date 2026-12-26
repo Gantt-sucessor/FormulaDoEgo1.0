@@ -19,7 +19,7 @@
 // monstro: { imagem } (opcional): figura grande que aparece e some ao fundo, de tempos em tempos.
 // imagem (opcional): peça em PNG transparente usada no lugar do desenho (public/assets/temas/).
 // Formas disponíveis: puzzle, hex, brasa, risco, orbe, losango, engrenagem, folha, estrela, floco, nota, caco,
-//                     pena, cruz, tijolo, quadrado, shuriken.
+//                     pena, cruz, tijolo, quadrado, shuriken, caveira, carta, olho, pata, respingo.
 
 export const TEMAS_ARMAS = {
   indomito_mutavel: { cor: [59, 130, 246], forma: 'puzzle', mov: 'cai', imagem: '/assets/temas/luck.png' },
@@ -57,6 +57,8 @@ export const TEMAS_ARMAS = {
   impio_lascivo: { cor: [245, 70, 185], forma: 'brasa', mov: 'sobe', monstro: { imagem: '/assets/temas/impio-dragao.png', cadaSegundos: [5, 12], duracaoSegundos: [6, 9], opacidade: 0.6, tamanho: [0.95, 1.25] } },
   // Amálgamo Lúgubre: verde escuro, olhos soltos flutuando e piscando e o emaranhado de bocas e olhos surgindo ao fundo, sem forma.
   amalgamo_lugubre: { cor: [40, 170, 90], forma: 'olho', mov: 'flutua', monstro: { imagem: '/assets/temas/amalgamo-bocas.png', cadaSegundos: [4, 9], duracaoSegundos: [7, 11], opacidade: 0.75, tamanho: [0.8, 1.1] } },
+  // Hiena Impertinente: pegadas de pata laranja caindo pela ficha e a hiena surgindo ao fundo.
+  hiena_impertinente: { cor: [238, 125, 35], forma: 'pata', mov: 'cai', monstro: { imagem: '/assets/temas/hiena.png', cadaSegundos: [5, 12], duracaoSegundos: [6, 9], opacidade: 0.6, tamanho: [0.7, 1] } },
   // Os temas das outras armas serão adicionados aos poucos, uma linha por arma.
 };
 
