@@ -49,6 +49,11 @@ const FORMAS = {
     c.arc(0, 0, s * 0.22, 0, Math.PI * 2);
     [[0.34, -0.12, 0.08], [-0.3, 0.2, 0.06], [0.12, 0.36, 0.07], [-0.16, -0.34, 0.05], [0.4, 0.22, 0.04]].forEach(([x, y, r]) => { c.moveTo(s * (x + r), s * y); c.arc(s * x, s * y, s * r, 0, Math.PI * 2); });
   },
+  // Olho amendoado com pupila vazada
+  olho: (c, s) => {
+    c.moveTo(-s * 0.62, 0); c.quadraticCurveTo(0, -s * 0.62, s * 0.62, 0); c.quadraticCurveTo(0, s * 0.62, -s * 0.62, 0);
+    c.moveTo(s * 0.2, 0); c.arc(0, 0, s * 0.2, 0, Math.PI * 2, true);
+  },
   hex: (c, s) => poligono(c, 6, s * 0.6, 1, 0),
   brasa: (c, s) => { c.arc(0, 0, s * 0.22, 0, Math.PI * 2); },
   orbe: (c, s) => { c.arc(0, 0, s * 0.5, 0, Math.PI * 2); },
@@ -280,35 +285,6 @@ function desenharFigura(ctx, e, agora, parado, cfg) {
   ctx.restore();
 }
 
-// Asas de dragão atrás da ficha: braço, quatro dedos e membrana com recortes; batem devagar, uma de cada lado do centro.
-const ASA_DEDOS = [[0.98, -0.74], [1.1, -0.4], [1.02, -0.02], [0.8, 0.3]];
-function desenharAsas(ctx, e, agora, parado, [r, g, b]) {
-  const tam = Math.max(e.w * 0.46, 320), ox = e.w * 0.5, oy = e.h * 0.5;
-  ctx.save(); ctx.globalCompositeOperation = 'lighter';
-  [1, -1].forEach((lado) => {
-    const bate = parado ? 0 : Math.sin(agora / 1900 + (lado > 0 ? 0 : 0.6)) * 0.1;
-    ctx.save(); ctx.translate(ox + lado * e.w * 0.015, oy); ctx.scale(lado, 1); ctx.rotate(bate - 0.05); ctx.scale(tam, tam);
-    const W = [0.56, -0.52], E = [0.28, -0.3], B = [0.05, 0.36];
-    // membrana: contorno recortado entre as pontas dos dedos
-    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(...E); ctx.lineTo(...W); ctx.lineTo(...ASA_DEDOS[0]);
-    for (let i = 0; i < ASA_DEDOS.length; i += 1) {
-      const a = ASA_DEDOS[i], c = i === ASA_DEDOS.length - 1 ? B : ASA_DEDOS[i + 1];
-      ctx.quadraticCurveTo((a[0] + c[0]) / 2 - 0.1, (a[1] + c[1]) / 2 + 0.02, c[0], c[1]);
-    }
-    ctx.closePath();
-    const gr = ctx.createLinearGradient(0, 0, 1.1, 0);
-    gr.addColorStop(0, `rgba(${r},${g},${b},0.2)`); gr.addColorStop(1, `rgba(${r},${g},${b},0.05)`);
-    ctx.fillStyle = gr; ctx.fill();
-    ctx.strokeStyle = `rgba(${r},${g},${b},0.38)`; ctx.lineWidth = 0.004; ctx.lineJoin = 'round'; ctx.stroke();
-    // ossos: braço grosso e dedos
-    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(...E); ctx.lineTo(...W); ctx.strokeStyle = `rgba(${r},${g},${b},0.5)`; ctx.lineWidth = 0.012; ctx.lineCap = 'round'; ctx.stroke();
-    ctx.lineWidth = 0.006;
-    ASA_DEDOS.forEach(([x, y]) => { ctx.beginPath(); ctx.moveTo(...W); ctx.lineTo(x, y); ctx.stroke(); });
-    ctx.restore();
-  });
-  ctx.restore();
-}
-
 // Radar de torre de vigia: anéis, mira, feixe girando com rastro e pontinhos que acendem quando o feixe passa.
 function novoBlip() { return { ang: rnd(0, Math.PI * 2), raio: rnd(0.18, 0.95), tam: rnd(2.5, 5) }; }
 function desenharRadar(ctx, e, agora, parado, [r, g, b]) {
@@ -377,7 +353,7 @@ function imagemPorSrc(src) {
 const seg = ([a, b]) => rnd(a, b) * 60;
 function novoMonstro(w, h, agora, cfg = {}) {
   const lado = Math.random() < 0.5 ? -1 : 1;
-  return { lado, altura: h * rnd(0.6, 0.9), t: 0, dur: seg(cfg.duracaoSegundos || [7, 10.5]), espera: agora ? 0 : seg(cfg.cadaSegundos || [4, 10]), gira: rnd(-0.05, 0.05), opac: cfg.opacidade ?? 0.55 };
+  return { lado, altura: h * rnd(...(cfg.tamanho || [0.6, 0.9])), t: 0, dur: seg(cfg.duracaoSegundos || [7, 10.5]), espera: agora ? 0 : seg(cfg.cadaSegundos || [4, 10]), gira: rnd(-0.05, 0.05), opac: cfg.opacidade ?? 0.55 };
 }
 function desenharMonstro(ctx, m, img, w, h) {
   if (m.espera > 0 || !img) return;
@@ -636,7 +612,6 @@ export function TemaArma({ armaId, ativo = true }) {
         }
       }
       if (t.equalizador) desenharEqualizador(ctx, e, agora, reduzido, t.cor);
-      if (t.asas) desenharAsas(ctx, e, agora, reduzido, t.cor);
       if (t.radar) desenharRadar(ctx, e, agora, reduzido, t.cor);
       if (t.correntesOrbita) desenharCorrentesOrbita(ctx, e, agora, reduzido, t.cor);
       if (t.correntes) CORRENTES.forEach((cfg, i) => desenharCorrente(ctx, cfg, i, reduzido ? 0 : agora, e.h, e.w, t.cor));

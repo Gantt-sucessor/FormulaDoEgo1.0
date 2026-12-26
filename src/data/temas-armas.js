@@ -14,7 +14,7 @@
 // correntesOrbita: true (opcional): duas correntes em volta da tela, girando em órbita (elos de frente e de lado).
 // figura: { imagem, tam, pivo, centro, voltaSegundos, opacidade } (opcional): figura grande girando devagar em volta de um ponto (tubarão, floco gigante).
 // espadas também aceita imagem: '/assets/temas/espada-3.png' (PNG com a ponta no meio da borda de baixo; sem fundo).
-// asas: true (opcional): asas de dragão (rosa) batendo devagar atrás da ficha.
+// monstro.tamanho: [min, max] (opcional): altura da figura em fração da altura da tela (padrão [0.6, 0.9]).
 // raios: true (opcional): raios pretos de contorno colorido caindo do alto de tempos em tempos.
 // monstro: { imagem } (opcional): figura grande que aparece e some ao fundo, de tempos em tempos.
 // imagem (opcional): peça em PNG transparente usada no lugar do desenho (public/assets/temas/).
@@ -53,8 +53,10 @@ export const TEMAS_ARMAS = {
   ritmista_limitrofe: { cor: [255, 205, 45], forma: 'nota', mov: 'sobe', equalizador: true },
   // Igarashi (Devoto Iluminado): correntes pálidas girando em órbita pela tela como no mangá, correntes penduradas nas bordas e faíscas de luz subindo.
   devoto_iluminado: { cor: [235, 218, 160], forma: 'brasa', mov: 'sobe', correntes: true, correntesOrbita: true },
-  // Shidou (Ímpio Lascivo): asas de dragão rosa batendo atrás da ficha, brasas rosas subindo e o dragão (cabeça e corpo) surgindo ao fundo.
-  impio_lascivo: { cor: [245, 70, 185], forma: 'brasa', mov: 'sobe', asas: true, monstro: { imagem: '/assets/temas/impio-dragao.png', cadaSegundos: [5, 12], duracaoSegundos: [6, 9], opacidade: 0.6 } },
+  // Shidou (Ímpio Lascivo): brasas rosas subindo e os dois dragões (cabeça e corpo) surgindo bem grandes ao fundo.
+  impio_lascivo: { cor: [245, 70, 185], forma: 'brasa', mov: 'sobe', monstro: { imagem: '/assets/temas/impio-dragao.png', cadaSegundos: [5, 12], duracaoSegundos: [6, 9], opacidade: 0.6, tamanho: [0.95, 1.25] } },
+  // Amálgamo Lúgubre: verde escuro, olhos soltos flutuando e piscando e o emaranhado de bocas e olhos surgindo ao fundo, sem forma.
+  amalgamo_lugubre: { cor: [40, 170, 90], forma: 'olho', mov: 'flutua', monstro: { imagem: '/assets/temas/amalgamo-bocas.png', cadaSegundos: [4, 9], duracaoSegundos: [7, 11], opacidade: 0.75, tamanho: [0.8, 1.1] } },
   // Os temas das outras armas serão adicionados aos poucos, uma linha por arma.
 };
 
