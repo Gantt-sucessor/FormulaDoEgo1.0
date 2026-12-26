@@ -59,6 +59,15 @@ const FORMAS = {
     c.ellipse(0, s * 0.2, s * 0.3, s * 0.23, 0, 0, Math.PI * 2);
     [[-0.34, -0.1], [-0.12, -0.32], [0.12, -0.32], [0.34, -0.1]].forEach(([x, y]) => { c.moveTo(s * (x + 0.11), s * y); c.ellipse(s * x, s * y, s * 0.11, s * 0.14, 0, 0, Math.PI * 2); });
   },
+  // Diabrete: cabeça com chifres, olhos e sorriso vazados
+  diabrete: (c, s) => {
+    c.arc(0, s * 0.05, s * 0.42, 0, Math.PI * 2);
+    c.moveTo(-s * 0.34, -s * 0.2); c.lineTo(-s * 0.5, -s * 0.72); c.lineTo(-s * 0.08, -s * 0.34); c.closePath();
+    c.moveTo(s * 0.34, -s * 0.2); c.lineTo(s * 0.5, -s * 0.72); c.lineTo(s * 0.08, -s * 0.34); c.closePath();
+    c.moveTo(-s * 0.1, 0); c.arc(-s * 0.18, 0, s * 0.08, 0, Math.PI * 2, true);
+    c.moveTo(s * 0.26, 0); c.arc(s * 0.18, 0, s * 0.08, 0, Math.PI * 2, true);
+    c.moveTo(-s * 0.24, s * 0.2); c.quadraticCurveTo(0, s * 0.46, s * 0.24, s * 0.2); c.quadraticCurveTo(0, s * 0.3, -s * 0.24, s * 0.2);
+  },
   hex: (c, s) => poligono(c, 6, s * 0.6, 1, 0),
   brasa: (c, s) => { c.arc(0, 0, s * 0.22, 0, Math.PI * 2); },
   orbe: (c, s) => { c.arc(0, 0, s * 0.5, 0, Math.PI * 2); },
@@ -321,7 +330,7 @@ function novoRamo(w, h) {
     ang += Math.sin(i * 0.28 + fase) * 0.13 + deriva + (-Math.PI / 2 - ang) * 0.02;
     x += Math.cos(ang) * passo; y += Math.sin(ang) * passo;
   }
-  const rosas = [0.5, 0.74, 1].map((f, i) => ({ i: Math.min(n - 1, Math.floor(n * f)), s: rnd(22, 40) * (i === 2 ? 1.15 : 1), rot: rnd(0, 6.28), atraso: i * 0.07 }));
+  const rosas = [0.28, 0.42, 0.56, 0.7, 0.84, 1].map((f, i) => ({ i: Math.min(n - 1, Math.floor(n * f)), s: rnd(22, 40) * (i === 5 ? 1.15 : 1), rot: rnd(0, 6.28) }));
   return { pts, rosas, t: 0, dur: seg([13, 18]) };
 }
 function desenharRamo(ctx, rm, [r, g, b]) {
@@ -346,12 +355,32 @@ function desenharRamo(ctx, rm, [r, g, b]) {
       ctx.fillStyle = `rgba(10,30,110,${0.55 * alfa})`; ctx.fill(); ctx.strokeStyle = `rgba(${r},${g},${b},${0.55 * alfa})`; ctx.lineWidth = 0.9; ctx.stroke();
     }
   }
-  rm.rosas.forEach((ro) => { // desabrocha depois que o caule chega ao ponto
-    const abre = Math.max(0, Math.min(1, (t - 0.3 - ro.atraso * 2) / 0.22));
-    if (abre <= 0 || ro.i >= vis) return;
-    const p = rm.pts[ro.i], e2 = abre * abre * (3 - 2 * abre);
-    desenharRosa(ctx, p.x, p.y, ro.s * (0.2 + 0.8 * e2), ro.rot + (1 - e2) * 1.2, alfa * Math.min(1, abre * 1.5), [r, g, b]);
+  rm.rosas.forEach((ro) => { // a rosa já nasce aberta: aparece assim que o caule chega no ponto
+    const aparece = Math.min(1, (vis - ro.i) / 4);
+    if (aparece <= 0) return;
+    const p = rm.pts[ro.i];
+    desenharRosa(ctx, p.x, p.y, ro.s * (0.75 + 0.25 * aparece), ro.rot, alfa * aparece, [r, g, b]);
   });
+  ctx.restore();
+}
+
+// Círculo mágico no chão (em perspectiva): anéis, runas, pentagrama; surge, gira e some.
+function novoCirculo(w, h) { return { x: rnd(0.15, 0.85) * w, y: rnd(0.55, 0.92) * h, R: rnd(110, 230) * Math.max(0.7, Math.min(w, h) / 700), t: 0, dur: seg([7, 10]), rot: rnd(0, 6.28), vel: rnd(0.15, 0.3) * (Math.random() < 0.5 ? -1 : 1) }; }
+function desenharCirculo(ctx, c, [r, g, b], [r2, g2, b2]) {
+  const alfa = Math.sin(Math.PI * Math.min(1, c.t)) ** 1.2, R = c.R * (0.88 + 0.12 * Math.min(1, c.t * 3));
+  if (alfa < 0.01) return;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  ctx.translate(c.x, c.y); ctx.scale(1, 0.34);
+  const gl = ctx.createRadialGradient(0, 0, R * 0.2, 0, 0, R * 1.15); gl.addColorStop(0, `rgba(${r},${g},${b},${0.16 * alfa})`); gl.addColorStop(1, `rgba(${r},${g},${b},0)`);
+  ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(0, 0, R * 1.15, 0, Math.PI * 2); ctx.fill();
+  ctx.rotate(c.rot + c.t * c.vel * 6);
+  ctx.lineWidth = 2.6; ctx.strokeStyle = `rgba(${r},${g},${b},${0.7 * alfa})`;
+  [1, 0.62, 0.3].forEach((k) => { ctx.beginPath(); ctx.arc(0, 0, R * k, 0, Math.PI * 2); ctx.stroke(); });
+  ctx.lineWidth = 1.4; ctx.strokeStyle = `rgba(${r2},${g2},${b2},${0.65 * alfa})`;
+  ctx.beginPath(); ctx.arc(0, 0, R * 0.93, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); for (let i = 0; i < 5; i += 1) { const a = -Math.PI / 2 + ((i * 2) * Math.PI * 2) / 5; const x = Math.cos(a) * R * 0.93, y = Math.sin(a) * R * 0.93; if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); } ctx.closePath(); ctx.stroke();
+  for (let i = 0; i < 28; i += 1) { const a = (i * Math.PI * 2) / 28, l = i % 2 ? 0.045 : 0.085; ctx.beginPath(); ctx.moveTo(Math.cos(a) * R, Math.sin(a) * R); ctx.lineTo(Math.cos(a) * R * (1 + l), Math.sin(a) * R * (1 + l)); ctx.stroke(); }
+  for (let i = 0; i < 12; i += 1) { const a = (i * Math.PI * 2) / 12 + 0.2; ctx.beginPath(); ctx.arc(Math.cos(a) * R * 0.78, Math.sin(a) * R * 0.78, 3, 0, Math.PI * 2); ctx.fillStyle = `rgba(${r2},${g2},${b2},${0.8 * alfa})`; ctx.fill(); }
   ctx.restore();
 }
 
@@ -522,6 +551,8 @@ function nova(tema, w, h, espalhada) {
   if (tema.forma === 'shuriken') { p.s = rnd(16, 40); p.vr = (Math.random() < 0.5 ? -1 : 1) * rnd(0.05, 0.13); p.a = 0.14 + ((p.s - 16) / 24) * 0.22; p.vy = rnd(0.9, 2); p.vx = rnd(-0.25, 0.25); }
   if (tema.forma === 'floco') { p.s = rnd(10, 34); p.a = 0.14 + ((p.s - 10) / 24) * 0.34; p.vy = 0.35 + p.s / 40; p.vx = rnd(-0.2, 0.2); p.vr = rnd(-0.012, 0.012); }
   if (tema.cor2 && Math.random() < 0.5) p.c2 = true; // segunda cor (ex.: verde e roxo)
+  if (tema.forma === 'fogofatuo') { p.s = rnd(4, 11); p.a = rnd(0.4, 0.8); p.vx = rnd(-0.9, 0.9); p.vy = rnd(-0.9, 0.5); p.vr = 0; }
+  if (tema.forma === 'diabrete') { p.s = rnd(16, 34); p.a = rnd(0.14, 0.34); p.vr = rnd(-0.01, 0.01); }
   if (tema.forma === 'carta') { p.s = rnd(26, 52); p.naipe = Math.floor(rnd(0, 4)); p.a = 0.14 + ((p.s - 26) / 26) * 0.2; p.rot = rnd(-0.7, 0.7); p.vr = rnd(-0.008, 0.008); p.vy = rnd(0.6, 1.4); }
   if (tema.forma === 'caveira') { p.rot = rnd(-0.35, 0.35); p.vr = rnd(-0.004, 0.004); p.a = rnd(0.12, 0.3); }
   return p;
@@ -573,7 +604,7 @@ export function TemaArma({ armaId, ativo = true }) {
     const qtd = !tema || tema.semPecas ? 0 : tema.mov === 'orbita' ? 44 : tema.mov === 'corta' ? 14 : tema.forma === 'fumaca' ? 16 : tema.texto ? 26 : tema.imagem ? 20 : 34;
     e.monstro = tema?.monstro ? novoMonstro(e.w, e.h, anterior.current !== undefined && anterior.current !== armaId, tema.monstro) : null;
     e.pecas = Array.from({ length: qtd }, () => nova(tema, e.w, e.h, true));
-    e.ramos = null;
+    e.ramos = null; e.circulos = null;
     if (tema && !tema.semPecas && anterior.current !== undefined && anterior.current !== armaId) {
       e.pecas.push(...explosao(tema, e.w, e.h));
       setClarao((c) => ({ n: c.n + 1, cor: tema.cor }));
@@ -684,11 +715,24 @@ export function TemaArma({ armaId, ativo = true }) {
         }
       }
       if (t.equalizador) desenharEqualizador(ctx, e, agora, reduzido, t.cor);
+      if (t.circulos) {
+        if (!e.circulos) { e.circulos = []; e.proxCirculo = seg([0.5, 2]); }
+        if (!reduzido) {
+          e.proxCirculo -= dt;
+          if (e.proxCirculo <= 0 && e.circulos.length < 3) { e.circulos.push(novoCirculo(e.w, e.h)); e.proxCirculo = seg([3, 6]); }
+        } else if (!e.circulos.length) { const c0 = novoCirculo(e.w, e.h); c0.t = 0.5; e.circulos.push(c0); }
+        for (let i = e.circulos.length - 1; i >= 0; i -= 1) {
+          const c = e.circulos[i];
+          if (!reduzido) c.t += dt / c.dur;
+          if (c.t >= 1) { e.circulos.splice(i, 1); continue; }
+          desenharCirculo(ctx, c, t.cor, t.cor2 || t.cor);
+        }
+      }
       if (t.rosas) {
         if (!e.ramos) { e.ramos = []; e.proxRamo = 0; }
         if (!reduzido) {
           e.proxRamo -= dt;
-          if (e.proxRamo <= 0 && e.ramos.length < 5) { e.ramos.push(novoRamo(e.w, e.h)); e.proxRamo = seg([2.5, 5]); }
+          if (e.proxRamo <= 0 && e.ramos.length < (t.rosas.max || 5)) { e.ramos.push(novoRamo(e.w, e.h)); e.proxRamo = seg(t.rosas.cadaSegundos || [2.5, 5]); }
         } else if (!e.ramos.length) { for (let k = 0; k < 3; k += 1) { const rm = novoRamo(e.w, e.h); rm.t = 0.65; e.ramos.push(rm); } }
         for (let i = e.ramos.length - 1; i >= 0; i -= 1) {
           const rm = e.ramos[i];
@@ -747,6 +791,14 @@ export function TemaArma({ armaId, ativo = true }) {
           ctx.drawImage(img, -p.s / 2, -(p.s * img.naturalHeight) / img.naturalWidth / 2, p.s, (p.s * img.naturalHeight) / img.naturalWidth);
         } else if (t.forma === 'carta') {
           desenharCarta(ctx, p, alfa, t.cor);
+        } else if (t.forma === 'fogofatuo') { // fogo-fátuo: núcleo brilhante, halo e rastro de chama atrás
+          ctx.rotate(-p.rot + Math.atan2(p.vy, p.vx));
+          const comp = p.s * 6, tr = ctx.createLinearGradient(0, 0, -comp, 0);
+          tr.addColorStop(0, `rgba(${r},${g},${b},${alfa * 0.7})`); tr.addColorStop(1, `rgba(${r},${g},${b},0)`);
+          ctx.fillStyle = tr; ctx.beginPath(); ctx.moveTo(0, -p.s * 0.55); ctx.quadraticCurveTo(-comp * 0.5, -p.s * 0.5, -comp, 0); ctx.quadraticCurveTo(-comp * 0.5, p.s * 0.5, 0, p.s * 0.55); ctx.closePath(); ctx.fill();
+          const hl = ctx.createRadialGradient(0, 0, 0, 0, 0, p.s * 3.2);
+          hl.addColorStop(0, `rgba(255,235,255,${Math.min(1, alfa * 1.1)})`); hl.addColorStop(0.25, `rgba(${r},${g},${b},${alfa * 0.8})`); hl.addColorStop(1, `rgba(${r},${g},${b},0)`);
+          ctx.fillStyle = hl; ctx.beginPath(); ctx.arc(0, 0, p.s * 3.2, 0, Math.PI * 2); ctx.fill();
         } else if (t.forma === 'fumaca') {
           const raio = p.s * 4;
           const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, raio);

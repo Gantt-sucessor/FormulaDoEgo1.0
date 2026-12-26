@@ -16,7 +16,8 @@
 // espadas também aceita imagem: '/assets/temas/espada-3.png' (PNG com a ponta no meio da borda de baixo; sem fundo).
 // monstro.tamanho: [min, max] (opcional): altura da figura em fração da altura da tela (padrão [0.6, 0.9]).
 // cor2: [r, g, b] (opcional): segunda cor; metade das peças usa cada uma (ex.: verde e roxo).
-// rosas: true (opcional): ramos de rosas com caule, espinhos e folhas crescendo pelas bordas e as rosas desabrochando.
+// circulos: true (opcional): círculos mágicos (anéis, runas e pentagrama) surgem no chão, giram e somem. Formas novas: fogofatuo, diabrete.
+// rosas: true ou { max, cadaSegundos } (opcional): ramos de rosas com caule, espinhos e folhas crescendo pelas bordas e as rosas desabrochando.
 // semPecas: true (opcional): tira as peças caindo (fica só o monstro/efeitos).
 // raios: true (opcional): raios pretos de contorno colorido caindo do alto de tempos em tempos.
 // monstro: { imagem } (opcional): figura grande que aparece e some ao fundo, de tempos em tempos.
@@ -28,8 +29,8 @@ export const TEMAS_ARMAS = {
   indomito_mutavel: { cor: [59, 130, 246], forma: 'puzzle', mov: 'cai', imagem: '/assets/temas/luck.png' },
   // Números de Fibonacci girando em espiral pelo site, aparecendo e sumindo, em rosa neon.
   regente_inefavel: { cor: [255, 70, 180], mov: 'orbita' },
-  // Soberano Virtuoso: ramos de rosas azuis (caule com espinhos, folhas e rosas desabrochando) crescendo pelas bordas, em azul vivo, e faíscas azuis subindo.
-  soberano_virtuoso: { cor: [35, 120, 255], forma: 'brasa', mov: 'sobe', rosas: true },
+  // Soberano Virtuoso: ramos de rosas azuis (caule com espinhos, folhas e rosas desabrochando) crescendo pelas bordas, em azul vivo (as rosas já nascem abertas).
+  soberano_virtuoso: { cor: [35, 120, 255], semPecas: true, rosas: { max: 9, cadaSegundos: [1.2, 2.8] } },
   // Bachira: fumaça âmbar subindo e o monstro aparecendo e sumindo ao fundo (recorte em public/assets/temas/).
   abelha_anarquica: { cor: [214, 140, 50], forma: 'fumaca', mov: 'sobe', monstro: { imagem: '/assets/temas/bachira-monstro-2.png', cadaSegundos: [4, 10], duracaoSegundos: [7, 10.5], opacidade: 0.55 } },
   // Barou: raios pretos com contorno vermelho caindo do alto, brasas e o leão rugindo ao fundo.
@@ -66,6 +67,10 @@ export const TEMAS_ARMAS = {
   hiena_impertinente: { cor: [238, 125, 35], forma: 'pata', mov: 'cai', imagem: '/assets/temas/pata.png', monstro: { imagem: '/assets/temas/hiena.png', cadaSegundos: [5, 12], duracaoSegundos: [6, 9], opacidade: 0.6, tamanho: [0.7, 1] } },
   // Serpente Sentinela: só a serpente da imagem (verde e roxa), menor e surgindo com frequência ao fundo da ficha.
   serpente_sentinela: { cor: [95, 225, 110], cor2: [175, 95, 255], semPecas: true, monstro: { imagem: '/assets/temas/serpente-cabeca.png', cadaSegundos: [1.5, 4], duracaoSegundos: [5, 8], opacidade: 0.65, tamanho: [0.28, 0.42] } },
+  // Bruxo Dissidente: fogos-fátuos rosa e roxos voando e círculos mágicos surgindo no chão.
+  bruxo_dissidente: { cor: [238, 72, 205], cor2: [150, 95, 255], forma: 'fogofatuo', mov: 'flutua', circulos: true },
+  // Diabrete Arruaceiro: diabretes amarelos (cabeça com chifres) flutuando e o demoniozinho da imagem surgindo ao fundo.
+  diabrete_arruaceiro: { cor: [255, 214, 40], forma: 'diabrete', mov: 'flutua', monstro: { imagem: '/assets/temas/diabrete.png', cadaSegundos: [4, 10], duracaoSegundos: [6, 9], opacidade: 0.65, tamanho: [0.5, 0.75] } },
   // Os temas das outras armas serão adicionados aos poucos, uma linha por arma.
 };
 
