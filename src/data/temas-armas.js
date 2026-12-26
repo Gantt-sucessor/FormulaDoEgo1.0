@@ -16,6 +16,7 @@
 // espadas também aceita imagem: '/assets/temas/espada-3.png' (PNG com a ponta no meio da borda de baixo; sem fundo).
 // monstro.tamanho: [min, max] (opcional): altura da figura em fração da altura da tela (padrão [0.6, 0.9]).
 // cor2: [r, g, b] (opcional): segunda cor; metade das peças usa cada uma (ex.: verde e roxo).
+// engrenagens: true (opcional): dois trens de engrenagens grandes e engrenadas girando nos cantos da tela.
 // circulos: true (opcional): círculos mágicos (anéis, runas e pentagrama) surgem no chão, giram e somem. Formas novas: fogofatuo, diabrete.
 // rosas: true ou { max, cadaSegundos } (opcional): ramos de rosas com caule, espinhos e folhas crescendo pelas bordas e as rosas desabrochando.
 // semPecas: true (opcional): tira as peças caindo (fica só o monstro/efeitos).
@@ -71,6 +72,10 @@ export const TEMAS_ARMAS = {
   bruxo_dissidente: { cor: [238, 72, 205], cor2: [150, 95, 255], forma: 'fogofatuo', mov: 'flutua', circulos: true },
   // Diabrete Arruaceiro: diabretes amarelos (cabeça com chifres) flutuando e o demoniozinho da imagem surgindo ao fundo.
   diabrete_arruaceiro: { cor: [255, 214, 40], forma: 'diabrete', mov: 'flutua', monstro: { imagem: '/assets/temas/diabrete.png', cadaSegundos: [4, 10], duracaoSegundos: [6, 9], opacidade: 0.65, tamanho: [0.5, 0.75] } },
+  // Nêmesis Cadavérico: fumaça roxa de zumbi subindo e as bocas-fantasma defeituosas da aura dele surgindo ao fundo.
+  nemesis_cadaverico: { cor: [170, 82, 235], forma: 'fumaca', mov: 'sobe', monstro: { imagem: '/assets/temas/nemesis-bocas.png', cadaSegundos: [3, 8], duracaoSegundos: [6, 9], opacidade: 0.75, tamanho: [0.6, 0.9] } },
+  // Autômato Cético: engrenagens grandes engrenadas girando nos cantos, engrenagens pequenas caindo e o olho mecânico surgindo ao fundo.
+  automata_cetico: { cor: [222, 188, 105], forma: 'engrenagem', mov: 'cai', engrenagens: true, monstro: { imagem: '/assets/temas/automata-olho.png', cadaSegundos: [5, 11], duracaoSegundos: [6, 9], opacidade: 0.6, tamanho: [0.55, 0.8] } },
   // Os temas das outras armas serão adicionados aos poucos, uma linha por arma.
 };
 

@@ -384,6 +384,50 @@ function desenharCirculo(ctx, c, [r, g, b], [r2, g2, b2]) {
   ctx.restore();
 }
 
+// Engrenagens grandes engrenadas (os dentes encaixam de verdade): giram em sentidos opostos nos cantos da tela.
+function caminhoEngrenagem(ctx, r, n) {
+  const passo = (Math.PI * 2) / n, fundo = r * 0.84;
+  ctx.beginPath();
+  for (let i = 0; i < n; i += 1) {
+    const a = i * passo;
+    const pts = [[a - passo * 0.27, fundo], [a - passo * 0.13, r], [a + passo * 0.13, r], [a + passo * 0.27, fundo]];
+    pts.forEach(([ang, rr], k) => { const x = Math.cos(ang) * rr, y = Math.sin(ang) * rr; if (i === 0 && k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+  }
+  ctx.closePath();
+}
+function desenharEngrenagem(ctx, x, y, r, n, th, [cr, cg, cb]) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(th);
+  caminhoEngrenagem(ctx, r, n);
+  ctx.fillStyle = `rgba(${cr},${cg},${cb},0.07)`; ctx.fill();
+  ctx.strokeStyle = `rgba(${cr},${cg},${cb},0.4)`; ctx.lineWidth = 1.6; ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 0, r * 0.62, 0, Math.PI * 2); ctx.arc(0, 0, r * 0.2, 0, Math.PI * 2); ctx.stroke();
+  for (let i = 0; i < 6; i += 1) { const a = (i * Math.PI) / 3; ctx.beginPath(); ctx.moveTo(Math.cos(a) * r * 0.2, Math.sin(a) * r * 0.2); ctx.lineTo(Math.cos(a) * r * 0.62, Math.sin(a) * r * 0.62); ctx.lineWidth = r * 0.07; ctx.strokeStyle = `rgba(${cr},${cg},${cb},0.22)`; ctx.stroke(); }
+  ctx.restore();
+}
+// Cada trem de engrenagens: a primeira gira livre; a seguinte fica a um ângulo fixo da anterior e gira engrenada (sentido oposto).
+const TRENS = [
+  { x: 0.07, y: 0.9, gears: [{ r: 170, n: 20 }, { r: 105, n: 12, fi: -0.85 }, { r: 70, n: 8, fi: -0.15 }] },
+  { x: 0.94, y: 0.12, gears: [{ r: 150, n: 18 }, { r: 95, n: 11, fi: 2.35 }, { r: 60, n: 7, fi: 1.4 }] },
+];
+function desenharEngrenagens(ctx, e, agora, parado, cor) {
+  const esc = Math.max(0.7, Math.min(e.w, e.h) / 700);
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  TRENS.forEach((tr, ti) => {
+    let x = e.w * tr.x, y = e.h * tr.y, th = parado ? 0.3 : (agora / 1000) * 0.12 * (ti ? -1 : 1), ant = null;
+    tr.gears.forEach((gr, i) => {
+      const r = gr.r * esc;
+      if (ant) {
+        const phi = gr.fi, d = ant.r * 0.92 + r * 0.92;
+        x += Math.cos(phi) * d; y += Math.sin(phi) * d;
+        th = phi + Math.PI + ((phi - ant.th) * ant.n - Math.PI) / gr.n; // dentes encaixam nos vãos da anterior
+      }
+      desenharEngrenagem(ctx, x, y, r, gr.n, th, cor);
+      ant = { r, n: gr.n, th };
+    });
+  });
+  ctx.restore();
+}
+
 // Radar de torre de vigia: anéis, mira, feixe girando com rastro e pontinhos que acendem quando o feixe passa.
 function novoBlip() { return { ang: rnd(0, Math.PI * 2), raio: rnd(0.18, 0.95), tam: rnd(2.5, 5) }; }
 function desenharRadar(ctx, e, agora, parado, [r, g, b]) {
@@ -741,6 +785,7 @@ export function TemaArma({ armaId, ativo = true }) {
           desenharRamo(ctx, rm, t.cor);
         }
       }
+      if (t.engrenagens) desenharEngrenagens(ctx, e, agora, reduzido, t.cor);
       if (t.radar) desenharRadar(ctx, e, agora, reduzido, t.cor);
       if (t.correntesOrbita) desenharCorrentesOrbita(ctx, e, agora, reduzido, t.cor);
       if (t.correntes) CORRENTES.forEach((cfg, i) => desenharCorrente(ctx, cfg, i, reduzido ? 0 : agora, e.h, e.w, t.cor));
