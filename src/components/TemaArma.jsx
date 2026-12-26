@@ -290,6 +290,104 @@ function desenharFigura(ctx, e, agora, parado, cfg) {
   ctx.restore();
 }
 
+// Rosa desabrochada: camadas de pétalas arredondadas que giram um pouco a cada camada, com miolo em espiral.
+function desenharRosa(ctx, x, y, s, rot, alfa, [r, g, b]) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  const camadas = [[5, 1, 0], [5, 0.72, 0.63], [4, 0.5, 0.2], [3, 0.3, 0.9]];
+  camadas.forEach(([n, k, off], l) => {
+    const R = s * k;
+    for (let i = 0; i < n; i += 1) {
+      const a = off + (i * Math.PI * 2) / n, px = Math.cos(a) * R * 0.42, py = Math.sin(a) * R * 0.42;
+      ctx.beginPath(); ctx.arc(px, py, R * 0.5, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${Math.round(r * (0.35 + 0.18 * l))},${Math.round(g * (0.45 + 0.15 * l))},${b},${0.3 * alfa})`; ctx.fill();
+      ctx.strokeStyle = `rgba(${Math.min(255, r + 70)},${Math.min(255, g + 70)},255,${0.75 * alfa})`; ctx.lineWidth = 1.2; ctx.stroke();
+    }
+  });
+  ctx.beginPath();
+  for (let t = 0; t < 14; t += 0.2) { const rr = (s * 0.17 * t) / 14 * 1.8, px = Math.cos(t * 1.1) * rr, py = Math.sin(t * 1.1) * rr; if (t === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+  ctx.strokeStyle = `rgba(${Math.min(255, r + 110)},${Math.min(255, g + 90)},255,${0.8 * alfa})`; ctx.lineWidth = 1.2; ctx.stroke();
+  ctx.restore();
+}
+
+// Ramo de rosa azul: o caule cresce com espinhos e folhas, as rosas desabrocham e depois tudo se apaga.
+function novoRamo(w, h) {
+  const lado = Math.floor(rnd(0, 3)); // 0 = embaixo, 1 = esquerda, 2 = direita
+  const x0 = lado === 0 ? rnd(0.05, 0.95) * w : lado === 1 ? -10 : w + 10, y0 = lado === 0 ? h + 10 : rnd(0.35, 1) * h;
+  let ang = lado === 0 ? -Math.PI / 2 + rnd(-0.5, 0.5) : lado === 1 ? -0.7 : -Math.PI + 0.7;
+  const n = 46, passo = Math.max(10, h * 0.024), pts = [], fase = rnd(0, 6.28), deriva = rnd(-0.03, 0.03);
+  let x = x0, y = y0;
+  for (let i = 0; i < n; i += 1) {
+    pts.push({ x, y, ang });
+    ang += Math.sin(i * 0.28 + fase) * 0.13 + deriva + (-Math.PI / 2 - ang) * 0.02;
+    x += Math.cos(ang) * passo; y += Math.sin(ang) * passo;
+  }
+  const rosas = [0.5, 0.74, 1].map((f, i) => ({ i: Math.min(n - 1, Math.floor(n * f)), s: rnd(22, 40) * (i === 2 ? 1.15 : 1), rot: rnd(0, 6.28), atraso: i * 0.07 }));
+  return { pts, rosas, t: 0, dur: seg([13, 18]) };
+}
+function desenharRamo(ctx, rm, [r, g, b]) {
+  const t = rm.t, n = rm.pts.length;
+  const cresce = Math.min(1, t / 0.45), alfa = t > 0.82 ? Math.max(0, 1 - (t - 0.82) / 0.18) : 1;
+  const vis = Math.max(2, Math.floor(cresce * n));
+  ctx.save(); ctx.globalCompositeOperation = 'source-over'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); rm.pts.slice(0, vis).forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+  ctx.strokeStyle = `rgba(6,14,50,${0.75 * alfa})`; ctx.lineWidth = 4.2; ctx.stroke();
+  ctx.strokeStyle = `rgba(${r},${g},${b},${0.7 * alfa})`; ctx.lineWidth = 1.5; ctx.stroke();
+  for (let i = 2; i < vis; i += 1) { // espinhos (todo 3º ponto) e folhas (todo 9º)
+    const p = rm.pts[i], lado = i % 2 ? 1 : -1;
+    if (i % 3 === 0) {
+      const a = p.ang + lado * 1.15;
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + Math.cos(a) * 9, p.y + Math.sin(a) * 9); ctx.lineTo(p.x + Math.cos(p.ang) * 4, p.y + Math.sin(p.ang) * 4); ctx.closePath();
+      ctx.fillStyle = `rgba(8,18,64,${0.85 * alfa})`; ctx.fill(); ctx.strokeStyle = `rgba(${r},${g},${b},${0.7 * alfa})`; ctx.lineWidth = 0.9; ctx.stroke();
+    }
+    if (i % 9 === 4) {
+      const a = p.ang + lado * 0.9;
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.quadraticCurveTo(p.x + Math.cos(a + 0.5) * 16, p.y + Math.sin(a + 0.5) * 16, p.x + Math.cos(a) * 28, p.y + Math.sin(a) * 28);
+      ctx.quadraticCurveTo(p.x + Math.cos(a - 0.5) * 16, p.y + Math.sin(a - 0.5) * 16, p.x, p.y);
+      ctx.fillStyle = `rgba(10,30,110,${0.55 * alfa})`; ctx.fill(); ctx.strokeStyle = `rgba(${r},${g},${b},${0.55 * alfa})`; ctx.lineWidth = 0.9; ctx.stroke();
+    }
+  }
+  rm.rosas.forEach((ro) => { // desabrocha depois que o caule chega ao ponto
+    const abre = Math.max(0, Math.min(1, (t - 0.3 - ro.atraso * 2) / 0.22));
+    if (abre <= 0 || ro.i >= vis) return;
+    const p = rm.pts[ro.i], e2 = abre * abre * (3 - 2 * abre);
+    desenharRosa(ctx, p.x, p.y, ro.s * (0.2 + 0.8 * e2), ro.rot + (1 - e2) * 1.2, alfa * Math.min(1, abre * 1.5), [r, g, b]);
+  });
+  ctx.restore();
+}
+
+// Cobra enrolando: o corpo segue uma espiral que respira (aperta e solta), com bandas verdes e roxas, olho e língua.
+function pontoCobra(th, cx, cy, rx, ry) { const k = 0.55 + 0.38 * Math.sin(th * 0.3); return { x: cx + Math.cos(th) * rx * k, y: cy + Math.sin(th) * ry * k }; }
+function desenharCobra(ctx, e, agora, parado, [r, g, b], cor2) {
+  const cx = e.w * 0.5, cy = e.h * 0.56, rx = Math.min(e.w * 0.34, 520), ry = Math.min(e.h * 0.3, 300), esc = Math.max(0.7, Math.min(e.w, e.h) / 700);
+  const cab = parado ? 14 : agora / 2600, N = 96, passo = 0.085;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (let k = N; k >= 0; k -= 1) {
+    const th = cab - k * passo, p = pontoCobra(th, cx, cy, rx, ry);
+    const afina = k > N * 0.6 ? 1 - (k - N * 0.6) / (N * 0.4) : 1, raio = (8 + 8 * Math.sin((1 - k / N) * Math.PI * 0.5 + 0.2)) * esc * (0.4 + 0.6 * afina);
+    const banda = 0.5 + 0.5 * Math.sin(k * 0.55), c = [0, 1, 2].map((i) => Math.round([r, g, b][i] * banda + cor2[i] * (1 - banda)));
+    const alfa = 0.1 + 0.2 * afina;
+    ctx.beginPath(); ctx.arc(p.x, p.y, raio, 0, Math.PI * 2); ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${alfa})`; ctx.fill();
+    ctx.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${alfa * 1.7})`; ctx.lineWidth = 1; ctx.stroke();
+    if (k % 2 === 0) { // escama em losango no meio do corpo
+      ctx.beginPath(); ctx.moveTo(p.x, p.y - raio * 0.55); ctx.lineTo(p.x + raio * 0.4, p.y); ctx.lineTo(p.x, p.y + raio * 0.55); ctx.lineTo(p.x - raio * 0.4, p.y); ctx.closePath();
+      ctx.fillStyle = `rgba(${cor2[0]},${cor2[1]},${cor2[2]},${alfa * 0.9})`; ctx.fill();
+    }
+  }
+  // cabeça: um pouco maior, olho amarelo e língua bifurcada que pisca
+  const H = pontoCobra(cab, cx, cy, rx, ry), A = pontoCobra(cab - 0.03, cx, cy, rx, ry), ang = Math.atan2(H.y - A.y, H.x - A.x);
+  ctx.translate(H.x, H.y); ctx.rotate(ang);
+  const hs = 15 * esc;
+  ctx.beginPath(); ctx.ellipse(hs * 0.4, 0, hs * 1.5, hs * 0.95, 0, 0, Math.PI * 2);
+  ctx.fillStyle = `rgba(${r},${g},${b},0.34)`; ctx.fill(); ctx.strokeStyle = `rgba(${r},${g},${b},0.7)`; ctx.lineWidth = 1.4; ctx.stroke();
+  ctx.beginPath(); ctx.arc(hs * 0.7, -hs * 0.3, hs * 0.2, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,215,90,0.95)'; ctx.fill();
+  const lingua = parado ? 0.6 : 0.5 + 0.5 * Math.sin(agora / 160);
+  if (lingua > 0.25) {
+    ctx.beginPath(); ctx.moveTo(hs * 1.9, 0); ctx.lineTo(hs * (2.9 + lingua), 0); ctx.moveTo(hs * (2.9 + lingua), 0); ctx.lineTo(hs * (3.4 + lingua), -hs * 0.3); ctx.moveTo(hs * (2.9 + lingua), 0); ctx.lineTo(hs * (3.4 + lingua), hs * 0.3);
+    ctx.strokeStyle = `rgba(${cor2[0]},${cor2[1]},${cor2[2]},0.85)`; ctx.lineWidth = 1.5; ctx.stroke();
+  }
+  ctx.restore();
+}
+
 // Radar de torre de vigia: anéis, mira, feixe girando com rastro e pontinhos que acendem quando o feixe passa.
 function novoBlip() { return { ang: rnd(0, Math.PI * 2), raio: rnd(0.18, 0.95), tam: rnd(2.5, 5) }; }
 function desenharRadar(ctx, e, agora, parado, [r, g, b]) {
@@ -505,10 +603,11 @@ export function TemaArma({ armaId, ativo = true }) {
     const e = estado.current;
     if (!e.w) { e.w = window.innerWidth; e.h = window.innerHeight; }
     e.tema = tema;
-    const qtd = !tema ? 0 : tema.mov === 'orbita' ? 44 : tema.mov === 'corta' ? 14 : tema.forma === 'fumaca' ? 16 : tema.texto ? 26 : tema.imagem ? 20 : 34;
+    const qtd = !tema || tema.semPecas ? 0 : tema.mov === 'orbita' ? 44 : tema.mov === 'corta' ? 14 : tema.forma === 'fumaca' ? 16 : tema.texto ? 26 : tema.imagem ? 20 : 34;
     e.monstro = tema?.monstro ? novoMonstro(e.w, e.h, anterior.current !== undefined && anterior.current !== armaId, tema.monstro) : null;
     e.pecas = Array.from({ length: qtd }, () => nova(tema, e.w, e.h, true));
-    if (tema && anterior.current !== undefined && anterior.current !== armaId) {
+    e.ramos = null;
+    if (tema && !tema.semPecas && anterior.current !== undefined && anterior.current !== armaId) {
       e.pecas.push(...explosao(tema, e.w, e.h));
       setClarao((c) => ({ n: c.n + 1, cor: tema.cor }));
     }
@@ -618,6 +717,20 @@ export function TemaArma({ armaId, ativo = true }) {
         }
       }
       if (t.equalizador) desenharEqualizador(ctx, e, agora, reduzido, t.cor);
+      if (t.rosas) {
+        if (!e.ramos) { e.ramos = []; e.proxRamo = 0; }
+        if (!reduzido) {
+          e.proxRamo -= dt;
+          if (e.proxRamo <= 0 && e.ramos.length < 5) { e.ramos.push(novoRamo(e.w, e.h)); e.proxRamo = seg([2.5, 5]); }
+        } else if (!e.ramos.length) { for (let k = 0; k < 3; k += 1) { const rm = novoRamo(e.w, e.h); rm.t = 0.65; e.ramos.push(rm); } }
+        for (let i = e.ramos.length - 1; i >= 0; i -= 1) {
+          const rm = e.ramos[i];
+          if (!reduzido) rm.t += dt / rm.dur;
+          if (rm.t >= 1) { e.ramos.splice(i, 1); continue; }
+          desenharRamo(ctx, rm, t.cor);
+        }
+      }
+      if (t.cobra) desenharCobra(ctx, e, agora, reduzido, t.cor, t.cor2);
       if (t.radar) desenharRadar(ctx, e, agora, reduzido, t.cor);
       if (t.correntesOrbita) desenharCorrentesOrbita(ctx, e, agora, reduzido, t.cor);
       if (t.correntes) CORRENTES.forEach((cfg, i) => desenharCorrente(ctx, cfg, i, reduzido ? 0 : agora, e.h, e.w, t.cor));
