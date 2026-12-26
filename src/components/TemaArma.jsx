@@ -355,39 +355,6 @@ function desenharRamo(ctx, rm, [r, g, b]) {
   ctx.restore();
 }
 
-// Cobra enrolando: o corpo segue uma espiral que respira (aperta e solta), com bandas verdes e roxas, olho e língua.
-function pontoCobra(th, cx, cy, rx, ry) { const k = 0.55 + 0.38 * Math.sin(th * 0.3); return { x: cx + Math.cos(th) * rx * k, y: cy + Math.sin(th) * ry * k }; }
-function desenharCobra(ctx, e, agora, parado, [r, g, b], cor2) {
-  const cx = e.w * 0.5, cy = e.h * 0.56, rx = Math.min(e.w * 0.34, 520), ry = Math.min(e.h * 0.3, 300), esc = Math.max(0.7, Math.min(e.w, e.h) / 700);
-  const cab = parado ? 14 : agora / 2600, N = 96, passo = 0.085;
-  ctx.save(); ctx.globalCompositeOperation = 'lighter';
-  for (let k = N; k >= 0; k -= 1) {
-    const th = cab - k * passo, p = pontoCobra(th, cx, cy, rx, ry);
-    const afina = k > N * 0.6 ? 1 - (k - N * 0.6) / (N * 0.4) : 1, raio = (8 + 8 * Math.sin((1 - k / N) * Math.PI * 0.5 + 0.2)) * esc * (0.4 + 0.6 * afina);
-    const banda = 0.5 + 0.5 * Math.sin(k * 0.55), c = [0, 1, 2].map((i) => Math.round([r, g, b][i] * banda + cor2[i] * (1 - banda)));
-    const alfa = 0.1 + 0.2 * afina;
-    ctx.beginPath(); ctx.arc(p.x, p.y, raio, 0, Math.PI * 2); ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${alfa})`; ctx.fill();
-    ctx.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${alfa * 1.7})`; ctx.lineWidth = 1; ctx.stroke();
-    if (k % 2 === 0) { // escama em losango no meio do corpo
-      ctx.beginPath(); ctx.moveTo(p.x, p.y - raio * 0.55); ctx.lineTo(p.x + raio * 0.4, p.y); ctx.lineTo(p.x, p.y + raio * 0.55); ctx.lineTo(p.x - raio * 0.4, p.y); ctx.closePath();
-      ctx.fillStyle = `rgba(${cor2[0]},${cor2[1]},${cor2[2]},${alfa * 0.9})`; ctx.fill();
-    }
-  }
-  // cabeça: um pouco maior, olho amarelo e língua bifurcada que pisca
-  const H = pontoCobra(cab, cx, cy, rx, ry), A = pontoCobra(cab - 0.03, cx, cy, rx, ry), ang = Math.atan2(H.y - A.y, H.x - A.x);
-  ctx.translate(H.x, H.y); ctx.rotate(ang);
-  const hs = 15 * esc;
-  ctx.beginPath(); ctx.ellipse(hs * 0.4, 0, hs * 1.5, hs * 0.95, 0, 0, Math.PI * 2);
-  ctx.fillStyle = `rgba(${r},${g},${b},0.34)`; ctx.fill(); ctx.strokeStyle = `rgba(${r},${g},${b},0.7)`; ctx.lineWidth = 1.4; ctx.stroke();
-  ctx.beginPath(); ctx.arc(hs * 0.7, -hs * 0.3, hs * 0.2, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,215,90,0.95)'; ctx.fill();
-  const lingua = parado ? 0.6 : 0.5 + 0.5 * Math.sin(agora / 160);
-  if (lingua > 0.25) {
-    ctx.beginPath(); ctx.moveTo(hs * 1.9, 0); ctx.lineTo(hs * (2.9 + lingua), 0); ctx.moveTo(hs * (2.9 + lingua), 0); ctx.lineTo(hs * (3.4 + lingua), -hs * 0.3); ctx.moveTo(hs * (2.9 + lingua), 0); ctx.lineTo(hs * (3.4 + lingua), hs * 0.3);
-    ctx.strokeStyle = `rgba(${cor2[0]},${cor2[1]},${cor2[2]},0.85)`; ctx.lineWidth = 1.5; ctx.stroke();
-  }
-  ctx.restore();
-}
-
 // Radar de torre de vigia: anéis, mira, feixe girando com rastro e pontinhos que acendem quando o feixe passa.
 function novoBlip() { return { ang: rnd(0, Math.PI * 2), raio: rnd(0.18, 0.95), tam: rnd(2.5, 5) }; }
 function desenharRadar(ctx, e, agora, parado, [r, g, b]) {
@@ -730,7 +697,6 @@ export function TemaArma({ armaId, ativo = true }) {
           desenharRamo(ctx, rm, t.cor);
         }
       }
-      if (t.cobra) desenharCobra(ctx, e, agora, reduzido, t.cor, t.cor2);
       if (t.radar) desenharRadar(ctx, e, agora, reduzido, t.cor);
       if (t.correntesOrbita) desenharCorrentesOrbita(ctx, e, agora, reduzido, t.cor);
       if (t.correntes) CORRENTES.forEach((cfg, i) => desenharCorrente(ctx, cfg, i, reduzido ? 0 : agora, e.h, e.w, t.cor));
