@@ -15,12 +15,14 @@ export const RARIDADES = [
 ];
 export const raridadeDe = (nivel) => RARIDADES.find((r) => (nivel || 1) <= r.ate);
 
-/** Número de 1 a 99 de cada atributo: base 50 + 8 por ponto de atributo + 0,8 por ponto nas 3 perícias dele. */
+/** Número de 1 a 99 de cada atributo: base que sobe com o nível (45 no nível 1, +3,5 por nível) + 5 por ponto de atributo + 2 por ponto nas 3 perícias dele.
+ *  Assim o overall evolui de verdade: ~56 no nível 1 e ~80+ no nível 8 numa ficha comum, sem o 0 e o -1 dos atributos "travarem" o número. */
 export function statsDoCartao(f) {
   return ATRIBUTOS.map((a) => {
     const v = f.atributos?.[a.id] ?? 0;
     const soma = a.pericias.reduce((s, p) => s + (f.pericias?.[p] || 0), 0);
-    const valor = Math.min(99, Math.max(1, Math.round(50 + 8 * v + 0.8 * soma)));
+    const base = 45 + 3.5 * ((f.nivel || 1) - 1);
+    const valor = Math.min(99, Math.max(1, Math.round(base + 5 * v + 2 * soma)));
     return { id: a.id, sigla: SIGLAS[a.id], valor };
   });
 }

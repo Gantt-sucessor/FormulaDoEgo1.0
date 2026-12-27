@@ -44,6 +44,7 @@ export const PATCHES = [
     data: '2026-12-21',
     titulo: 'Dribles conforme o livro e Cópia 99%',
     itens: [
+      { tipo: 'melhoria', texto: 'Card do jogador: o overall agora cresce de verdade com o nível (cerca de 56 no nível 1 e acima de 80 no nível 8 numa ficha comum), em vez de ficar parado perto dos 65. Os números dos atributos também usam o nível.' },
       { tipo: 'melhoria', texto: 'Corvo Pejorativo e Emissário Áureo: agora as penas que caem usam a imagem de pena enviada (roxa no Corvo, verde no Emissário).' },
       { tipo: 'melhoria', texto: 'Temas retocados: o leão do Tirano Atroz está mais bem desenhado (rosto, olho e presas), a espada do Vândalo Duelista agora é uma imagem, o Esqualo Sideral ganhou um cardume de tubarões circulando o planeta e o Sadista Frígido um floco de neve gigante e transparente no meio.' },
       { tipo: 'melhoria', texto: 'Tema do Soberano Virtuoso: muitos ramos de rosas azuis (caule com espinhos, folhas e rosas já abertas) crescendo pelas bordas da ficha, em azul vivo, sem as bolinhas caindo.' },
