@@ -12,7 +12,7 @@ import { resolverJogada } from '../regras/dados.js';
 import { aplicarEstadoDoMotor, camposParaBanco, estadoDoMotor, fichaDoBanco, folegoMaximo, pdsMaximo } from '../lib/ficha.js';
 import { useToast } from '../lib/toast.jsx';
 import { GoleiroBot } from './GoleiroBot.jsx';
-import { CampoMestre } from './CampoMestre.jsx';
+import { CampoMestre, OrdemIniciativa, useCampo } from './CampoMestre.jsx';
 
 const hora = (iso) => new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
@@ -129,6 +129,7 @@ export function PainelAoVivo({ campanha, mestre = false }) {
   const [dj, setDj] = useState('');
   const [filtro, setFiltro] = useState('');
   const [novas, setNovas] = useState(new Set());
+  const campo = useCampo(campanha.id);
 
   const carregar = useCallback(async () => {
     const [fs, rs] = await Promise.all([buscarFichasDaCampanha(campanha.id), buscarHistoricoRolagens(campanha.id, 60)]);
@@ -186,7 +187,7 @@ export function PainelAoVivo({ campanha, mestre = false }) {
             </div>
           )}
         </div>
-        {mestre && fichas.length > 0 && <CampoMestre campanhaId={campanha.id} fichas={fichas} abertaId={aberta} aoAbrir={(id) => setAberta(aberta === id ? null : id)} />}
+        {mestre && fichas.length > 0 && <CampoMestre campo={campo} fichas={fichas} abertaId={aberta} aoAbrir={(id) => setAberta(aberta === id ? null : id)} />}
         {fichas.length === 0 ? <p className="painel text-center text-mudo">Ninguém entrou ainda. Passe o código da sala.</p> : (
           <div className="space-y-3">
             {fichas.map((row) => (
@@ -197,6 +198,7 @@ export function PainelAoVivo({ campanha, mestre = false }) {
       </section>
 
       <section className="space-y-4 lg:self-start">
+        {mestre && <OrdemIniciativa fichas={fichas} campo={campo} />}
         {mestre && <GoleiroBot campanha={campanha} rolagens={rolagens} aoRolar={(r) => setRolagens((l) => [r, ...l].slice(0, 120))} />}
         <div className="mb-3 flex items-center justify-between"><Titulo>Rolagens ao vivo</Titulo><span className="legenda">{lista.length}</span></div>
         <div className="mb-3 grid grid-cols-2 gap-2">

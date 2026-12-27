@@ -44,6 +44,7 @@ export const PATCHES = [
     data: '2026-12-21',
     titulo: 'Dribles conforme o livro e Cópia 99%',
     itens: [
+      { tipo: 'novo', texto: 'Painel do mestre: os mini cards do campo agora mostram o nome do time e, ao lado, um símbolo para cada efeito do personagem (passe o mouse para ver qual é, a duração e o que faz). Também há uma caixa de ordem de iniciativa (Destreza + Momento), que se atualiza sozinha com as fichas da mesa.' },
       { tipo: 'novo', texto: 'Painel do mestre: agora tem um campo de futebol com um time em cima e outro embaixo, cada personagem como um mini card (overall, posição, arma, fôlego). O mestre escolhe, em cada card, o time e a posição (goleiro, zagueiro, lateral, meio-campo ou atacante) e o personagem vai para o lugar certo do campo, que é grande o bastante para um 4x4. Dá para renomear os times; clicar no card abre a ficha logo abaixo. Fica salvo neste aparelho.' },
       { tipo: 'melhoria', texto: 'Card do jogador: o overall agora cresce de verdade com o nível (cerca de 56 no nível 1 e acima de 80 no nível 8 numa ficha comum), em vez de ficar parado perto dos 65. Os números dos atributos também usam o nível.' },
       { tipo: 'melhoria', texto: 'Corvo Pejorativo e Emissário Áureo: agora as penas que caem usam a imagem de pena enviada (roxa no Corvo, verde no Emissário).' },
