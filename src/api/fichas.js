@@ -48,3 +48,12 @@ export async function apagarFicha(id) {
   if (error) throw error;
   if (!data || data.length === 0) throw new Error('Essa ficha não pôde ser apagada (sem permissão).');
 }
+
+/** Escuta mudanças feitas nesta ficha por outros aparelhos (ex.: o mestre). Devolve a função que para de escutar. */
+export function escutarFicha(id, aoMudar) {
+  const canal = supabase
+    .channel(`ficha-${id}`)
+    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'fichas', filter: `id=eq.${id}` }, (p) => aoMudar(p.new))
+    .subscribe();
+  return () => supabase.removeChannel(canal);
+}

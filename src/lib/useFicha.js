@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { buscarFicha, criarFicha, atualizarFicha } from '../api/fichas.js';
+import { buscarFicha, criarFicha, atualizarFicha, escutarFicha } from '../api/fichas.js';
+import { CAMPOS_AO_VIVO, chaveAoVivo, lembrar } from './sincronia.js';
 import { entrarNaCampanha } from '../api/campanhas.js';
 import { rolarEEnviar, buscarUltimasRolagens, registrarAcao } from '../api/rolagens.js';
 import { camposParaBanco, fichaDoBanco, fichaVazia } from './ficha.js';
@@ -25,6 +26,7 @@ export function useFicha(idOuNova, usuario) {
   const timer = useRef(null);
   const fila = useRef(Promise.resolve());
   const pronto = useRef(false);
+  const enviados = useRef([]); // valores "ao vivo" que este aparelho já enviou (para reconhecer o eco do próprio salvamento)
   fRef.current = f;
   registroRef.current = registro;
 
@@ -75,6 +77,7 @@ export function useFicha(idOuNova, usuario) {
     const json = JSON.stringify(campos);
     if (json === ultimoSalvo.current) { setStatus('salvo'); return; }
     setStatus('salvando');
+    lembrar(enviados.current, chaveAoVivo(campos));
     try {
       const nova_ = await atualizarFicha(reg.id, campos);
       ultimoSalvo.current = json;
@@ -100,6 +103,29 @@ export function useFicha(idOuNova, usuario) {
     if (JSON.stringify(camposParaBanco(f)) === ultimoSalvo.current) return;
     agendar();
   }, [f, registro?.id, agendar]);
+
+  // O mestre mexe em efeitos, PdE, fôlego, PdS e ações pelo painel dele. Escutamos essas mudanças e atualizamos a ficha aberta na hora;
+  // senão o próximo salvamento do jogador devolveria a lista antiga (efeito que já acabou "reaparecendo").
+  useEffect(() => {
+    if (!registro?.id) return undefined;
+    return escutarFicha(registro.id, (nova_) => {
+      if (!nova_?.id) return;
+      const chave = chaveAoVivo(nova_);
+      if (enviados.current.includes(chave) || chave === chaveAoVivo(camposParaBanco(fRef.current))) return; // eco do que nós mesmos salvamos
+      const doBanco = fichaDoBanco(nova_);
+      const vivos = {
+        efeitos: doBanco.efeitos, pde: doBanco.pde, folego: doBanco.folego, pds: doBanco.pds, acoes: doBanco.acoes,
+        comBola: doBanco.comBola, usadasFluxo: doBanco.usadasFluxo, turno: doBanco.turno, rodada: doBanco.rodada,
+      };
+      // o que o banco tem agora = o que sabíamos dele, com os campos "ao vivo" trocados pelos novos (assim só edições nossas ainda não salvas geram salvamento)
+      const novos = camposParaBanco({ ...fRef.current, ...vivos });
+      const base = ultimoSalvo.current ? JSON.parse(ultimoSalvo.current) : {};
+      CAMPOS_AO_VIVO.forEach((c) => { base[c] = novos[c]; });
+      ultimoSalvo.current = JSON.stringify(base);
+      enviados.current = []; // o que enviamos antes já é passado
+      setF((atual) => ({ ...atual, ...vivos }));
+    });
+  }, [registro?.id]);
 
   const salvarAgora = useCallback(async () => {
     if (timer.current) {

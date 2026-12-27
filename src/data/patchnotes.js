@@ -44,6 +44,7 @@ export const PATCHES = [
     data: '2026-12-21',
     titulo: 'Dribles conforme o livro e Cópia 99%',
     itens: [
+      { tipo: 'correcao', texto: 'Efeitos que já tinham acabado voltavam (e efeitos novos do mestre sumiam): a ficha do jogador guardava a lista antiga e a salvava por cima. Agora a ficha aberta acompanha na hora o que o mestre muda (efeitos, PdE, fôlego, PdS e ações) e não desfaz mais.' },
       { tipo: 'melhoria', texto: 'Diabrete Arruaceiro: agora os diabinhos amarelos que caem usam a imagem enviada (sem fundo), no lugar dos desenhados no código.' },
       { tipo: 'melhoria', texto: 'Camaleão Mimético: entraram também o trem-bala, a corrente, a rosa e o fogo-fátuo, completando os símbolos de todas as classes com tema. O efeito foi otimizado (desenhos menores, montados um por vez e guardados) para não pesar.' },
       { tipo: 'melhoria', texto: 'Camaleão Mimético: agora são duas auras ao mesmo tempo, espalhadas pela tela, mais fortes e mais frequentes, passando por todas as classes sem repetir até acabar a lista. Entraram também os símbolos das outras classes: quebra-cabeça, números, carta de baralho, shuriken, engrenagem, radar, círculo mágico, planeta, espada, floco, pena, pata, gota e a mão de marionete.' },
