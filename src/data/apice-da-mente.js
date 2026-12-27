@@ -99,7 +99,7 @@ export const ARMAS_APICE = [
     tema: 'A visão de jogo transforma aquele grande e complexo jogo em apenas um tabuleiro de xadrez, e é a sua missão de jogar todas as peças na caixa de “derrotadas”.',
     desbloqueia: 'Desbloqueia a jogada “Jiu-jitsu” dessa classe.',
     mecanica_especial: { nome: 'Salud la familia', texto: 'Desbloqueia a jogada “Jiu-jitsu” dessa classe.' },
-    jogada: { id: 'jiu_jitsu', nome: 'Jiu-jitsu', pericia: 'visao_de_jogo', dj: 'J vs J', distancia: 'adjacente', acao: 'Reação',
+    jogada: { id: 'jiu_jitsu', nome: 'Jiu-jitsu', pericia: 'visao_de_jogo', atributo: 'cognicao', dj: 'J vs J', distancia: 'adjacente', acao: 'Reação',
       anormalidade: 'utiliza essa jogada no lugar de dribles. Caso ganhe, pode fazer um passe para um aliado e deixa o roubador caído por 1 turno.' },
     passiva: null,
     habilidades: [

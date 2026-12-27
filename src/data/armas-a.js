@@ -122,7 +122,7 @@ export const ARMAS_A = [
     tema: 'O controle de bola é usado para fazer jogadas inumanas, tendo total noção de onde e como a bola vai. Esse fogo queima, e você está lá para aumentar essa fagulha.',
     desbloqueia: 'Desbloqueia a jogada “Domínio acrobático” dessa classe.',
     mecanica_especial: { nome: 'Bola morta', texto: 'Desbloqueia a jogada “Domínio acrobático”, que pode ser usada em qualquer momento em que a regra permita.' },
-    jogada: { id: 'dominio_acrobatico', nome: 'Domínio acrobático', pericia: 'agilidade', dj: '20 [+1 por oponente em 3x3 m]', distancia: 'pessoal', acao: 'Reação',
+    jogada: { id: 'dominio_acrobatico', nome: 'Domínio acrobático', pericia: 'agilidade', atributo: 'destreza', dj: '20 [+1 por oponente em 3x3 m]', distancia: 'pessoal', acao: 'Reação',
       anormalidade: 'pega a bola em sua posse através de um passe aliado/levantar bola. Caso ganhe, fica no ar por 2 turnos e pode fazer um voleio que dá confuso em interceptá-lo.' },
     passiva: null,
     habilidades: [

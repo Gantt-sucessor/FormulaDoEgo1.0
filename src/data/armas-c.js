@@ -36,7 +36,7 @@ export const ARMAS_C = [
     tema: 'A imprevisibilidade de suas jogadas é algo difícil, diria até impossível, de acompanhar. O verdadeiro objetivo de se jogar não é ganhar: é EXPLODIR!',
     desbloqueia: 'Desbloqueia a jogada “Bicicleta” dessa classe.',
     mecanica_especial: { nome: 'Big bang drive', texto: 'Desbloqueia a jogada “Bicicleta” dessa classe.' },
-    jogada: { id: 'bicicleta', nome: 'Bicicleta', pericia: 'instintos + precisão [utiliza Potência]', dj: 'J vs G', distancia: 'DdC - 3 m', acao: '3 reações',
+    jogada: { id: 'bicicleta', nome: 'Bicicleta', pericia: 'instintos + precisão', pericias_compostas: ['instintos', 'precisao'], divisor: 1, atributo: 'potencia', dj: 'J vs G', distancia: 'DdC - 3 m', acao: '3 reações',
       anormalidade: 'apenas como reação de um passe aliado. Deve-se gastar +1 reação para parar uma bicicleta. Ganha 2 desvantagens caso não esteja no ar.' },
     passiva: null,
     habilidades: [
@@ -158,7 +158,7 @@ export const ARMAS_C = [
     tema: 'O impacto causado pela sua presença no campo é algo de se invejar. Chutes velozes? Apenas os seus, pois ninguém chega nem perto do imperador...',
     desbloqueia: 'Desbloqueia a jogada “Impacto” dessa classe.',
     mecanica_especial: { nome: 'Afirmar soberania', texto: 'Durante seu turno, pode gastar sua ação tática para preparar um chute. Ao receber um passe enquanto com o chute preparado, pode executar um chute gastando uma reação sem a necessidade de dominar. Alvos que forem interceptar têm -1 m de interceptação contra chutes preparados.' },
-    jogada: { id: 'impacto', nome: 'Impacto', pericia: 'especialização + posicionamento ÷ 2', dj: 'J vs G', distancia: 'DdC', acao: 'Ação tática + reação',
+    jogada: { id: 'impacto', nome: 'Impacto', pericia: 'especialização + posicionamento ÷ 2', pericias_compostas: ['especializacao', 'posicionamento'], divisor: 2, atributo: 'potencia', dj: 'J vs G', distancia: 'DdC', acao: 'Ação tática + reação',
       anormalidade: 'interceptadores têm -1 de bônus acumulativo para cada metro percorrido por esse chute a partir do 3º metro.' },
     passiva: null,
     habilidades: [

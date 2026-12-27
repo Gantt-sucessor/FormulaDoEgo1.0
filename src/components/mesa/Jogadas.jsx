@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { JOGADAS } from '../../data/jogadas.js';
+import { ARMAS } from '../../data/armas.js';
+import { MECANICA_CLASSE } from '../../data/jogadas-classe.js';
 import { PERICIAS } from '../../data/pericias.js';
 import { ATRIBUTOS } from '../../data/atributos.js';
 import { Secao, Contador } from '../ui.jsx';
@@ -11,7 +13,7 @@ import { modsAtivos, modsParaJogada, consumirEfeitos, descreverMod } from '../..
 const GRUPOS = { chutes: 'Chutes', passes: 'Passes', dribles: 'Dribles', defesa: 'Defesa', goleiro: 'Goleiro', outras: 'Outras' };
 
 function rotuloPericiaComposta(j) {
-  return `${j.pericias_compostas.map((id) => PERICIAS.find((p) => p.id === id)?.nome || id).join(' + ')} ÷ ${j.divisor}`;
+  return `${j.pericias_compostas.map((id) => PERICIAS.find((p) => p.id === id)?.nome || id).join(' + ')}${j.divisor > 1 ? ` ÷ ${j.divisor}` : ''}`;
 }
 
 const rotuloPericia = (j) => (j.pericias_compostas
@@ -37,6 +39,9 @@ export function Jogadas({ f, rolar, atualizar, toast, existe, abrirFita, registr
   const [livreAtr, setLivreAtr] = useState('potencia');
   const [livrePer, setLivrePer] = useState('');
   const [livreNome, setLivreNome] = useState('');
+  const [resposta, setResposta] = useState(0);
+  const jClasse = ARMAS.find((a) => a.id === f.armaId)?.jogada || null; // jogada exclusiva da classe (ex.: Corte, Motivar)
+  const mecClasse = jClasse ? MECANICA_CLASSE[jClasse.id] : null;
 
   // `extra` soma vantagens/desvantagens/bônus/notas da própria jogada (ex.: cabeceio ofensivo = 1 desvantagem).
   const executar = async (args, jogada = null, extra = {}) => {
@@ -139,6 +144,29 @@ export function Jogadas({ f, rolar, atualizar, toast, existe, abrirFita, registr
     return null;
   };
 
+  // Jogada exclusiva da classe: pergunta o que muda a conta (se precisar), gasta o que for preciso e rola com a perícia certa.
+  const rolarClasse = (valor) => {
+    const r = mecClasse?.aplicar ? mecClasse.aplicar(f, valor) : {};
+    if (r.custoFolego) {
+      if ((f.folego || 0) < r.custoFolego) { toast(`Fôlegos insuficientes (precisa de ${r.custoFolego}).`, 'erro'); return null; }
+      atualizar((atual) => ({ folego: Math.max(0, (atual.folego || 0) - r.custoFolego) }));
+    }
+    setEscolhendo(null);
+    return executar({
+      nomeJogada: jClasse.nome,
+      valorAtributo: f.atributos?.[jClasse.atributo] || 0,
+      valorPericia: valorPericiaDaJogada(f, jClasse),
+      atributoNome: nomeAtributo(jClasse.atributo),
+      periciaNome: rotuloPericia(jClasse),
+    }, jClasse, { vantagens: r.vantagens, desvantagens: r.desvantagens, bonus: r.bonus, notas: r.notas });
+  };
+  const clicarClasse = () => {
+    const p = mecClasse?.pergunta;
+    if (!p) return rolarClasse(undefined);
+    setResposta(typeof p.padrao === 'function' ? p.padrao(f) : (p.padrao ?? 0));
+    return setEscolhendo('classe');
+  };
+
   const algumMod = vant || desv || bonus;
   const mods = modsAtivos(f.efeitos).filter((m) => m.vantagens || m.desvantagens || m.bonus);
 
@@ -164,6 +192,38 @@ export function Jogadas({ f, rolar, atualizar, toast, existe, abrirFita, registr
         </div>
       )}
       {!existe && <p className="mb-3 text-[15px] text-laranja">Crie a ficha (aba Personagem) para poder rolar.</p>}
+      {jClasse && (
+        <div className="mb-4">
+          <div className="legenda mb-2 !text-ouro">Jogada da sua classe</div>
+          {escolhendo === 'classe' && mecClasse?.pergunta ? (
+            <div className="cartao cartao-ativo sm:max-w-md">
+              <div className="mb-1 text-[15px] font-semibold">{jClasse.nome}</div>
+              <div className="mb-2 text-[13px] text-suave">{mecClasse.pergunta.rotulo}</div>
+              {mecClasse.pergunta.tipo === 'escolha' ? (
+                <div className="flex flex-wrap gap-1">
+                  {mecClasse.pergunta.opcoes.map((o) => (
+                    <button key={o.valor} type="button" className={`btn btn-mini ${resposta === o.valor ? 'btn-ouro' : ''}`} onClick={() => setResposta(o.valor)}>{o.rotulo}</button>
+                  ))}
+                </div>
+              ) : (
+                <Contador valor={resposta} min={mecClasse.pergunta.min ?? 0} rotulo={mecClasse.pergunta.rotulo} onMenos={() => setResposta(Math.max(mecClasse.pergunta.min ?? 0, resposta - 1))} onMais={() => setResposta(resposta + 1)} />
+              )}
+              <div className="mt-3 flex gap-2">
+                <button type="button" className="btn btn-mini btn-ouro" onClick={() => rolarClasse(resposta)}>Rolar {jClasse.nome}</button>
+                <button type="button" className="btn btn-mini btn-fantasma" onClick={() => setEscolhendo(null)}>cancelar</button>
+              </div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+              <button type="button" className="cartao cartao-ativo" disabled={!existe} onClick={clicarClasse} title={jClasse.anormalidade}>
+                <div className="text-[15px] font-semibold">{jClasse.nome}</div>
+                <div className="text-[13px] text-suave">{rotuloPericia(jClasse)} · <Termo id="dj">Dj</Termo> {jClasse.dj ?? '—'}</div>
+                <div className="text-[12px] text-mudo">{jClasse.acao}</div>
+              </button>
+            </div>
+          )}
+        </div>
+      )}
       {Object.entries(JOGADAS).map(([grupo, lista]) => (
         <div key={grupo} className="mb-4">
           <div className="legenda mb-2">{GRUPOS[grupo] || grupo}</div>

@@ -13,7 +13,7 @@ export const ARMAS_B = [
     tema: 'As ruas não servem apenas para a ciclovia de carros: mas para te ensinar um futebol que ninguém acompanhar, como um gato espreitando no lixo.',
     desbloqueia: 'Desbloqueia a jogada “Corte” dessa classe.',
     mecanica_especial: { nome: 'Futebol de rua', texto: 'Cortes ignoram malefícios de perna ruim quando não flanqueado.' },
-    jogada: { id: 'corte', nome: 'Corte', pericia: 'pressão', dj: 'J vs J', distancia: 'Adjacente', acao: 'Reação + 1 fôlego',
+    jogada: { id: 'corte', nome: 'Corte', pericia: 'pressao', atributo: 'drible', dj: 'J vs J', distancia: 'Adjacente', acao: 'Reação + 1 fôlego',
       anormalidade: 'caso ganhe, avança 2 m para qualquer direção e o driblado fica caído por 1 turno. Cortes ignoram malefícios de perna ruim quando não flanqueado.' },
     passiva: null,
     habilidades: [
@@ -135,7 +135,7 @@ export const ARMAS_B = [
     tema: 'O esforço traz a evolução, e a evolução traz a vitória, isso é o que te define. Mesmo que seu time seja 100x melhor, você os acompanha e os fortalece assim como uma estrela luminosa.',
     desbloqueia: 'Desbloqueia a jogada “Motivar” dessa classe.',
     mecanica_especial: { nome: 'Um por todos', texto: 'Desbloqueia a jogada “Motivar” dessa classe.' },
-    jogada: { id: 'motivar', nome: 'Motivar', pericia: 'determinação', dj: '15 [+3 para cada efeito negativo acumulado pelo aliado alvo]', distancia: '8 m', acao: 'Ação egoísta',
+    jogada: { id: 'motivar', nome: 'Motivar', pericia: 'determinacao', atributo: 'ego', dj: '15 [+3 para cada efeito negativo acumulado pelo aliado alvo]', distancia: '8 m', acao: 'Ação egoísta',
       anormalidade: 'caso ganhe, o aliado alvo recebe inspirado e retira 1 efeito negativo por determinação turnos [acumulável].' },
     passiva: null,
     habilidades: [
@@ -161,7 +161,7 @@ export const ARMAS_B = [
     tema: 'O sadismo congelante de seus passes ultrapassa qualquer lógica que seus inimigos possam prever e faz seus aliados sofrerem, do jeitinho que você gosta!',
     desbloqueia: 'Desbloqueia a jogada “Passe sádico” dessa classe.',
     mecanica_especial: { nome: 'Gostinho da dor', texto: 'Desbloqueia a jogada “Passe sádico” dessa classe.' },
-    jogada: { id: 'passe_sadico', nome: 'Passe sádico', pericia: 'visão de jogo', dj: '20', distancia: 'DdP [+2 m]', acao: 'Ação tática',
+    jogada: { id: 'passe_sadico', nome: 'Passe sádico', pericia: 'visao_de_jogo', atributo: 'cognicao', dj: '20', distancia: 'DdP [+2 m]', acao: 'Ação tática',
       anormalidade: 'receptor tem 1 desvantagem em dominar a bola, mas caso a recepcione recebe adrenalina por 3 turnos. Esse passe tem +2 m caso você esteja flanqueado.' },
     passiva: null,
     habilidades: [
