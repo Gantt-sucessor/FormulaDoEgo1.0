@@ -156,13 +156,16 @@ export function useCampo(campanhaId) {
 
 /** Ordem de iniciativa (Destreza + Momento): do maior para o menor; empates aparecem marcados. */
 export function OrdemIniciativa({ fichas, campo }) {
-  const lista = fichas.map((row) => { const f = fichaDoBanco(row); return { row, f, valor: iniciativa(f) }; })
+  // Só quem está em campo (Time A ou B) entra na ordem; a reserva não conta até entrar.
+  const emCampo = fichas.filter((row) => ['A', 'B'].includes(campo.estado.times[row.id]));
+  const reservas = fichas.length - emCampo.length;
+  const lista = emCampo.map((row) => { const f = fichaDoBanco(row); return { row, f, valor: iniciativa(f) }; })
     .sort((a, b) => b.valor - a.valor || (b.f.atributos?.destreza || 0) - (a.f.atributos?.destreza || 0) || a.f.nome.localeCompare(b.f.nome));
   const repetidos = new Set(lista.filter((x, i) => lista.some((y, j) => i !== j && y.valor === x.valor)).map((x) => x.valor));
   return (
     <section className="painel !p-3" aria-label="Ordem de iniciativa">
       <div className="legenda mb-2">Ordem de iniciativa</div>
-      {lista.length === 0 ? <p className="text-[14px] text-mudo">Sem fichas ainda.</p> : (
+      {lista.length === 0 ? <p className="text-[14px] text-mudo">Ninguém em campo ainda. Coloque os jogadores num time no campo.</p> : (
         <ol className="space-y-1.5">
           {lista.map((x, i) => {
             const t = campo.estado.times[x.row.id];
@@ -177,7 +180,7 @@ export function OrdemIniciativa({ fichas, campo }) {
           })}
         </ol>
       )}
-      <p className="mt-2 text-[12px] text-mudo">Iniciativa = Destreza + Momento. Em empate, a ordem acima usa a maior Destreza.</p>
+      <p className="mt-2 text-[12px] text-mudo">Iniciativa = Destreza + Momento. Em empate, a ordem acima usa a maior Destreza.{reservas > 0 && ` ${reservas} na reserva não entra${reservas > 1 ? 'm' : ''} na ordem até ir para o campo.`}</p>
     </section>
   );
 }
