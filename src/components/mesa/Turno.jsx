@@ -29,7 +29,8 @@ export function Turno({ f, atualizar, registrar, toast, somenteMestre = false })
     const r = passarTurno(estadoDoMotor(f));
     atualizar(aplicarEstadoDoMotor(f, r.estado));
     som.tocar('turno');
-    avisarExpirados(r.expirados);
+    avisarExpirados(r.expirados.filter((e) => !e.pendentes?.length));
+    if (r.iniciados.length) toast(`Preparação concluída: ${r.iniciados.map((e) => (e.nome || '').replace('Preparando: ', '')).join(', ')} — o efeito começa agora.`);
   };
 
   const nova = () => {

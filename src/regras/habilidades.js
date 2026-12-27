@@ -329,6 +329,16 @@ function colocarEfeitoLivre(efeitos, entrada) {
 }
 
 /**
+ * Aplica uma lista de "ordens" de efeito: { k: 'a', id, dados } (efeito do catálogo) ou { k: 'l', entrada } (efeito da habilidade).
+ * Habilidades com preparação guardam as ordens no efeito "Preparando" e só as aplicam quando a preparação termina.
+ */
+export function aplicarOrdens(efeitos, ordens = []) {
+  let r = efeitos;
+  for (const o of ordens) r = o.k === 'a' ? aplicarEfeito(r, o.id, o.dados) : colocarEfeitoLivre(r, o.entrada);
+  return r;
+}
+
+/**
  * Gasta a habilidade: PdE, fôlego, PdS, ações, efeitos e marcação de "uma vez em fluxo".
  * opcoes: { extraEsf, reacaoExtra, usarGex }.
  * Devolve { estado, avisos, duracao, efeitosAplicados }.
@@ -377,31 +387,37 @@ export function aplicarUso(estado, h, chave, ctx = {}, opcoes = {}) {
   // Duração e efeitos
   const duracao = resolverDuracao(h.dur, ctx);
   const efeitosAplicados = [];
+  const ordens = []; // efeitos que a habilidade põe na ficha (na hora, ou quando a preparação terminar)
   for (const item of h.aplica || []) {
     const d = item.duracao ? (normalizar(item.duracao) === 'turno' ? resolverDuracao('turno') : resolverDuracao(item.duracao, ctx)) : duracao;
     const dados = d.tipo === 'tempo'
       ? { texto: descreverDuracao(d), turnos: d.turnos, rodadas: d.rodadas }
       : { texto: d.texto };
     if (!buscarEfeito(item.efeito)) continue;
-    efeitos = aplicarEfeito(efeitos, item.efeito, dados);
+    ordens.push({ k: 'a', id: item.efeito, dados });
     efeitosAplicados.push(item.efeito);
   }
   // Bônus automáticos da habilidade (vantagens, bônus, distância) — ficam num efeito "hab:" que a ficha lê nas jogadas.
   const mods = (h.mods || []).map(({ escolha, ...m }) => (escolha ? { ...m, pericias: opcoes.escolha?.length ? opcoes.escolha : escolha.entre.slice(0, escolha.qtd) } : m));
   if (!efeitosAplicados.length && (duracao.tipo === 'tempo' || duracao.tipo === 'evento' || mods.length)) {
     const proximaJogada = mods.length && mods.every((m) => m.consome === 'jogada');
-    efeitos = colocarEfeitoLivre(efeitos, {
+    ordens.push({ k: 'l', entrada: {
       id: `hab:${chave}`, nome: h.nome, quantidade: 1, origem: 'habilidade', texto: h.texto,
       duracao: duracao.tipo === 'tempo' ? descreverDuracao(duracao) : duracao.tipo === 'evento' || duracao.tipo === 'manual' ? duracao.texto : proximaJogada ? 'até a próxima jogada' : duracao.texto,
       ...(duracao.tipo === 'tempo' ? { turnos: duracao.turnos, rodadas: duracao.rodadas } : {}),
       ...(mods.length ? { mods } : {}),
-    });
+    } });
   }
   if (prep) {
+    // Preparando: o efeito (e a duração dele) só começam quando os turnos de preparo acabam.
     efeitos = colocarEfeitoLivre(efeitos, {
       id: `prep:${chave}`, nome: `Preparando: ${h.nome}`, quantidade: 1, origem: 'preparo',
       duracao: `${prep.turnos} turnos de preparo`, turnos: prep.turnos, rodadas: 0,
+      ...(ordens.length ? { pendentes: ordens } : {}),
     });
+    if (ordens.length) avisos.push(`Preparação de ${prep.turnos} turno${prep.turnos > 1 ? 's' : ''}: o efeito e a duração só começam quando ela terminar.`);
+  } else {
+    efeitos = aplicarOrdens(efeitos, ordens);
   }
   if (duracao.rolagens?.length) avisos.push(`Duração rolada: ${duracao.rolagens.join(', ')}.`);
 
@@ -420,7 +436,7 @@ export function aplicarUso(estado, h, chave, ctx = {}, opcoes = {}) {
     estado: { ...estado, pde, folego, pds, acoes, efeitos, usadasFluxo },
     avisos,
     duracao,
-    efeitosAplicados,
+    efeitosAplicados: prep ? [] : efeitosAplicados,
   };
 }
 
@@ -446,7 +462,10 @@ function descontar(efeitos, campo) {
 /** Passa um turno: efeitos com contagem em turnos perdem 1. */
 export function passarTurno(estado) {
   const r = descontar(estado.efeitos, 'turnos');
-  return { estado: { ...estado, efeitos: r.efeitos, turno: (estado.turno || 0) + 1 }, expirados: r.expirados };
+  // Preparação concluída: agora o efeito da habilidade entra, com a duração cheia (ela começa a descontar só no próximo desconto).
+  const iniciados = r.expirados.filter((e) => e.pendentes?.length);
+  const efeitos = iniciados.reduce((lista, e) => aplicarOrdens(lista, e.pendentes), r.efeitos);
+  return { estado: { ...estado, efeitos, turno: (estado.turno || 0) + 1 }, expirados: r.expirados, iniciados };
 }
 
 /**

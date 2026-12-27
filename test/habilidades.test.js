@@ -189,3 +189,18 @@ test('durações que o motor não entende (devem ser poucas e conhecidas)', () =
     'perito_medicinal/Maca: "reação química"', // já estava assim antes da 1.1
   ]);
 });
+
+test('preparação: o efeito e a duração só começam quando a preparação termina', () => {
+  const h = { nome: 'Área', condicao: 'Apenas pode ser utilizada sem a bola', esf: '+5 PdE', dis: 'pessoal', dur: '2 rodadas', tda: 'Ação egoísta', prep: 'P/2 turnos', texto: 'x' };
+  const r0 = aplicarUso(estadoBase(), h, 'k');
+  assert.ok(r0.estado.efeitos.some((e) => e.id === 'prep:k' && e.turnos === 2));
+  assert.ok(!r0.estado.efeitos.some((e) => e.id === 'hab:k'), 'o efeito não entra durante a preparação');
+  let r = passarTurno(r0.estado);
+  assert.ok(!r.estado.efeitos.some((e) => e.id === 'hab:k'));
+  r = passarTurno(r.estado); // 2º desconto: preparação termina
+  assert.equal(r.iniciados.length, 1);
+  const hab = r.estado.efeitos.find((e) => e.id === 'hab:k');
+  assert.ok(hab, 'o efeito entra quando a preparação acaba');
+  assert.equal(hab.rodadas, 2, 'com a duração cheia');
+  assert.ok(!r.estado.efeitos.some((e) => e.id === 'prep:k'));
+});
