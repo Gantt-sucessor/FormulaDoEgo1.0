@@ -44,6 +44,7 @@ export const PATCHES = [
     data: '2026-12-21',
     titulo: 'Dribles conforme o livro e Cópia 99%',
     itens: [
+      { tipo: 'melhoria', texto: 'Diabrete Arruaceiro: agora os diabinhos amarelos que caem usam a imagem enviada (sem fundo), no lugar dos desenhados no código.' },
       { tipo: 'melhoria', texto: 'Camaleão Mimético: entraram também o trem-bala, a corrente, a rosa e o fogo-fátuo, completando os símbolos de todas as classes com tema. O efeito foi otimizado (desenhos menores, montados um por vez e guardados) para não pesar.' },
       { tipo: 'melhoria', texto: 'Camaleão Mimético: agora são duas auras ao mesmo tempo, espalhadas pela tela, mais fortes e mais frequentes, passando por todas as classes sem repetir até acabar a lista. Entraram também os símbolos das outras classes: quebra-cabeça, números, carta de baralho, shuriken, engrenagem, radar, círculo mágico, planeta, espada, floco, pena, pata, gota e a mão de marionete.' },
       { tipo: 'novo', texto: 'Tema do Camaleão Mimético: estilhaços rosa flutuando e, de tempos em tempos, a aura de outra classe (leão, caveira, corvo, dragão, tubarão, serpente, fênix e mais) surge ao fundo em rosa, metade sólida e metade só em linhas verticais e horizontais, como a rede do Reo.' },

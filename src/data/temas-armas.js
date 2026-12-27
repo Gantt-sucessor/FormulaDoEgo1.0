@@ -74,7 +74,7 @@ export const TEMAS_ARMAS = {
   // Bruxo Dissidente: fogos-fátuos rosa e roxos voando e círculos mágicos surgindo no chão.
   bruxo_dissidente: { cor: [238, 72, 205], cor2: [150, 95, 255], forma: 'fogofatuo', mov: 'flutua', circulos: true },
   // Diabrete Arruaceiro: diabretes amarelos (cabeça com chifres) flutuando e o demoniozinho da imagem surgindo ao fundo.
-  diabrete_arruaceiro: { cor: [255, 214, 40], forma: 'diabrete', mov: 'flutua', monstro: { imagem: '/assets/temas/diabrete.png', cadaSegundos: [4, 10], duracaoSegundos: [6, 9], opacidade: 0.65, tamanho: [0.5, 0.75] } },
+  diabrete_arruaceiro: { cor: [255, 214, 40], mov: 'cai', imagem: '/assets/temas/diabrete-icone.png', imagemReta: true, monstro: { imagem: '/assets/temas/diabrete.png', cadaSegundos: [4, 10], duracaoSegundos: [6, 9], opacidade: 0.65, tamanho: [0.5, 0.75] } },
   // Nêmesis Cadavérico: fumaça roxa de zumbi subindo e as bocas-fantasma defeituosas da aura dele surgindo ao fundo.
   nemesis_cadaverico: { cor: [170, 82, 235], forma: 'fumaca', mov: 'sobe', monstro: { imagem: '/assets/temas/nemesis-bocas.png', cadaSegundos: [3, 8], duracaoSegundos: [6, 9], opacidade: 0.75, tamanho: [0.6, 0.9] } },
   // Autômato Cético: engrenagens grandes engrenadas girando nos cantos, engrenagens pequenas caindo e o olho mecânico surgindo ao fundo.
