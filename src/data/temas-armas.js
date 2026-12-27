@@ -21,6 +21,7 @@
 // engrenagens: true (opcional): dois trens de engrenagens grandes e engrenadas girando nos cantos da tela.
 // circulos: true (opcional): círculos mágicos (anéis, runas e pentagrama) surgem no chão, giram e somem. Formas novas: fogofatuo, diabrete.
 // rosas: true ou { max, cadaSegundos } (opcional): ramos de rosas com caule, espinhos e folhas crescendo pelas bordas e as rosas desabrochando.
+// camaleao: { imagens: [...], cadaSegundos, duracaoSegundos, opacidade, tamanho } (opcional): a cada aparição, a aura de uma imagem diferente, tingida de rosa: metade sólida e metade só em linhas (grade).
 // semPecas: true (opcional): tira as peças caindo (fica só o monstro/efeitos).
 // raios: true (opcional): raios pretos de contorno colorido caindo do alto de tempos em tempos.
 // monstro: { imagem } (opcional): figura grande que aparece e some ao fundo, de tempos em tempos.
@@ -82,6 +83,8 @@ export const TEMAS_ARMAS = {
   autoridade_lugubre: { cor: [60, 215, 235], mov: 'cai', imagem: '/assets/temas/gota.png', imagemReta: true, maos: { imagem: '/assets/temas/mao-marionete.png', opacidade: 0.5 }, ondas: true, monstro: { imagem: '/assets/temas/autoridade-aura.png', cadaSegundos: [4, 9], duracaoSegundos: [7, 10], opacidade: 0.65, tamanho: [0.6, 0.9] } },
   // Emissário Áureo: só a fênix de chamas verdes surgindo ao fundo (sem peças caindo); a cabeça foi reforçada para aparecer bem.
   emissario_aureo: { cor: [70, 225, 130], mov: 'cai', imagem: '/assets/temas/pena-verde.png', monstro: { imagem: '/assets/temas/fenix.png', cadaSegundos: [4, 9], duracaoSegundos: [7, 10], opacidade: 0.7, tamanho: [0.6, 0.9] } },
+  // Reo (Camaleão Mimético): estilhaços rosa flutuando e, a cada tempo, a aura de outra classe aparece — metade em rosa sólido, metade só em linhas (grade vertical e horizontal).
+  camaleao_mimetico: { cor: [232, 92, 245], forma: 'losango', mov: 'flutua', camaleao: { imagens: ['/assets/temas/bachira-monstro-2.png', '/assets/temas/tirano-leao-3.png', '/assets/temas/espectro-caveira-3.png', '/assets/temas/felino-pantera.png', '/assets/temas/corvo-corvo.png', '/assets/temas/tubarao.png', '/assets/temas/impio-dragao.png', '/assets/temas/hiena.png', '/assets/temas/serpente-cabeca.png', '/assets/temas/fenix.png', '/assets/temas/amalgamo-bocas.png', '/assets/temas/nemesis-bocas.png', '/assets/temas/automata-olho.png', '/assets/temas/autoridade-aura.png', '/assets/temas/diabrete.png'], cadaSegundos: [2, 5], duracaoSegundos: [6, 9], opacidade: 0.8, tamanho: [0.65, 0.95] } },
   // Os temas das outras armas serão adicionados aos poucos, uma linha por arma.
 };
 

@@ -575,6 +575,42 @@ function novoMonstro(w, h, agora, cfg = {}) {
   const lado = Math.random() < 0.5 ? -1 : 1;
   return { lado, altura: h * rnd(...(cfg.tamanho || [0.6, 0.9])), t: 0, dur: seg(cfg.duracaoSegundos || [7, 10.5]), espera: agora ? 0 : seg(cfg.cadaSegundos || [4, 10]), gira: rnd(-0.05, 0.05), opac: cfg.opacidade ?? 0.55 };
 }
+// Camaleão: a aura de outra classe surge em rosa, metade sólida e metade só em linhas (grade vertical e horizontal, como a rede do Reo).
+// O sprite (já meio a meio) é montado uma vez por imagem e guardado.
+const spritesCam = new Map();
+function spriteCamaleao(img, cor) {
+  if (spritesCam.has(img.src)) return spritesCam.get(img.src);
+  const esc = Math.min(1, 640 / img.naturalHeight);
+  const w = Math.max(2, Math.round(img.naturalWidth * esc)), h = Math.max(2, Math.round(img.naturalHeight * esc));
+  const nova = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  const rosa = `rgb(${cor[0]},${cor[1]},${cor[2]})`;
+  // 1) a imagem em tons de cinza tingida de rosa (mantém o desenho, perde a cor da outra classe)
+  const A = nova(), a = A.getContext('2d');
+  a.filter = 'grayscale(1) brightness(2) contrast(1.1)'; a.drawImage(img, 0, 0, w, h); a.filter = 'none';
+  a.globalCompositeOperation = 'multiply'; a.fillStyle = rosa; a.fillRect(0, 0, w, h);
+  a.globalCompositeOperation = 'destination-in'; a.drawImage(img, 0, 0, w, h);
+  // 2) a mesma figura só nas linhas da grade, em rosa vivo
+  const passo = Math.max(9, Math.round(h / 44));
+  const G = nova(), g = G.getContext('2d');
+  g.fillStyle = '#fff';
+  for (let x = 0; x < w; x += passo) g.fillRect(x, 0, 2, h);
+  for (let y = 0; y < h; y += passo) g.fillRect(0, y, w, 2);
+  const B = nova(), b = B.getContext('2d');
+  b.globalAlpha = 0.16; b.drawImage(A, 0, 0); b.globalAlpha = 1; // um fundo bem fraco para a forma não sumir
+  const L = nova(), l = L.getContext('2d');
+  l.drawImage(A, 0, 0); l.globalCompositeOperation = 'destination-in'; l.drawImage(G, 0, 0);
+  l.globalCompositeOperation = 'source-atop'; l.fillStyle = `rgba(${Math.min(255, cor[0] + 20)},${Math.min(255, cor[1] + 60)},${Math.min(255, cor[2])},0.95)`; l.fillRect(0, 0, w, h);
+  b.drawImage(L, 0, 0);
+  // 3) esquerda sólida, direita em linhas, com uma emenda suave no meio
+  const F = nova(), f = F.getContext('2d');
+  const corte = (c, de) => { const q = c.getContext('2d'); const gr = q.createLinearGradient(w * 0.42, 0, w * 0.58, 0); gr.addColorStop(0, de ? 'rgba(0,0,0,0)' : '#000'); gr.addColorStop(1, de ? '#000' : 'rgba(0,0,0,0)'); q.globalCompositeOperation = 'destination-in'; q.fillStyle = gr; q.fillRect(0, 0, w, h); };
+  corte(A, false); corte(B, true);
+  f.drawImage(A, 0, 0); f.drawImage(B, 0, 0);
+  F.naturalWidth = w; F.naturalHeight = h;
+  spritesCam.set(img.src, F);
+  return F;
+}
+
 function desenharMonstro(ctx, m, img, w, h) {
   if (m.espera > 0 || !img) return;
   const alfa = m.opac * Math.sin(Math.PI * Math.min(1, m.t)) ** 1.5;
@@ -724,6 +760,7 @@ export function TemaArma({ armaId, ativo = true }) {
     if (!e.w) { e.w = window.innerWidth; e.h = window.innerHeight; }
     e.tema = tema;
     const qtd = !tema || tema.semPecas ? 0 : tema.mov === 'orbita' ? 44 : tema.mov === 'corta' ? 14 : tema.forma === 'fumaca' ? 16 : tema.texto ? 26 : tema.imagem ? 20 : 34;
+    e.cam = null;
     e.monstro = tema?.monstro ? novoMonstro(e.w, e.h, anterior.current !== undefined && anterior.current !== armaId, tema.monstro) : null;
     e.pecas = Array.from({ length: qtd }, () => nova(tema, e.w, e.h, true));
     e.ramos = null; e.circulos = null; e.ondas = undefined; e.proxOnda = undefined;
@@ -791,6 +828,22 @@ export function TemaArma({ armaId, ativo = true }) {
           if (m.espera > 0) m.espera -= dt; else { m.t += dt / m.dur; if (m.t >= 1) e.monstro = novoMonstro(e.w, e.h, false, t.monstro); }
         }
         desenharMonstro(ctx, m, imagemPorSrc(t.monstro.imagem), e.w, e.h);
+      }
+
+      // Camaleão: a cada aparição vem a aura de uma classe diferente, metade rosa sólida e metade em linhas.
+      if (t.camaleao) {
+        const cfg = t.camaleao;
+        if (!e.cam) e.cam = { m: novoMonstro(e.w, e.h, true, cfg), i: Math.floor(Math.random() * cfg.imagens.length) };
+        const c = e.cam;
+        if (!reduzido) {
+          if (c.m.espera > 0) c.m.espera -= dt;
+          else {
+            c.m.t += dt / c.m.dur;
+            if (c.m.t >= 1) { c.i = (c.i + 1 + Math.floor(Math.random() * (cfg.imagens.length - 1))) % cfg.imagens.length; c.m = novoMonstro(e.w, e.h, false, cfg); }
+          }
+        }
+        const im = imagemPorSrc(cfg.imagens[c.i]);
+        desenharMonstro(ctx, c.m, im ? spriteCamaleao(im, t.cor) : null, e.w, e.h);
       }
 
       if (t.espadas) {
