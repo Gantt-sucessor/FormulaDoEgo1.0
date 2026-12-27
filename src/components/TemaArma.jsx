@@ -428,6 +428,50 @@ function desenharEngrenagens(ctx, e, agora, parado, cor) {
   ctx.restore();
 }
 
+// Cobra que atravessa a tela deslizando: o corpo segue uma trilha ondulada (como cobra de verdade), engrossa no meio,
+// afina na cauda e tem losangos roxos nas costas; a cabeça tem olho amarelo e língua bifurcada.
+function novaCobra(w, h) {
+  const dir = Math.random() < 0.5 ? 1 : -1, esc = Math.max(0.7, Math.min(w, h) / 700);
+  return { dir, esc, y0: rnd(0.55, 0.9) * h, amp: rnd(28, 60) * esc, onda: rnd(0.009, 0.014) / esc, fase: rnd(0, 6.28), n: 70, passo: (w * 0.0075), x: dir > 0 ? -w * 0.1 : w * 1.1, vel: w * 0.0052, larg: rnd(15, 22) * esc, w, t: 0 };
+}
+function pontosCobra(c) { // posições do corpo: a cabeça em x, o resto para trás, todos sobre a mesma trilha ondulada
+  const pts = [];
+  for (let i = 0; i < c.n; i += 1) {
+    const x = c.x - c.dir * i * c.passo;
+    pts.push({ x, y: c.y0 + Math.sin(x * c.onda + c.fase - c.t * 0.9) * c.amp * (0.55 + 0.45 * Math.sin(i * 0.05 + 1)) });
+  }
+  return pts;
+}
+function desenharCobra(ctx, c, [r, g, b], [r2, g2, b2]) {
+  const pts = pontosCobra(c), n = pts.length, larg = (i) => c.larg * Math.max(0.1, Math.min(1, 0.6 + (3 * i) / n) * Math.min(1, ((n - i) / n) / 0.6) ** 0.8); // pescoço fino, engrossa no corpo, afina na cauda
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.globalCompositeOperation = 'lighter'; // borda brilhante
+  for (let i = n - 2; i >= 0; i -= 1) { ctx.beginPath(); ctx.moveTo(pts[i + 1].x, pts[i + 1].y); ctx.lineTo(pts[i].x, pts[i].y); ctx.lineWidth = larg(i) + 3; ctx.strokeStyle = `rgba(${r},${g},${b},0.42)`; ctx.stroke(); }
+  ctx.globalCompositeOperation = 'source-over'; // miolo escuro (deixa só o contorno brilhando)
+  for (let i = n - 2; i >= 0; i -= 1) { ctx.beginPath(); ctx.moveTo(pts[i + 1].x, pts[i + 1].y); ctx.lineTo(pts[i].x, pts[i].y); ctx.lineWidth = Math.max(1, larg(i) - 1.5); ctx.strokeStyle = `rgba(14,28,20,0.78)`; ctx.stroke(); }
+  ctx.globalCompositeOperation = 'lighter';
+  for (let i = 3; i < n - 3; i += 1) { // costas: faixa verde fina e losangos roxos
+    const p = pts[i], q = pts[i - 1], ang = Math.atan2(q.y - p.y, q.x - p.x), L = larg(i);
+    if (i % 3 === 0) {
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(ang);
+      ctx.beginPath(); ctx.moveTo(L * 0.7, 0); ctx.lineTo(0, -L * 0.38); ctx.lineTo(-L * 0.7, 0); ctx.lineTo(0, L * 0.38); ctx.closePath();
+      ctx.fillStyle = `rgba(${r2},${g2},${b2},0.5)`; ctx.fill(); ctx.strokeStyle = `rgba(${r2},${g2},${b2},0.75)`; ctx.lineWidth = 1; ctx.stroke();
+      ctx.restore();
+    }
+    ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(p.x, p.y); ctx.lineWidth = Math.max(1, L * 0.18); ctx.strokeStyle = `rgba(${r},${g},${b},0.35)`; ctx.stroke();
+  }
+  // cabeça
+  const h0 = pts[0], h1 = pts[2], ang = Math.atan2(h0.y - h1.y, h0.x - h1.x), H = c.larg * 1.15;
+  ctx.translate(h0.x, h0.y); ctx.rotate(ang);
+  ctx.beginPath(); ctx.moveTo(H * 1.9, 0); ctx.quadraticCurveTo(H * 1.2, -H * 0.95, -H * 0.4, -H * 0.8); ctx.quadraticCurveTo(-H * 0.9, 0, -H * 0.4, H * 0.8); ctx.quadraticCurveTo(H * 1.2, H * 0.95, H * 1.9, 0); ctx.closePath();
+  ctx.fillStyle = `rgba(${r},${g},${b},0.4)`; ctx.fill(); ctx.strokeStyle = `rgba(${r},${g},${b},0.85)`; ctx.lineWidth = 1.6; ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(H * 0.75, -H * 0.4, H * 0.2, H * 0.14, 0.3, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,215,80,0.95)'; ctx.fill();
+  ctx.beginPath(); ctx.ellipse(H * 0.75, H * 0.4, H * 0.2, H * 0.14, -0.3, 0, Math.PI * 2); ctx.fill();
+  const lingua = 0.5 + 0.5 * Math.sin(c.t * 9);
+  if (lingua > 0.3) { const f = H * (2.9 + lingua * 0.9); ctx.beginPath(); ctx.moveTo(H * 1.9, 0); ctx.lineTo(f, 0); ctx.moveTo(f, 0); ctx.lineTo(f + H * 0.5, -H * 0.3); ctx.moveTo(f, 0); ctx.lineTo(f + H * 0.5, H * 0.3); ctx.strokeStyle = `rgba(${r2},${g2},${b2},0.9)`; ctx.lineWidth = 1.6; ctx.stroke(); }
+  ctx.restore();
+}
+
 // Radar de torre de vigia: anéis, mira, feixe girando com rastro e pontinhos que acendem quando o feixe passa.
 function novoBlip() { return { ang: rnd(0, Math.PI * 2), raio: rnd(0.18, 0.95), tam: rnd(2.5, 5) }; }
 function desenharRadar(ctx, e, agora, parado, [r, g, b]) {
@@ -786,6 +830,20 @@ export function TemaArma({ armaId, ativo = true }) {
         }
       }
       if (t.engrenagens) desenharEngrenagens(ctx, e, agora, reduzido, t.cor);
+      if (t.serpentes) {
+        if (e.proxCobra === undefined) { e.cobras = []; e.proxCobra = seg([1.5, 3]); }
+        if (!reduzido) {
+          e.proxCobra -= dt;
+          if (e.proxCobra <= 0) { e.cobras.push(novaCobra(e.w, e.h)); e.proxCobra = seg(t.serpentes.cadaSegundos || [6, 12]); }
+        }
+        for (let i = e.cobras.length - 1; i >= 0; i -= 1) {
+          const c = e.cobras[i];
+          c.x += c.dir * c.vel * dt; c.t += dt / 60;
+          const fora = c.dir > 0 ? c.x - c.n * c.passo > c.w * 1.05 : c.x + c.n * c.passo < -c.w * 0.05;
+          if (fora) { e.cobras.splice(i, 1); continue; }
+          desenharCobra(ctx, c, t.cor, t.cor2 || t.cor);
+        }
+      }
       if (t.radar) desenharRadar(ctx, e, agora, reduzido, t.cor);
       if (t.correntesOrbita) desenharCorrentesOrbita(ctx, e, agora, reduzido, t.cor);
       if (t.correntes) CORRENTES.forEach((cfg, i) => desenharCorrente(ctx, cfg, i, reduzido ? 0 : agora, e.h, e.w, t.cor));

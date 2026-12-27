@@ -16,6 +16,7 @@
 // espadas também aceita imagem: '/assets/temas/espada-3.png' (PNG com a ponta no meio da borda de baixo; sem fundo).
 // monstro.tamanho: [min, max] (opcional): altura da figura em fração da altura da tela (padrão [0.6, 0.9]).
 // cor2: [r, g, b] (opcional): segunda cor; metade das peças usa cada uma (ex.: verde e roxo).
+// serpentes: true ou { cadaSegundos } (opcional): uma cobra desenhada no código atravessa a tela deslizando (verde com losangos roxos; usa cor2).
 // engrenagens: true (opcional): dois trens de engrenagens grandes e engrenadas girando nos cantos da tela.
 // circulos: true (opcional): círculos mágicos (anéis, runas e pentagrama) surgem no chão, giram e somem. Formas novas: fogofatuo, diabrete.
 // rosas: true ou { max, cadaSegundos } (opcional): ramos de rosas com caule, espinhos e folhas crescendo pelas bordas e as rosas desabrochando.
@@ -66,8 +67,8 @@ export const TEMAS_ARMAS = {
   amalgamo_lugubre: { cor: [40, 170, 90], forma: 'olho', mov: 'flutua', monstro: { imagem: '/assets/temas/amalgamo-bocas.png', cadaSegundos: [4, 9], duracaoSegundos: [7, 11], opacidade: 0.75, tamanho: [0.8, 1.1] } },
   // Hiena Impertinente: pegadas de pata laranja (PNG sem fundo) caindo pela ficha e a hiena surgindo ao fundo.
   hiena_impertinente: { cor: [238, 125, 35], forma: 'pata', mov: 'cai', imagem: '/assets/temas/pata.png', monstro: { imagem: '/assets/temas/hiena.png', cadaSegundos: [5, 12], duracaoSegundos: [6, 9], opacidade: 0.6, tamanho: [0.7, 1] } },
-  // Serpente Sentinela: só a serpente da imagem (verde e roxa), menor e surgindo com frequência ao fundo da ficha.
-  serpente_sentinela: { cor: [95, 225, 110], cor2: [175, 95, 255], semPecas: true, monstro: { imagem: '/assets/temas/serpente-cabeca.png', cadaSegundos: [1.5, 4], duracaoSegundos: [5, 8], opacidade: 0.65, tamanho: [0.28, 0.42] } },
+  // Serpente Sentinela: a serpente da imagem (verde e roxa) surgindo ao fundo e, de tempos em tempos, uma cobra que atravessa a tela deslizando (como o trem).
+  serpente_sentinela: { cor: [95, 225, 110], cor2: [175, 95, 255], semPecas: true, serpentes: { cadaSegundos: [5, 10] }, monstro: { imagem: '/assets/temas/serpente-cabeca.png', cadaSegundos: [1.5, 4], duracaoSegundos: [5, 8], opacidade: 0.65, tamanho: [0.28, 0.42] } },
   // Bruxo Dissidente: fogos-fátuos rosa e roxos voando e círculos mágicos surgindo no chão.
   bruxo_dissidente: { cor: [238, 72, 205], cor2: [150, 95, 255], forma: 'fogofatuo', mov: 'flutua', circulos: true },
   // Diabrete Arruaceiro: diabretes amarelos (cabeça com chifres) flutuando e o demoniozinho da imagem surgindo ao fundo.
