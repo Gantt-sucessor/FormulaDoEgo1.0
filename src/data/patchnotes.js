@@ -44,6 +44,7 @@ export const PATCHES = [
     data: '2026-12-21',
     titulo: 'Dribles conforme o livro e Cópia 99%',
     itens: [
+      { tipo: 'melhoria', texto: 'A abertura com vídeo agora só toca quando a página inicial é carregada ou recarregada. Se o site travar e você recarregar dentro de uma ficha, sala ou painel do mestre, ele volta direto para onde estava, sem a introdução.' },
       { tipo: 'correcao', texto: 'Habilidades com preparação (ex.: Área de aceleração, Ninguém segura!, Brutalidade exercida): a duração e os bônus não começam mais na hora. Ao ativar aparece só "Preparando" com os turnos de preparo; quando eles acabam, o efeito entra com a duração cheia e só passa a descontar a partir do desconto seguinte (preparo de 2 turnos: o efeito entra no 2º desconto e começa a contar no 3º). Cancelar o "Preparando" cancela a habilidade.' },
       { tipo: 'correcao', texto: 'Efeitos que já tinham acabado voltavam (e efeitos novos do mestre sumiam): a ficha do jogador guardava a lista antiga e a salvava por cima. Agora a ficha aberta acompanha na hora o que o mestre muda (efeitos, PdE, fôlego, PdS e ações) e não desfaz mais.' },
       { tipo: 'melhoria', texto: 'Diabrete Arruaceiro: agora os diabinhos amarelos que caem usam a imagem enviada (sem fundo), no lugar dos desenhados no código.' },
