@@ -12,6 +12,7 @@ import { resolverJogada } from '../regras/dados.js';
 import { aplicarEstadoDoMotor, camposParaBanco, estadoDoMotor, fichaDoBanco, folegoMaximo, pdsMaximo } from '../lib/ficha.js';
 import { useToast } from '../lib/toast.jsx';
 import { GoleiroBot } from './GoleiroBot.jsx';
+import { CampoMestre } from './CampoMestre.jsx';
 
 const hora = (iso) => new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
@@ -185,6 +186,7 @@ export function PainelAoVivo({ campanha, mestre = false }) {
             </div>
           )}
         </div>
+        {mestre && fichas.length > 0 && <CampoMestre campanhaId={campanha.id} fichas={fichas} abertaId={aberta} aoAbrir={(id) => setAberta(aberta === id ? null : id)} />}
         {fichas.length === 0 ? <p className="painel text-center text-mudo">Ninguém entrou ainda. Passe o código da sala.</p> : (
           <div className="space-y-3">
             {fichas.map((row) => (
