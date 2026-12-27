@@ -68,8 +68,6 @@ const FORMAS = {
     c.moveTo(s * 0.26, 0); c.arc(s * 0.18, 0, s * 0.08, 0, Math.PI * 2, true);
     c.moveTo(-s * 0.24, s * 0.2); c.quadraticCurveTo(0, s * 0.46, s * 0.24, s * 0.2); c.quadraticCurveTo(0, s * 0.3, -s * 0.24, s * 0.2);
   },
-  // Gota de água
-  gota: (c, s) => { c.moveTo(0, -s * 0.62); c.quadraticCurveTo(s * 0.5, s * 0.08, 0, s * 0.5); c.quadraticCurveTo(-s * 0.5, s * 0.08, 0, -s * 0.62); },
   hex: (c, s) => poligono(c, 6, s * 0.6, 1, 0),
   brasa: (c, s) => { c.arc(0, 0, s * 0.22, 0, Math.PI * 2); },
   orbe: (c, s) => { c.arc(0, 0, s * 0.5, 0, Math.PI * 2); },
@@ -479,17 +477,19 @@ function desenharCobra(ctx, c, [r, g, b], [r2, g2, b2]) {
   ctx.restore();
 }
 
-// Fios de marionete: linhas finas penduradas do alto, balançando de leve, cada uma terminando numa articulação.
-const FIOS = [0.08, 0.17, 0.29, 0.42, 0.55, 0.68, 0.8, 0.92].map((x, i) => ({ x, c: 0.22 + ((i * 37) % 10) / 10 * 0.4, f: i * 1.3 }));
-function desenharFios(ctx, e, agora, parado, [r, g, b]) {
-  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineWidth = 1;
-  FIOS.forEach((fio) => {
-    const x0 = fio.x * e.w, L = fio.c * e.h, bal = parado ? 0 : Math.sin(agora / 2600 + fio.f) * 14, tensa = parado ? 0.5 : 0.5 + 0.5 * Math.sin(agora / 3400 + fio.f * 2);
-    const x1 = x0 + bal, y1 = L * (0.9 + 0.1 * tensa);
-    ctx.beginPath(); ctx.moveTo(x0, 0); ctx.quadraticCurveTo(x0 + bal * 0.2, y1 * 0.55, x1, y1);
-    ctx.strokeStyle = `rgba(${r},${g},${b},${0.16 + 0.1 * tensa})`; ctx.stroke();
-    ctx.beginPath(); ctx.arc(x1, y1, 3.2, 0, Math.PI * 2); ctx.fillStyle = `rgba(${r},${g},${b},${0.35 + 0.2 * tensa})`; ctx.fill();
-    ctx.beginPath(); ctx.moveTo(x1 - 7, y1 + 1); ctx.lineTo(x1 + 7, y1 + 1); ctx.strokeStyle = `rgba(${r},${g},${b},0.22)`; ctx.stroke(); // travessa curta da articulação
+// Mãos de marionete (esquerda e direita, a mesma imagem espelhada) nos cantos de cima, com os fios descendo: quem controla os outros.
+function desenharMaos(ctx, e, agora, parado, cfg) {
+  const img = imagemPorSrc(cfg.imagem);
+  if (!img || !img.complete || !img.naturalWidth) return;
+  const dw = Math.min(e.w * 0.36, e.h * 0.7), dh = (dw * img.naturalHeight) / img.naturalWidth;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  [1, -1].forEach((lado, i) => {
+    const bal = parado ? 0 : Math.sin(agora / 2800 + i * 1.7) * 0.03, puxa = parado ? 1 : 1 + Math.sin(agora / 1900 + i * 2.4) * 0.015; // balança e "puxa" os fios
+    ctx.save();
+    ctx.globalAlpha = cfg.opacidade ?? 0.5;
+    ctx.translate(lado > 0 ? dw * 0.45 - dw * 0.1 : e.w - dw * 0.45 + dw * 0.1, -dh * 0.1); ctx.rotate(bal); ctx.scale(lado * puxa, puxa);
+    ctx.drawImage(img, -dw / 2, 0, dw, dh);
+    ctx.restore();
   });
   ctx.restore();
 }
@@ -674,7 +674,7 @@ function nova(tema, w, h, espalhada) {
   if (tema.cor2 && Math.random() < 0.5) p.c2 = true; // segunda cor (ex.: verde e roxo)
   if (tema.forma === 'fogofatuo') { p.s = rnd(4, 11); p.a = rnd(0.4, 0.8); p.vx = rnd(-0.9, 0.9); p.vy = rnd(-0.9, 0.5); p.vr = 0; }
   if (tema.forma === 'diabrete') { p.s = rnd(16, 34); p.a = rnd(0.14, 0.34); p.vr = rnd(-0.01, 0.01); }
-  if (tema.forma === 'gota') { p.rot = rnd(-0.08, 0.08); p.vr = 0; p.s = rnd(8, 22); p.a = rnd(0.2, 0.5); p.vy = rnd(1.4, 3); p.vx = rnd(-0.05, 0.05); }
+  if (tema.imagemReta) { p.rot = rnd(-0.08, 0.08); p.vr = 0; p.s = rnd(14, 38); p.a = 0.22 + ((p.s - 14) / 24) * 0.4; p.vy = rnd(1.4, 3); p.vx = rnd(-0.05, 0.05); } // imagem que cai em pé (ex.: gota)
   if (tema.forma === 'carta') { p.s = rnd(26, 52); p.naipe = Math.floor(rnd(0, 4)); p.a = 0.14 + ((p.s - 26) / 26) * 0.2; p.rot = rnd(-0.7, 0.7); p.vr = rnd(-0.008, 0.008); p.vy = rnd(0.6, 1.4); }
   if (tema.forma === 'caveira') { p.rot = rnd(-0.35, 0.35); p.vr = rnd(-0.004, 0.004); p.a = rnd(0.12, 0.3); }
   return p;
@@ -878,7 +878,7 @@ export function TemaArma({ armaId, ativo = true }) {
           desenharCobra(ctx, c, t.cor, t.cor2 || t.cor);
         }
       }
-      if (t.fios) desenharFios(ctx, e, agora, reduzido, t.cor);
+      if (t.maos) desenharMaos(ctx, e, agora, reduzido, t.maos);
       if (t.ondas) {
         if (e.proxOnda === undefined) { e.ondas = []; e.proxOnda = seg([0.3, 1.2]); }
         if (!reduzido) {

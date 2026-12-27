@@ -17,7 +17,7 @@
 // monstro.tamanho: [min, max] (opcional): altura da figura em fração da altura da tela (padrão [0.6, 0.9]).
 // cor2: [r, g, b] (opcional): segunda cor; metade das peças usa cada uma (ex.: verde e roxo).
 // serpentes: true ou { cadaSegundos } (opcional): uma cobra desenhada no código atravessa a tela deslizando (verde com losangos roxos; usa cor2).
-// fios: true (opcional): fios de marionete pendurados do alto, balançando. ondas: true (opcional): ondas de água (anéis) se abrindo. Forma nova: gota.
+// maos: { imagem, opacidade } (opcional): a mesma imagem de mão, espelhada, nos dois cantos de cima. imagemReta: true: a imagem das peças cai em pé. ondas: true (opcional): ondas de água (anéis) se abrindo.
 // engrenagens: true (opcional): dois trens de engrenagens grandes e engrenadas girando nos cantos da tela.
 // circulos: true (opcional): círculos mágicos (anéis, runas e pentagrama) surgem no chão, giram e somem. Formas novas: fogofatuo, diabrete.
 // rosas: true ou { max, cadaSegundos } (opcional): ramos de rosas com caule, espinhos e folhas crescendo pelas bordas e as rosas desabrochando.
@@ -78,8 +78,8 @@ export const TEMAS_ARMAS = {
   nemesis_cadaverico: { cor: [170, 82, 235], forma: 'fumaca', mov: 'sobe', monstro: { imagem: '/assets/temas/nemesis-bocas.png', cadaSegundos: [3, 8], duracaoSegundos: [6, 9], opacidade: 0.75, tamanho: [0.6, 0.9] } },
   // Autômato Cético: engrenagens grandes engrenadas girando nos cantos, engrenagens pequenas caindo e o olho mecânico surgindo ao fundo.
   automata_cetico: { cor: [222, 188, 105], forma: 'engrenagem', mov: 'cai', engrenagens: true, monstro: { imagem: '/assets/temas/automata-olho.png', cadaSegundos: [5, 11], duracaoSegundos: [6, 9], opacidade: 0.6, tamanho: [0.55, 0.8] } },
-  // Autoridade Lúgubre: controle e calma em ciano e água: gotas caindo, ondas se abrindo, fios de marionete balançando e a aura de água dele ao fundo.
-  autoridade_lugubre: { cor: [60, 215, 235], forma: 'gota', mov: 'cai', fios: true, ondas: true, monstro: { imagem: '/assets/temas/autoridade-aura.png', cadaSegundos: [4, 9], duracaoSegundos: [7, 10], opacidade: 0.65, tamanho: [0.6, 0.9] } },
+  // Autoridade Lúgubre: controle e calma em ciano e água: gotas (PNG) caindo, ondas se abrindo, duas mãos de marionete (a mesma imagem espelhada) nos cantos de cima e a aura de água dele ao fundo.
+  autoridade_lugubre: { cor: [60, 215, 235], mov: 'cai', imagem: '/assets/temas/gota.png', imagemReta: true, maos: { imagem: '/assets/temas/mao-marionete.png', opacidade: 0.5 }, ondas: true, monstro: { imagem: '/assets/temas/autoridade-aura.png', cadaSegundos: [4, 9], duracaoSegundos: [7, 10], opacidade: 0.65, tamanho: [0.6, 0.9] } },
   // Os temas das outras armas serão adicionados aos poucos, uma linha por arma.
 };
 
