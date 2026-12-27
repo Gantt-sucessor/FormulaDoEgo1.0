@@ -323,7 +323,7 @@ label:has(> input[type="checkbox"]:checked), label:has(> input[type="radio"]:che
 .suplemento-ativo .suplemento-estado { color: var(--color-ok); }
 
 /* ---- Animação do suplemento: quadros de mangá ---- */
-.anim-sup { position: fixed; inset: 0; z-index: 210; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, .94); cursor: pointer; animation: anim-sup-entra .25s ease-out both; }
+.anim-sup { position: fixed; inset: 0; z-index: 210; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, .94); cursor: pointer; animation: anim-sup-entra 1.1s ease-out both; }
 @keyframes anim-sup-entra { from { opacity: 0; } to { opacity: 1; } }
 .anim-sup-quadro { position: relative; margin: 0; width: min(94vw, 1000px); max-height: 82vh; border: 4px solid #fff; background: #000; box-shadow: 0 0 0 2px #000, 0 20px 60px rgba(0, 0, 0, .8); overflow: hidden; }
 .anim-sup-esq { animation: anim-sup-corte-esq .55s cubic-bezier(.2, .8, .2, 1) both; }
@@ -341,7 +341,7 @@ label:has(> input[type="checkbox"]:checked), label:has(> input[type="radio"]:che
 .anim-sup-pontos { display: inline-flex; gap: 8px; }
 .anim-sup-pontos i { width: 10px; height: 10px; background: var(--color-linha-forte); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .anim-sup-pontos i.on { background: #fff; }
-@media (prefers-reduced-motion: reduce) { .anim-sup, .anim-sup-quadro, .anim-sup-img, .anim-sup-flash, .anim-sup-fala { animation: none; } .anim-sup-flash { display: none; } }
+@media (prefers-reduced-motion: reduce) { .anim-sup, .anim-sup-fade, .anim-sup-quadro, .anim-sup-img, .anim-sup-flash, .anim-sup-fala { animation: none; } .anim-sup-flash { display: none; } }
 
 /* Quadro "suave": sem moldura; as bordas da imagem se dissolvem no fundo escuro */
 .anim-sup-suave { border: 0; background: transparent; box-shadow: none; overflow: visible; }
@@ -359,4 +359,6 @@ label:has(> input[type="checkbox"]:checked), label:has(> input[type="radio"]:che
 .suplemento-travado:hover::before { transform: none; }
 
 /* Clipe de vídeo da animação do suplemento (sem o zoom lento das imagens) */
+.anim-sup-fade { animation: anim-sup-fade 2s ease-out both; } /* clipe: entra só com fade in, sem o corte rápido, para ninguém se assustar */
+@keyframes anim-sup-fade { from { opacity: 0; } to { opacity: 1; } }
 .anim-sup-clipe { animation: none; width: 100%; max-height: 82vh; object-fit: contain; }

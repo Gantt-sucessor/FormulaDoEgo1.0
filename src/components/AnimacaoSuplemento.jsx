@@ -53,16 +53,19 @@ export function AnimacaoSuplemento({ quadros = [], video, aoFim }) {
     const v = clipe.current;
     if (!v) return;
     try { v.currentTime = inicio; } catch { /* sem metadados ainda */ }
-    v.volume = vol;
+    v.volume = 0; // o som sobe junto com a imagem (fade in), para não assustar
     v.muted = !som.ligado;
     v.play().catch(() => { v.muted = true; v.play().catch(() => setFase('quadros')); }); // navegador barrou o som: segue mudo
   };
   const acompanharClipe = () => {
     const v = clipe.current;
-    if (!v || !fimClipe) return;
+    if (!v) return;
+    if (!fimClipe) { v.volume = vol * Math.min(1, Math.max(0, v.currentTime - inicio) / 1.6); return; } // sem fim definido: só o fade in do som
     const falta = fimClipe - v.currentTime;
-    if (falta <= 0) { v.pause(); setFase('quadros'); }
-    else if (falta < 0.5) v.volume = vol * (falta / 0.5); // some devagar no fim do trecho
+    if (falta <= 0) { v.pause(); setFase('quadros'); return; }
+    // som: sobe devagar no começo (acompanha o fade in da imagem) e some devagar no fim do trecho
+    const sobe = Math.min(1, Math.max(0, v.currentTime - inicio) / 1.6);
+    v.volume = vol * sobe * Math.min(1, falta / 0.5);
   };
 
   // ---- Quadros ----
@@ -94,7 +97,7 @@ export function AnimacaoSuplemento({ quadros = [], video, aoFim }) {
   return createPortal(
     <div className="anim-sup" role="dialog" aria-modal="true" aria-label="Animação do suplemento" onClick={fase === 'quadros' ? proximo : undefined}>
       {fase === 'clipe' ? (
-        <figure className="anim-sup-quadro anim-sup-esq anim-sup-suave" style={{ '--dur': '1ms' }}>
+        <figure className="anim-sup-quadro anim-sup-suave anim-sup-fade" style={{ '--dur': '1ms' }}>
           <video
             ref={clipe} className="anim-sup-img anim-sup-clipe" src={`${video.arquivo}#t=${inicio}`} playsInline preload="auto"
             onLoadedMetadata={comecarClipe} onTimeUpdate={acompanharClipe} onEnded={() => setFase('quadros')} onError={() => setFase('quadros')}

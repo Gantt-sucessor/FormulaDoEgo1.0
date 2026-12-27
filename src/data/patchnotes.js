@@ -48,6 +48,7 @@ export const PATCHES = [
       { tipo: 'melhoria', texto: 'Tema do Soberano Virtuoso: muitos ramos de rosas azuis (caule com espinhos, folhas e rosas já abertas) crescendo pelas bordas da ficha, em azul vivo, sem as bolinhas caindo.' },
       { tipo: 'novo', texto: 'Tema do Bruxo Dissidente: fogos-fátuos rosa e roxos voando e círculos mágicos surgindo, girando e sumindo no chão da ficha.' },
       { tipo: 'novo', texto: 'Tema do Diabrete Arruaceiro: diabretes amarelos flutuando e o demoniozinho da imagem surgindo ao fundo.' },
+      { tipo: 'melhoria', texto: 'Vídeos dos suplementos (Cavalaria Inglesa e Ápice da Mente): agora entram com fade in suave, imagem e som subindo juntos, para ninguém se assustar ao abrir.' },
       { tipo: 'novo', texto: 'Tema do Nêmesis Cadavérico: fumaça roxa de zumbi subindo e as bocas-fantasma da aura dele surgindo ao fundo.' },
       { tipo: 'novo', texto: 'Tema do Autômato Cético: engrenagens grandes e engrenadas girando nos cantos (os dentes encaixam), engrenagens pequenas caindo e o olho mecânico surgindo ao fundo.' },
       { tipo: 'novo', texto: 'Tema da Serpente Sentinela: a serpente verde e roxa surgindo menor e com frequência ao fundo da ficha.' },
