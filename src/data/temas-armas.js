@@ -80,8 +80,8 @@ export const TEMAS_ARMAS = {
   automata_cetico: { cor: [222, 188, 105], forma: 'engrenagem', mov: 'cai', engrenagens: true, monstro: { imagem: '/assets/temas/automata-olho.png', cadaSegundos: [5, 11], duracaoSegundos: [6, 9], opacidade: 0.6, tamanho: [0.55, 0.8] } },
   // Autoridade Lúgubre: controle e calma em ciano e água: gotas (PNG) caindo, ondas se abrindo, duas mãos de marionete (a mesma imagem espelhada) nos cantos de cima e a aura de água dele ao fundo.
   autoridade_lugubre: { cor: [60, 215, 235], mov: 'cai', imagem: '/assets/temas/gota.png', imagemReta: true, maos: { imagem: '/assets/temas/mao-marionete.png', opacidade: 0.5 }, ondas: true, monstro: { imagem: '/assets/temas/autoridade-aura.png', cadaSegundos: [4, 9], duracaoSegundos: [7, 10], opacidade: 0.65, tamanho: [0.6, 0.9] } },
-  // Emissário Áureo: penas esverdeadas subindo como brasas e a fênix de chamas verdes surgindo ao fundo.
-  emissario_aureo: { cor: [70, 225, 130], forma: 'pena', mov: 'sobe', monstro: { imagem: '/assets/temas/fenix.png', cadaSegundos: [4, 9], duracaoSegundos: [7, 10], opacidade: 0.7, tamanho: [0.6, 0.9] } },
+  // Emissário Áureo: só a fênix de chamas verdes surgindo ao fundo (sem peças caindo); a cabeça foi reforçada para aparecer bem.
+  emissario_aureo: { cor: [70, 225, 130], semPecas: true, monstro: { imagem: '/assets/temas/fenix.png', cadaSegundos: [4, 9], duracaoSegundos: [7, 10], opacidade: 0.7, tamanho: [0.6, 0.9] } },
   // Os temas das outras armas serão adicionados aos poucos, uma linha por arma.
 };
 

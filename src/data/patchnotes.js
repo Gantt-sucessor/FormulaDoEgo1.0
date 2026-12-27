@@ -50,7 +50,7 @@ export const PATCHES = [
       { tipo: 'novo', texto: 'Tema do Diabrete Arruaceiro: diabretes amarelos flutuando e o demoniozinho da imagem surgindo ao fundo.' },
       { tipo: 'melhoria', texto: 'Vídeos dos suplementos (Cavalaria Inglesa e Ápice da Mente): agora entram com fade in suave, imagem e som subindo juntos, para ninguém se assustar ao abrir.' },
       { tipo: 'melhoria', texto: 'Serpente Sentinela: além da foto ao fundo, uma cobra verde com losangos roxos agora atravessa a tela deslizando de tempos em tempos, como o trem do Trem Sônico.' },
-      { tipo: 'novo', texto: 'Tema do Emissário Áureo: penas esverdeadas subindo como brasas e a fênix de chamas verdes surgindo ao fundo de tempos em tempos.' },
+      { tipo: 'novo', texto: 'Tema do Emissário Áureo: a fênix de chamas verdes surgindo ao fundo de tempos em tempos, com a cabeça bem visível e sem efeitos caindo.' },
       { tipo: 'novo', texto: 'Tema da Autoridade Lúgubre: gotas ciano caindo, ondas de água se abrindo, duas mãos de marionete (direita e esquerda) nos cantos de cima com os fios descendo e a aura de água dele surgindo ao fundo.' },
       { tipo: 'novo', texto: 'Tema do Nêmesis Cadavérico: fumaça roxa de zumbi subindo e as bocas-fantasma da aura dele surgindo ao fundo.' },
       { tipo: 'novo', texto: 'Tema do Autômato Cético: engrenagens grandes e engrenadas girando nos cantos (os dentes encaixam), engrenagens pequenas caindo e o olho mecânico surgindo ao fundo.' },
