@@ -68,6 +68,8 @@ const FORMAS = {
     c.moveTo(s * 0.26, 0); c.arc(s * 0.18, 0, s * 0.08, 0, Math.PI * 2, true);
     c.moveTo(-s * 0.24, s * 0.2); c.quadraticCurveTo(0, s * 0.46, s * 0.24, s * 0.2); c.quadraticCurveTo(0, s * 0.3, -s * 0.24, s * 0.2);
   },
+  // Gota de água
+  gota: (c, s) => { c.moveTo(0, -s * 0.62); c.quadraticCurveTo(s * 0.5, s * 0.08, 0, s * 0.5); c.quadraticCurveTo(-s * 0.5, s * 0.08, 0, -s * 0.62); },
   hex: (c, s) => poligono(c, 6, s * 0.6, 1, 0),
   brasa: (c, s) => { c.arc(0, 0, s * 0.22, 0, Math.PI * 2); },
   orbe: (c, s) => { c.arc(0, 0, s * 0.5, 0, Math.PI * 2); },
@@ -477,6 +479,32 @@ function desenharCobra(ctx, c, [r, g, b], [r2, g2, b2]) {
   ctx.restore();
 }
 
+// Fios de marionete: linhas finas penduradas do alto, balançando de leve, cada uma terminando numa articulação.
+const FIOS = [0.08, 0.17, 0.29, 0.42, 0.55, 0.68, 0.8, 0.92].map((x, i) => ({ x, c: 0.22 + ((i * 37) % 10) / 10 * 0.4, f: i * 1.3 }));
+function desenharFios(ctx, e, agora, parado, [r, g, b]) {
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineWidth = 1;
+  FIOS.forEach((fio) => {
+    const x0 = fio.x * e.w, L = fio.c * e.h, bal = parado ? 0 : Math.sin(agora / 2600 + fio.f) * 14, tensa = parado ? 0.5 : 0.5 + 0.5 * Math.sin(agora / 3400 + fio.f * 2);
+    const x1 = x0 + bal, y1 = L * (0.9 + 0.1 * tensa);
+    ctx.beginPath(); ctx.moveTo(x0, 0); ctx.quadraticCurveTo(x0 + bal * 0.2, y1 * 0.55, x1, y1);
+    ctx.strokeStyle = `rgba(${r},${g},${b},${0.16 + 0.1 * tensa})`; ctx.stroke();
+    ctx.beginPath(); ctx.arc(x1, y1, 3.2, 0, Math.PI * 2); ctx.fillStyle = `rgba(${r},${g},${b},${0.35 + 0.2 * tensa})`; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x1 - 7, y1 + 1); ctx.lineTo(x1 + 7, y1 + 1); ctx.strokeStyle = `rgba(${r},${g},${b},0.22)`; ctx.stroke(); // travessa curta da articulação
+  });
+  ctx.restore();
+}
+// Ondas na água: anéis (elipses) que se abrem a partir de um ponto e somem.
+function novaOnda(w, h) { return { x: rnd(0.08, 0.92) * w, y: rnd(0.5, 0.95) * h, t: 0, dur: seg([3, 4.5]), R: rnd(80, 190) * Math.max(0.7, Math.min(w, h) / 700) }; }
+function desenharOnda(ctx, o, [r, g, b]) {
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (let k = 0; k < 3; k += 1) {
+    const u = o.t - k * 0.16; if (u <= 0 || u >= 1) continue;
+    ctx.beginPath(); ctx.ellipse(o.x, o.y, o.R * u, o.R * u * 0.3, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(${r},${g},${b},${0.55 * (1 - u) ** 1.4})`; ctx.lineWidth = 2.2 - k * 0.5; ctx.stroke();
+  }
+  ctx.restore();
+}
+
 // Radar de torre de vigia: anéis, mira, feixe girando com rastro e pontinhos que acendem quando o feixe passa.
 function novoBlip() { return { ang: rnd(0, Math.PI * 2), raio: rnd(0.18, 0.95), tam: rnd(2.5, 5) }; }
 function desenharRadar(ctx, e, agora, parado, [r, g, b]) {
@@ -646,6 +674,7 @@ function nova(tema, w, h, espalhada) {
   if (tema.cor2 && Math.random() < 0.5) p.c2 = true; // segunda cor (ex.: verde e roxo)
   if (tema.forma === 'fogofatuo') { p.s = rnd(4, 11); p.a = rnd(0.4, 0.8); p.vx = rnd(-0.9, 0.9); p.vy = rnd(-0.9, 0.5); p.vr = 0; }
   if (tema.forma === 'diabrete') { p.s = rnd(16, 34); p.a = rnd(0.14, 0.34); p.vr = rnd(-0.01, 0.01); }
+  if (tema.forma === 'gota') { p.rot = rnd(-0.08, 0.08); p.vr = 0; p.s = rnd(8, 22); p.a = rnd(0.2, 0.5); p.vy = rnd(1.4, 3); p.vx = rnd(-0.05, 0.05); }
   if (tema.forma === 'carta') { p.s = rnd(26, 52); p.naipe = Math.floor(rnd(0, 4)); p.a = 0.14 + ((p.s - 26) / 26) * 0.2; p.rot = rnd(-0.7, 0.7); p.vr = rnd(-0.008, 0.008); p.vy = rnd(0.6, 1.4); }
   if (tema.forma === 'caveira') { p.rot = rnd(-0.35, 0.35); p.vr = rnd(-0.004, 0.004); p.a = rnd(0.12, 0.3); }
   return p;
@@ -697,7 +726,7 @@ export function TemaArma({ armaId, ativo = true }) {
     const qtd = !tema || tema.semPecas ? 0 : tema.mov === 'orbita' ? 44 : tema.mov === 'corta' ? 14 : tema.forma === 'fumaca' ? 16 : tema.texto ? 26 : tema.imagem ? 20 : 34;
     e.monstro = tema?.monstro ? novoMonstro(e.w, e.h, anterior.current !== undefined && anterior.current !== armaId, tema.monstro) : null;
     e.pecas = Array.from({ length: qtd }, () => nova(tema, e.w, e.h, true));
-    e.ramos = null; e.circulos = null;
+    e.ramos = null; e.circulos = null; e.ondas = undefined; e.proxOnda = undefined;
     if (tema && !tema.semPecas && anterior.current !== undefined && anterior.current !== armaId) {
       e.pecas.push(...explosao(tema, e.w, e.h));
       setClarao((c) => ({ n: c.n + 1, cor: tema.cor }));
@@ -847,6 +876,20 @@ export function TemaArma({ armaId, ativo = true }) {
           const fora = c.dir > 0 ? c.x - c.n * c.passo > c.w * 1.05 : c.x + c.n * c.passo < -c.w * 0.05;
           if (fora) { e.cobras.splice(i, 1); continue; }
           desenharCobra(ctx, c, t.cor, t.cor2 || t.cor);
+        }
+      }
+      if (t.fios) desenharFios(ctx, e, agora, reduzido, t.cor);
+      if (t.ondas) {
+        if (e.proxOnda === undefined) { e.ondas = []; e.proxOnda = seg([0.3, 1.2]); }
+        if (!reduzido) {
+          e.proxOnda -= dt;
+          if (e.proxOnda <= 0 && e.ondas.length < 6) { e.ondas.push(novaOnda(e.w, e.h)); e.proxOnda = seg([1.2, 2.8]); }
+        } else if (!e.ondas.length) { for (let k = 0; k < 3; k += 1) { const o0 = novaOnda(e.w, e.h); o0.t = 0.4; e.ondas.push(o0); } }
+        for (let i = e.ondas.length - 1; i >= 0; i -= 1) {
+          const o = e.ondas[i];
+          if (!reduzido) o.t += dt / o.dur;
+          if (o.t >= 1.35) { e.ondas.splice(i, 1); continue; }
+          desenharOnda(ctx, o, t.cor);
         }
       }
       if (t.radar) desenharRadar(ctx, e, agora, reduzido, t.cor);
