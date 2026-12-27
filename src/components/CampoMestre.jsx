@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ARMAS } from '../data/armas.js';
 import { IconeArma } from './ui.jsx';
 import { fichaDoBanco, folegoMaximo, iniciativa } from '../lib/ficha.js';
-import { buscarEfeito } from '../regras/efeitos.js';
+import { CATALOGO_EFEITOS, CATALOGO_EFEITOS_CLASSE, aplicarEfeito, buscarEfeito, removerEfeito } from '../regras/efeitos.js';
 import { POSICOES, corDoCartao, overallDe, statsDoCartao } from '../lib/cartaoJogador.js';
 
 // Campo de futebol do mestre: um time em cima, outro embaixo, cada personagem como um mini card.
@@ -23,24 +23,67 @@ const ICONE_EFEITO = {
   adaptado: '🧬', subjugado: '⛓️', orbitando: '🪐', enaltecido: '🙌', destruido: '☠️', travesso: '😈',
 };
 
-function Efeitos({ efeitos }) {
-  if (!efeitos?.length) return null;
+const EHPOS = ['inspirado', 'adrenalina', 'furtivo', 'no_ar', 'ego_alto', 'ego_inflado'];
+const ehPositivo = (id) => { const d = buscarEfeito(id); return d ? (d.tipo ? d.tipo === 'positivo' : EHPOS.includes(id)) : false; };
+
+/** Bolinhas de efeito ao lado do card. Passar o mouse mostra a descrição ao lado; o mestre aplica/remove aqui mesmo. */
+function Efeitos({ efeitos, mestre, aoAplicar, aoRemover }) {
+  const [menu, setMenu] = useState(false);
+  const [dur, setDur] = useState('');
+  const [unid, setUnid] = useState('turnos');
+  const aplicar = (id) => { aoAplicar(id, dur !== '' && Number(dur) > 0 ? { [unid]: Math.floor(Number(dur)) } : ''); setMenu(false); setDur(''); };
+  if (!efeitos?.length && !mestre) return null;
   return (
-    <div className="flex shrink-0 flex-col gap-1 pt-1">
+    <div className="relative flex w-8 shrink-0 flex-col gap-1.5 pt-1">
       {efeitos.map((e) => {
         const def = buscarEfeito(e.id);
-        const positivo = def ? (def.tipo ? def.tipo === 'positivo' : (def.nome && ICONE_EFEITO[e.id] && ['inspirado', 'adrenalina', 'furtivo', 'no_ar', 'ego_alto', 'ego_inflado'].includes(e.id))) : false;
+        const positivo = ehPositivo(e.id);
         const nome = e.nome || def?.nome || e.id;
-        const dura = (e.rodadas || e.turnos) ? ` (${e.rodadas ? `${e.rodadas} rodada(s) ` : ''}${e.turnos ? `${e.turnos} turno(s)` : ''})` : (e.duracao ? ` (${e.duracao})` : '');
-        const dica = `${nome}${e.quantidade > 1 ? ` ×${e.quantidade}` : ''}${dura}${def?.texto ? `\n${def.texto}` : ''}`;
+        const dura = (e.rodadas || e.turnos) ? [e.rodadas ? `${e.rodadas} rodada(s)` : '', e.turnos ? `${e.turnos} turno(s)` : ''].filter(Boolean).join(' e ') : (e.duracao || '');
         return (
-          <span key={e.id} title={dica} aria-label={dica} role="img"
-            className={`relative flex h-6 w-6 cursor-help items-center justify-center rounded-full border bg-black/70 text-[13px] leading-none ${positivo ? 'border-ok' : 'border-perigo'}`}>
-            {ICONE_EFEITO[e.id] || (positivo ? '▲' : '▼')}
-            {e.quantidade > 1 && <b className="absolute -bottom-1 -right-1 rounded-full bg-black px-1 text-[9px] text-texto">{e.quantidade}</b>}
-          </span>
+          <div key={e.id} className="group relative">
+            <span tabIndex={0} role="img" aria-label={`${nome}. ${def?.texto || ''}`}
+              className={`relative flex h-8 w-8 cursor-help items-center justify-center rounded-full border-2 bg-black/70 text-[17px] leading-none ${positivo ? 'border-ok' : 'border-perigo'}`}>
+              {ICONE_EFEITO[e.id] || (positivo ? '▲' : '▼')}
+              {e.quantidade > 1 && <b className="absolute -bottom-1 -right-1 rounded-full bg-black px-1 text-[10px] text-texto">{e.quantidade}</b>}
+            </span>
+            <div role="tooltip" className="pointer-events-none absolute left-full top-0 z-40 hidden w-60 pl-2 group-hover:block group-focus-within:block group-hover:pointer-events-auto">
+              <div className={`rounded border bg-[#0b0e14] p-2 text-[13px] shadow-xl ${positivo ? 'border-ok' : 'border-perigo'}`}>
+                <div className="font-bold uppercase tracking-[0.08em]">{nome}{e.quantidade > 1 ? ` ×${e.quantidade}` : ''}</div>
+                {dura && <div className="text-[12px] text-laranja">Dura: {dura}</div>}
+                {def?.texto && <p className="mt-1 text-suave">{def.texto}</p>}
+                {mestre && <button type="button" className="btn btn-mini btn-perigo mt-2" onClick={() => aoRemover(e.id)}>Remover efeito</button>}
+              </div>
+            </div>
+          </div>
         );
       })}
+      {mestre && (
+        <div className="relative">
+          <button type="button" title="Aplicar efeito" aria-label="Aplicar efeito" aria-expanded={menu} onClick={() => setMenu(!menu)}
+            className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-dashed border-white/40 bg-black/50 text-[18px] leading-none text-white/70 hover:border-ouro hover:text-ouro">+</button>
+          {menu && (
+            <div className="absolute left-full top-0 z-50 ml-2 max-h-[340px] w-56 overflow-y-auto rounded border border-ouro/50 bg-[#0b0e14] p-2 shadow-xl">
+              <div className="mb-1 flex items-center gap-1 text-[12px] text-suave">
+                Duração
+                <input type="number" min="1" inputMode="numeric" className="entrada !w-14 !py-0.5 !text-[12px]" value={dur} onChange={(ev) => setDur(ev.target.value)} placeholder="—" aria-label="Duração" />
+                <select className="entrada !w-auto !py-0.5 !text-[12px]" value={unid} onChange={(ev) => setUnid(ev.target.value)} aria-label="Unidade"><option value="turnos">turnos</option><option value="rodadas">rodadas</option></select>
+              </div>
+              {[['Negativos', CATALOGO_EFEITOS.filter((x) => x.tipo === 'negativo')], ['Positivos', CATALOGO_EFEITOS.filter((x) => x.tipo === 'positivo')], ['De classe', CATALOGO_EFEITOS_CLASSE]].map(([titulo, lista]) => (
+                <div key={titulo}>
+                  <div className="legenda mt-1">{titulo}</div>
+                  {lista.map((x) => (
+                    <button key={x.id} type="button" title={x.texto} onClick={() => aplicar(x.id)} className="flex w-full items-center gap-2 rounded px-1.5 py-1 text-left text-[13px] hover:bg-white/10">
+                      <span className="w-5 text-center">{ICONE_EFEITO[x.id] || (x.tipo === 'positivo' ? '▲' : '▼')}</span>{x.nome}
+                    </button>
+                  ))}
+                </div>
+              ))}
+              <button type="button" className="btn btn-mini mt-2 w-full" onClick={() => setMenu(false)}>Fechar</button>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }
@@ -51,7 +94,7 @@ const lerEstado = (campanhaId) => {
   return { nomes: { A: 'Time A', B: 'Time B' }, times: {}, pos: {} };
 };
 
-function MiniCard({ row, selecionado, aoClicar, mestre, aoMover, valorAtual, nomes }) {
+function MiniCard({ row, selecionado, aoClicar, mestre, aoMover, valorAtual, nomes, aoSalvar }) {
   const timeDele = valorAtual ? nomes[valorAtual.split(':')[0]] : 'Sem time';
   const f = fichaDoBanco(row);
   const arma = ARMAS.find((a) => a.id === f.armaId);
@@ -61,7 +104,9 @@ function MiniCard({ row, selecionado, aoClicar, mestre, aoMover, valorAtual, nom
   const [r, g, b] = corDoCartao(f);
   return (
     <div className="flex shrink-0 items-start gap-1">
-      <Efeitos efeitos={f.efeitos} />
+      <Efeitos efeitos={f.efeitos} mestre={mestre}
+        aoAplicar={(id, dur) => aoSalvar(row, { ...f, efeitos: aplicarEfeito(f.efeitos, id, dur) })}
+        aoRemover={(id) => aoSalvar(row, { ...f, efeitos: removerEfeito(f.efeitos, id) })} />
       <div className="w-[124px]">
       <button
         type="button"
@@ -137,7 +182,7 @@ export function OrdemIniciativa({ fichas, campo }) {
   );
 }
 
-export function CampoMestre({ campo, fichas, abertaId, aoAbrir, mestre = true }) {
+export function CampoMestre({ campo, fichas, abertaId, aoAbrir, aoSalvar, mestre = true }) {
   const { estado, guardar } = campo;
   // valor = '' (reserva) ou 'A:goleiro', 'B:ataque', ...
   const mover = (id, valor) => {
@@ -154,7 +199,7 @@ export function CampoMestre({ campo, fichas, abertaId, aoAbrir, mestre = true })
   };
   const valorDe = (row) => (['A', 'B'].includes(estado.times[row.id]) ? `${estado.times[row.id]}:${posDe(row)}` : '');
   const reserva = fichas.filter((x) => !['A', 'B'].includes(estado.times[x.id]));
-  const card = (row) => <MiniCard key={row.id} row={row} mestre={mestre} nomes={estado.nomes} valorAtual={valorDe(row)} selecionado={abertaId === row.id} aoClicar={() => aoAbrir(row.id)} aoMover={mover} />;
+  const card = (row) => <MiniCard key={row.id} row={row} mestre={mestre} nomes={estado.nomes} valorAtual={valorDe(row)} selecionado={abertaId === row.id} aoClicar={() => aoAbrir(row.id)} aoMover={mover} aoSalvar={aoSalvar} />;
 
   // Um time: 4 linhas (gol, defesa, meio, ataque). O time A joga para baixo (gol em cima); o B é espelhado.
   const metade = (t) => {
@@ -183,7 +228,7 @@ export function CampoMestre({ campo, fichas, abertaId, aoAbrir, mestre = true })
 
   return (
     <section className="mb-5" aria-label="Campo">
-      <div className="relative overflow-hidden rounded-lg border border-white/15" style={{ minHeight: "clamp(980px, 130vh, 1300px)", background: 'repeating-linear-gradient(0deg, #1b5e34 0 56px, #1f6b3b 56px 112px)' }}>
+      <div className="relative rounded-lg border border-white/15" style={{ minHeight: "clamp(980px, 130vh, 1300px)", background: 'repeating-linear-gradient(0deg, #1b5e34 0 56px, #1f6b3b 56px 112px)' }}>
         <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <g fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="0.35" vectorEffect="non-scaling-stroke">
             <rect x="2" y="2" width="96" height="96" />

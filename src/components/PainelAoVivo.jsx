@@ -187,7 +187,7 @@ export function PainelAoVivo({ campanha, mestre = false }) {
             </div>
           )}
         </div>
-        {mestre && fichas.length > 0 && <CampoMestre campo={campo} fichas={fichas} abertaId={aberta} aoAbrir={(id) => setAberta(aberta === id ? null : id)} />}
+        {mestre && fichas.length > 0 && <CampoMestre campo={campo} aoSalvar={salvarComoMestre} fichas={fichas} abertaId={aberta} aoAbrir={(id) => setAberta(aberta === id ? null : id)} />}
         {fichas.length === 0 ? <p className="painel text-center text-mudo">Ninguém entrou ainda. Passe o código da sala.</p> : (
           <div className="space-y-3">
             {fichas.map((row) => (
