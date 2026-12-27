@@ -606,6 +606,21 @@ function fonteProc(nome) {
     [300, 210, 120].forEach((r) => { g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.stroke(); });
     g.beginPath(); g.moveTo(-300, 0); g.lineTo(300, 0); g.moveTo(0, -300); g.lineTo(0, 300); g.stroke();
     g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 300, -1.2, -0.3); g.closePath(); g.fillStyle = claro; g.fill();
+  } else if (nome === 'trem') {
+    g.beginPath(); if (g.roundRect) g.roundRect(-300, -80, 600, 160, [90, 20, 20, 40]); else g.rect(-300, -80, 600, 160);
+    g.fillStyle = claro; g.fill(); g.strokeStyle = escuro; g.lineWidth = 10; g.stroke();
+    g.fillStyle = escuro; for (let i = 0; i < 6; i += 1) g.fillRect(-230 + i * 78, -40, 54, 46);
+    g.fillRect(-300, 50, 600, 8);
+  } else if (nome === 'corrente') {
+    g.strokeStyle = claro; g.lineWidth = 26;
+    for (let i = 0; i < 5; i += 1) { g.save(); g.translate(-190 + i * 95, -190 + i * 95); g.rotate(Math.PI / 4 + (i % 2) * (Math.PI / 2)); g.beginPath(); g.ellipse(0, 0, 80, 42, 0, 0, Math.PI * 2); g.stroke(); g.restore(); }
+  } else if (nome === 'rosa') {
+    g.strokeStyle = escuro; g.lineWidth = 8; g.fillStyle = claro;
+    [[150, 0], [100, 0.6], [55, 1.2]].forEach(([r, rot]) => { for (let i = 0; i < 6; i += 1) { g.save(); g.rotate(rot + (i * Math.PI) / 3); g.beginPath(); g.ellipse(0, -r * 0.7, r * 0.5, r * 0.75, 0, 0, Math.PI * 2); g.fill(); g.stroke(); g.restore(); } });
+    g.beginPath(); g.moveTo(0, 150); g.quadraticCurveTo(40, 230, 0, 300); g.strokeStyle = claro; g.lineWidth = 16; g.stroke();
+  } else if (nome === 'fogofatuo') {
+    g.beginPath(); g.moveTo(0, -250); g.quadraticCurveTo(180, 40, 0, 120); g.quadraticCurveTo(-180, 40, 0, -250); g.fillStyle = claro; g.fill();
+    g.beginPath(); g.arc(0, 120, 90, 0, Math.PI * 2); g.fill(); g.strokeStyle = escuro; g.lineWidth = 8; g.stroke();
   } else if (nome === 'planeta') {
     g.beginPath(); g.arc(0, 0, 190, 0, Math.PI * 2); g.fillStyle = claro; g.fill(); g.strokeStyle = escuro; g.lineWidth = 10; g.stroke();
     g.beginPath(); g.ellipse(0, 0, 300, 80, -0.35, 0, Math.PI * 2); g.strokeStyle = claro; g.lineWidth = 22; g.stroke();
@@ -642,7 +657,7 @@ const spritesCam = new Map();
 function spriteCamaleao(img, chave, cor) {
   if (spritesCam.has(chave)) return spritesCam.get(chave);
   const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
-  const esc = Math.min(1, 640 / ih);
+  const esc = Math.min(1, 520 / ih);
   const w = Math.max(2, Math.round(iw * esc)), h = Math.max(2, Math.round(ih * esc));
   const nova = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
   const rosa = `rgb(${cor[0]},${cor[1]},${cor[2]})`;
@@ -895,7 +910,8 @@ export function TemaArma({ armaId, ativo = true }) {
       // Camaleão: duas auras ao mesmo tempo (uma de cada lado da tela), cada uma de uma classe diferente; o sorteio só repete depois de passar por todas.
       if (t.camaleao) {
         const cfg = t.camaleao;
-        const todas = [...cfg.imagens.map((src) => ({ src, objeto: false })), ...(cfg.objetos || []).map((src) => ({ src, objeto: true }))];
+        if (!cfg.todas) cfg.todas = [...cfg.imagens.map((src) => ({ src, objeto: false })), ...(cfg.objetos || []).map((src) => ({ src, objeto: true }))];
+        const todas = cfg.todas;
         const proximo = (cam) => {
           if (!cam.saco.length) cam.saco = todas.map((_, i) => i).sort(() => Math.random() - 0.5);
           return todas[cam.saco.pop()];
@@ -909,13 +925,16 @@ export function TemaArma({ armaId, ativo = true }) {
         };
         if (!e.cam) { e.cam = { saco: [] }; e.cam.slots = [novoSlot(e.cam, 0, true), novoSlot(e.cam, 1, false)]; }
         const cam = e.cam;
+        let construiu = false;
         cam.slots.forEach((m, k) => {
           if (!reduzido) {
             if (m.espera > 0) m.espera -= dt;
             else { m.t += dt / m.dur; if (m.t >= 1) cam.slots[k] = novoSlot(cam, k, false); }
           }
-          const fonte = fonteCam(m.src);
-          desenharAuraCam(ctx, m, fonte ? spriteCamaleao(fonte, m.src, t.cor) : null, e.w, e.h);
+          // montar o desenho (rosa + grade) custa um pouco: no máximo um por quadro, e só quando a aura vai aparecer
+          let sprite = spritesCam.get(m.src) || null;
+          if (!sprite && m.espera <= 0 && !construiu) { const fonte = fonteCam(m.src); if (fonte) { sprite = spriteCamaleao(fonte, m.src, t.cor); construiu = true; } }
+          desenharAuraCam(ctx, m, sprite, e.w, e.h);
         });
       }
 
