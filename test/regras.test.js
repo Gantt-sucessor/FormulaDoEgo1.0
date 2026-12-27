@@ -46,3 +46,10 @@ test('resolve sucesso e margem contra DJ numérica', () => {
 test('mantém J vs J pendente sem alvo', () => {
   assert.deepEqual(resolverJogada(15, 'J vs J'), { resolvida: false, sucesso: null, margem: null, dj: 'J vs J' });
 });
+
+test('Tanque Neurótico: fôlegos máximos usam Músculos no lugar de Constância', async () => {
+  const { folegoMaximo } = await import('../src/lib/ficha.js');
+  const base = { pericias: { constancia: 1, musculos: 4 }, nivel: 1, efeitos: [] };
+  assert.equal(folegoMaximo({ ...base, armaId: 'tanque_neurotico' }), 10);
+  assert.equal(folegoMaximo({ ...base, armaId: 'outra' }), 7);
+});

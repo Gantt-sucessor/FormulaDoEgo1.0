@@ -7,7 +7,8 @@ const GRUPOS = { chutes: 'Chute', passes: 'Passe', dribles: 'Drible', defesa: 'D
 const EXTRAS = {
   precisao: ['Define a distância de chute (DdC = 6 + Precisão).'],
   visao_de_jogo: ['Define a distância de passe (DdP = 6 + Visão de jogo).'],
-  constancia: ['Define seus fôlegos máximos (6 + Constância).'],
+  constancia: ['Define seus fôlegos máximos (6 + Constância; o Tanque Neurótico usa Músculos).'],
+  musculos: ['Tanque Neurótico: define seus fôlegos máximos (6 + Músculos), no lugar da Constância.'],
   momento: ['Define sua iniciativa (Destreza + Momento).'],
   posicionamento: ['Dá o alcance e a duração de muitas habilidades (“posicionamento + 1 m”, “posicionamento + 1 turnos”).'],
   consumir: ['Dá a duração e o poder de habilidades de Ego (“Consumir + 4 turnos”).'],

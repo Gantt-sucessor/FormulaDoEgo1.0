@@ -44,6 +44,7 @@ export const PATCHES = [
     data: '2026-12-21',
     titulo: 'Dribles conforme o livro e Cópia 99%',
     itens: [
+      { tipo: 'correcao', texto: 'Tanque Neurótico: os fôlegos máximos agora são calculados com a perícia Músculos (6 + Músculos) em vez de Constância, como diz a capacidade "Lunático por estamina".' },
       { tipo: 'correcao', texto: 'Ordem de iniciativa do mestre: quem está na reserva não conta mais. A iniciativa só vale para quem está em campo; ao entrar entra na ordem, e ao voltar para o banco sai dela.' },
       { tipo: 'novo', texto: 'Jogadas exclusivas de classe agora rolam sozinhas na aba Mesa, num bloco "Jogada da sua classe" (só aparece para quem tem a arma): Domínio acrobático (Espectro Inânime), Corte (Vândalo Duelista), Motivar (Astro Inabalável), Passe sádico (Sadista Frígido), Bicicleta (Ímpio Lascivo), Impacto (Soberano Virtuoso) e Jiu-jitsu (Emissário Áureo). Cada uma usa a perícia e o atributo certos e já faz as contas que antes eram na mão: Dj variável, desvantagens, fôlego gasto e o resumo do que acontece se ganhar.' },
       { tipo: 'melhoria', texto: 'Campo do mestre: as bolinhas de efeito ficaram maiores e ao passar o mouse aparece a descrição ao lado. O mestre agora aplica efeitos direto no personagem do campo (botão + ao lado do card, com duração opcional em turnos ou rodadas) e remove pela própria bolinha, sem precisar abrir a ficha.' },

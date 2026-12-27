@@ -115,8 +115,11 @@ export function camposParaBanco(f) {
 /** A recompensa de status do nível 6 só conta a partir do nível 6. */
 export const recompensa6Vale = (f) => (f.nivel ?? 1) >= 6;
 
+/** Perícia que define os fôlegos: Constância, ou Músculos para o Tanque Neurótico ("Lunático por estamina"). */
+export const periciaDosFolegos = (f) => (f.armaId === 'tanque_neurotico' ? 'musculos' : 'constancia');
+
 export const folegoMaximo = (f) =>
-  Math.max(0, calcularFolegos(f.pericias?.constancia || 0) + (recompensa6Vale(f) && f.recompensa6 === 'folego' ? 1 : 0) + modificadorFolegoMaximo(f.efeitos));
+  Math.max(0, calcularFolegos(f.pericias?.[periciaDosFolegos(f)] || 0) + (recompensa6Vale(f) && f.recompensa6 === 'folego' ? 1 : 0) + modificadorFolegoMaximo(f.efeitos));
 
 // Livro: DdC = 6 + Precisão; DdP = 6 + Visão de jogo; iniciativa = Destreza + Momento.
 export const distanciaChute = (f) => calcularDdC(f.pericias?.precisao || 0, (recompensa6Vale(f) && f.recompensa6 === 'distancia_chute' ? 1 : 0) + modDistancia(f.efeitos, 'chute'));
