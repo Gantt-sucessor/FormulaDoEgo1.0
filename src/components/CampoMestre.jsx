@@ -6,13 +6,22 @@ import { POSICOES, corDoCartao, overallDe, statsDoCartao } from '../lib/cartaoJo
 
 // Campo de futebol do mestre: um time em cima, outro embaixo, cada personagem como um mini card.
 // Quem está em qual time fica salvo só neste aparelho (localStorage), por campanha — não mexe no banco.
+// Linhas do campo, do gol até o ataque (o time de baixo é espelhado). Zaga e lateral dividem a linha da defesa.
+const LINHAS = [
+  { id: 'goleiro', rotulo: 'Goleiro', pos: ['goleiro'] },
+  { id: 'defesa', rotulo: 'Defesa', pos: ['lateral', 'zaga'] },
+  { id: 'meio', rotulo: 'Meio-campo', pos: ['meio'] },
+  { id: 'ataque', rotulo: 'Ataque', pos: ['ataque'] },
+];
+const ROTULO_POS = { goleiro: 'Goleiro', zaga: 'Zagueiro', lateral: 'Lateral', meio: 'Meio-campo', ataque: 'Atacante' };
+
 const chave = (campanhaId) => `fde-campo-${campanhaId}`;
 const lerEstado = (campanhaId) => {
-  try { const e = JSON.parse(localStorage.getItem(chave(campanhaId)) || 'null'); if (e && e.times) return { nomes: { A: 'Time A', B: 'Time B', ...e.nomes }, times: e.times }; } catch { /* sem dados */ }
-  return { nomes: { A: 'Time A', B: 'Time B' }, times: {} };
+  try { const e = JSON.parse(localStorage.getItem(chave(campanhaId)) || 'null'); if (e && e.times) return { nomes: { A: 'Time A', B: 'Time B', ...e.nomes }, times: e.times, pos: e.pos || {} }; } catch { /* sem dados */ }
+  return { nomes: { A: 'Time A', B: 'Time B' }, times: {}, pos: {} };
 };
 
-function MiniCard({ row, selecionado, aoClicar, mestre, aoMover }) {
+function MiniCard({ row, selecionado, aoClicar, mestre, aoMover, valorAtual, nomes }) {
   const f = fichaDoBanco(row);
   const arma = ARMAS.find((a) => a.id === f.armaId);
   const overall = overallDe(statsDoCartao(f));
@@ -20,7 +29,7 @@ function MiniCard({ row, selecionado, aoClicar, mestre, aoMover }) {
   const folego = Math.min(f.folego ?? fMax, fMax);
   const [r, g, b] = corDoCartao(f);
   return (
-    <div className="w-[118px] shrink-0">
+    <div className="w-[124px] shrink-0">
       <button
         type="button"
         onClick={aoClicar}
@@ -41,11 +50,17 @@ function MiniCard({ row, selecionado, aoClicar, mestre, aoMover }) {
         <span className="mt-1 block h-1 rounded bg-black/60"><i className="block h-full rounded bg-placar" style={{ width: `${fMax ? (folego / fMax) * 100 : 0}%` }} /></span>
       </button>
       {mestre && (
-        <div className="mt-1 flex justify-center gap-1 text-[11px]">
-          {['A', 'B', ''].map((t) => (
-            <button key={t || 'r'} type="button" className="rounded border border-linha bg-black/50 px-1.5 py-0.5 text-suave hover:text-texto" onClick={() => aoMover(row.id, t)}>{t ? `→ ${t}` : 'reserva'}</button>
+        <select
+          className="mt-1 w-full rounded border border-linha bg-black/60 px-1 py-0.5 text-[11px] text-suave"
+          value={valorAtual} onChange={(e) => aoMover(row.id, e.target.value)} aria-label={`Time e posição de ${f.nome}`}
+        >
+          <option value="">Reserva (sem time)</option>
+          {['A', 'B'].map((t) => (
+            <optgroup key={t} label={nomes[t]}>
+              {Object.entries(ROTULO_POS).map(([p, r]) => <option key={t + p} value={`${t}:${p}`}>{r}</option>)}
+            </optgroup>
           ))}
-        </div>
+        </select>
       )}
     </div>
   );
@@ -56,43 +71,65 @@ export function CampoMestre({ campanhaId, fichas, abertaId, aoAbrir, mestre = tr
   useEffect(() => { setEstado(lerEstado(campanhaId)); }, [campanhaId]);
 
   const guardar = (novo) => { setEstado(novo); try { localStorage.setItem(chave(campanhaId), JSON.stringify(novo)); } catch { /* sem espaço */ } };
-  const mover = (id, time) => { const times = { ...estado.times }; if (time) times[id] = time; else delete times[id]; guardar({ ...estado, times }); };
+  // valor = '' (reserva) ou 'A:goleiro', 'B:ataque', ...
+  const mover = (id, valor) => {
+    const times = { ...estado.times }; const pos = { ...estado.pos };
+    if (valor) { const [t, p] = valor.split(':'); times[id] = t; pos[id] = p; } else { delete times[id]; delete pos[id]; }
+    guardar({ ...estado, times, pos });
+  };
   const renomear = (t, nome) => guardar({ ...estado, nomes: { ...estado.nomes, [t]: nome } });
 
-  const doTime = (t) => fichas.filter((x) => estado.times[x.id] === t);
+  const posDe = (row) => { // posição no campo: a escolhida pelo mestre, ou a da ficha, ou meio-campo
+    const p = estado.pos[row.id];
+    if (ROTULO_POS[p]) return p;
+    return ROTULO_POS[row.posicao] ? row.posicao : 'meio';
+  };
+  const valorDe = (row) => (['A', 'B'].includes(estado.times[row.id]) ? `${estado.times[row.id]}:${posDe(row)}` : '');
   const reserva = fichas.filter((x) => !['A', 'B'].includes(estado.times[x.id]));
+  const card = (row) => <MiniCard key={row.id} row={row} mestre={mestre} nomes={estado.nomes} valorAtual={valorDe(row)} selecionado={abertaId === row.id} aoClicar={() => aoAbrir(row.id)} aoMover={mover} />;
 
-  const metade = (t) => (
-    <div className="px-3 py-3">
-      <input
-        className="mb-2 w-full max-w-[220px] rounded border border-white/10 bg-black/40 px-2 py-1 text-[13px] font-bold uppercase tracking-[0.14em] text-texto"
-        value={estado.nomes[t]} onChange={(e) => renomear(t, e.target.value)} aria-label={`Nome do time ${t}`} readOnly={!mestre}
-      />
-      <div className="flex min-h-[110px] flex-wrap items-start justify-center gap-3">
-        {doTime(t).length === 0
-          ? <p className="self-center text-[14px] text-white/50">Ninguém aqui ainda. Use “→ {t}” nos cards da reserva.</p>
-          : doTime(t).map((row) => <MiniCard key={row.id} row={row} mestre={mestre} selecionado={abertaId === row.id} aoClicar={() => aoAbrir(row.id)} aoMover={mover} />)}
+  // Um time: 4 linhas (gol, defesa, meio, ataque). O time A joga para baixo (gol em cima); o B é espelhado.
+  const metade = (t) => {
+    const doTime = fichas.filter((x) => estado.times[x.id] === t);
+    const linhas = t === 'A' ? LINHAS : [...LINHAS].reverse();
+    return (
+      <div className="flex flex-1 flex-col px-3 py-3">
+        <input
+          className="mb-1 w-full max-w-[240px] rounded border border-white/10 bg-black/40 px-2 py-1 text-[13px] font-bold uppercase tracking-[0.14em] text-texto"
+          value={estado.nomes[t]} onChange={(e) => renomear(t, e.target.value)} aria-label={`Nome do time ${t}`} readOnly={!mestre}
+        />
+        <div className="flex flex-1 flex-col justify-around gap-2">
+          {linhas.map((l) => {
+            const na = doTime.filter((x) => l.pos.includes(posDe(x)));
+            return (
+              <div key={l.id} className="relative flex min-h-[64px] flex-wrap items-center justify-center gap-3">
+                <span className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-[11px] uppercase tracking-[0.25em] text-white/25">{l.rotulo}</span>
+                {na.map(card)}
+              </div>
+            );
+          })}
+        </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   return (
     <section className="mb-5" aria-label="Campo">
-      <div className="relative overflow-hidden rounded-lg border border-white/15" style={{ background: 'repeating-linear-gradient(0deg, #1b5e34 0 56px, #1f6b3b 56px 112px)' }}>
+      <div className="relative overflow-hidden rounded-lg border border-white/15" style={{ minHeight: "clamp(980px, 130vh, 1300px)", background: 'repeating-linear-gradient(0deg, #1b5e34 0 56px, #1f6b3b 56px 112px)' }}>
         <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <g fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="0.35" vectorEffect="non-scaling-stroke">
             <rect x="2" y="2" width="96" height="96" />
             <line x1="2" y1="50" x2="98" y2="50" />
-            <rect x="30" y="2" width="40" height="14" />
-            <rect x="40" y="2" width="20" height="6" />
-            <rect x="30" y="84" width="40" height="14" />
-            <rect x="40" y="92" width="20" height="6" />
+            <rect x="24" y="2" width="52" height="15" />
+            <rect x="38" y="2" width="24" height="6" />
+            <rect x="24" y="83" width="52" height="15" />
+            <rect x="38" y="92" width="24" height="6" />
           </g>
-          <ellipse cx="50" cy="50" rx="11" ry="9" fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="0.35" vectorEffect="non-scaling-stroke" />
+          <ellipse cx="50" cy="50" rx="12" ry="6" fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="0.35" vectorEffect="non-scaling-stroke" />
         </svg>
-        <div className="relative">
+        <div className="relative flex flex-col" style={{ minHeight: 'clamp(980px, 130vh, 1300px)' }}>
           {metade('A')}
-          <div className="mx-3 border-t border-white/0 py-1 text-center text-[11px] uppercase tracking-[0.3em] text-white/40">meio de campo</div>
+          <div className="py-1 text-center text-[11px] uppercase tracking-[0.3em] text-white/40">meio de campo</div>
           {metade('B')}
         </div>
       </div>
@@ -100,7 +137,7 @@ export function CampoMestre({ campanhaId, fichas, abertaId, aoAbrir, mestre = tr
         <div className="mt-3 rounded border border-linha bg-painel-2 p-3">
           <div className="legenda mb-2">Reserva (sem time) · {reserva.length}</div>
           <div className="flex flex-wrap gap-3">
-            {reserva.map((row) => <MiniCard key={row.id} row={row} mestre={mestre} selecionado={abertaId === row.id} aoClicar={() => aoAbrir(row.id)} aoMover={mover} />)}
+            {reserva.map(card)}
           </div>
         </div>
       )}
