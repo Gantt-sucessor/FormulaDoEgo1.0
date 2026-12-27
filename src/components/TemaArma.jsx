@@ -924,7 +924,7 @@ export function TemaArma({ armaId, ativo = true }) {
         if (reduzido && !p.explosao) { /* sem movimento: peças ficam paradas */ } else {
           p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
           if (t.forma === 'carta') p.fase += 0.012 * dt;
-          if ((t.mov === 'flutua' || t.forma === 'fumaca' || t.forma === 'pena' || t.forma === 'floco') && !p.explosao) { p.fase += 0.01 * dt; p.vx += Math.cos(p.fase) * 0.004; p.vy += Math.sin(p.fase) * 0.004; }
+          if ((t.mov === 'flutua' || t.forma === 'fumaca' || t.forma === 'pena' || t.forma === 'floco' || t.imagem === '/assets/temas/pena-verde.png' || t.imagem === '/assets/temas/pena-roxa.png') && !p.explosao) { p.fase += 0.01 * dt; p.vx += Math.cos(p.fase) * 0.004; p.vy += Math.sin(p.fase) * 0.004; }
           if (p.explosao) { p.vx *= 0.96; p.vy *= 0.96; p.vida -= 0.014 * dt; if (p.vida <= 0) { e.pecas.splice(i, 1); continue; } }
           else {
             const m = p.s * 6;

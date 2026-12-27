@@ -51,7 +51,7 @@ export const TEMAS_ARMAS = {
   // Esqualo Sideral (Kurona): um cardume de tubarões rosa e roxos circulando o planeta rosa (que anda na sua órbita) junto com um satélite roxo; a bola faz "uma-dois" entre os dois. Estrelas ao fundo.
   esqualo_sideral: { cor: [236, 72, 200], forma: 'brasa', mov: 'flutua', planeta: { tubarao: '/assets/temas/tubarao.png' } },
   // Karasu (Corvo Pejorativo): penas roxas caindo e balançando, e o corvo da aura dele surgindo ao fundo.
-  corvo_pejorativo: { cor: [150, 85, 240], forma: 'pena', mov: 'cai', monstro: { imagem: '/assets/temas/corvo-corvo.png', cadaSegundos: [5, 12], duracaoSegundos: [6, 9], opacidade: 0.7 } },
+  corvo_pejorativo: { cor: [150, 85, 240], mov: 'cai', imagem: '/assets/temas/pena-roxa.png', monstro: { imagem: '/assets/temas/corvo-corvo.png', cadaSegundos: [5, 12], duracaoSegundos: [6, 9], opacidade: 0.7 } },
   // Eita (Shinobi Absconso): shurikens verdes girando e caindo; de vez em quando um rastro de velocidade cruza a tela (ele "rouba gols das sombras").
   shinobi_absconso: { cor: [90, 235, 45], forma: 'shuriken', mov: 'cai', rastros: { cadaSegundos: [3, 7] } },
   // Trem Sônico: riscos de velocidade cinza claro e, de tempos em tempos, um trem-bala passa disparado pela tela.
@@ -81,7 +81,7 @@ export const TEMAS_ARMAS = {
   // Autoridade Lúgubre: controle e calma em ciano e água: gotas (PNG) caindo, ondas se abrindo, duas mãos de marionete (a mesma imagem espelhada) nos cantos de cima e a aura de água dele ao fundo.
   autoridade_lugubre: { cor: [60, 215, 235], mov: 'cai', imagem: '/assets/temas/gota.png', imagemReta: true, maos: { imagem: '/assets/temas/mao-marionete.png', opacidade: 0.5 }, ondas: true, monstro: { imagem: '/assets/temas/autoridade-aura.png', cadaSegundos: [4, 9], duracaoSegundos: [7, 10], opacidade: 0.65, tamanho: [0.6, 0.9] } },
   // Emissário Áureo: só a fênix de chamas verdes surgindo ao fundo (sem peças caindo); a cabeça foi reforçada para aparecer bem.
-  emissario_aureo: { cor: [70, 225, 130], semPecas: true, monstro: { imagem: '/assets/temas/fenix.png', cadaSegundos: [4, 9], duracaoSegundos: [7, 10], opacidade: 0.7, tamanho: [0.6, 0.9] } },
+  emissario_aureo: { cor: [70, 225, 130], mov: 'cai', imagem: '/assets/temas/pena-verde.png', monstro: { imagem: '/assets/temas/fenix.png', cadaSegundos: [4, 9], duracaoSegundos: [7, 10], opacidade: 0.7, tamanho: [0.6, 0.9] } },
   // Os temas das outras armas serão adicionados aos poucos, uma linha por arma.
 };
 

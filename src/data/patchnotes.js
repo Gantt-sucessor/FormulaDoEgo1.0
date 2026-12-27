@@ -44,6 +44,7 @@ export const PATCHES = [
     data: '2026-12-21',
     titulo: 'Dribles conforme o livro e Cópia 99%',
     itens: [
+      { tipo: 'melhoria', texto: 'Corvo Pejorativo e Emissário Áureo: agora as penas que caem usam a imagem de pena enviada (roxa no Corvo, verde no Emissário).' },
       { tipo: 'melhoria', texto: 'Temas retocados: o leão do Tirano Atroz está mais bem desenhado (rosto, olho e presas), a espada do Vândalo Duelista agora é uma imagem, o Esqualo Sideral ganhou um cardume de tubarões circulando o planeta e o Sadista Frígido um floco de neve gigante e transparente no meio.' },
       { tipo: 'melhoria', texto: 'Tema do Soberano Virtuoso: muitos ramos de rosas azuis (caule com espinhos, folhas e rosas já abertas) crescendo pelas bordas da ficha, em azul vivo, sem as bolinhas caindo.' },
       { tipo: 'novo', texto: 'Tema do Bruxo Dissidente: fogos-fátuos rosa e roxos voando e círculos mágicos surgindo, girando e sumindo no chão da ficha.' },
