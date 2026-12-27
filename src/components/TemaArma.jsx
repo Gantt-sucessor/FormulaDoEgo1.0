@@ -177,17 +177,22 @@ function desenharPlaneta(ctx, e, agora, parado, [r, g, b], cfg) {
   const rr = R * 0.36, gs = ctx.createRadialGradient(S.x - rr * 0.3, S.y - rr * 0.3, 1, S.x, S.y, rr * 2.2);
   gs.addColorStop(0, `rgba(235,215,255,0.8)`); gs.addColorStop(0.4, `rgba(${viol[0]},${viol[1]},${viol[2]},0.55)`); gs.addColorStop(1, `rgba(${viol[0]},${viol[1]},${viol[2]},0)`);
   ctx.fillStyle = gs; ctx.beginPath(); ctx.arc(S.x, S.y, rr * 2.2, 0, volta); ctx.fill();
-  // tubarão nadando na mesma órbita do planeta, com a cabeça na frente; vira de lado (achata) ao inverter o sentido na horizontal
+  // cardume: tubarões circulando o planeta (que também anda na sua órbita), em distâncias, tamanhos e sentidos diferentes.
+  // Cada um nada com a cabeça na frente e, ao inverter o sentido na horizontal, achata e vira (a barriga fica sempre para baixo).
   const tub = cfg && cfg.tubarao ? imagemPorSrc(cfg.tubarao) : null;
   if (tub && tub.complete && tub.naturalWidth) {
-    const at = parado ? 3.4 : (ms / 19000 + Math.PI) % volta, A = ponto(at, rx, ry), B = ponto(at + 0.02, rx, ry);
-    const dx = B.x - A.x, dy = B.y - A.y, v = Math.hypot(dx, dy) || 1, sinal = dx >= 0 ? 1 : -1;
-    const sx = -Math.max(-1, Math.min(1, dx / (v * 0.4))); // a imagem olha para a esquerda: espelha para ir à direita
-    const dh = Math.min(e.w, e.h) * 0.3, dw = (dh * tub.naturalWidth) / tub.naturalHeight;
-    ctx.save();
-    ctx.globalAlpha = 0.8; ctx.translate(A.x, A.y); ctx.rotate(Math.atan2(dy * sinal, dx * sinal)); ctx.scale(sx, 1);
-    ctx.drawImage(tub, -dw * 0.45, -dh * 0.55, dw, dh);
-    ctx.restore();
+    const lado = Math.min(e.w, e.h);
+    [{ k: 5.6, tam: 0.2, per: 15000, dir: 1, fase: 0.5 }, { k: 4.3, tam: 0.14, per: 9500, dir: -1, fase: 3.2 }, { k: 6.8, tam: 0.1, per: 21000, dir: 1, fase: 4.4 }].forEach((sp) => {
+      const at = parado ? sp.fase : (sp.fase + (ms / sp.per) * volta * sp.dir) % volta, rxs = R * sp.k, rys = rxs * 0.5;
+      const A = { x: P.x + Math.cos(at) * rxs, y: P.y + Math.sin(at) * rys };
+      const dx = -Math.sin(at) * rxs * sp.dir, dy = Math.cos(at) * rys * sp.dir, v = Math.hypot(dx, dy) || 1, sinal = dx >= 0 ? 1 : -1;
+      const sx = -Math.max(-1, Math.min(1, dx / (v * 0.4))); // a imagem olha para a esquerda: espelha para ir à direita
+      const dh = lado * sp.tam, dw = (dh * tub.naturalWidth) / tub.naturalHeight, atras = Math.sin(at) < 0;
+      ctx.save();
+      ctx.globalAlpha = atras ? 0.4 : 0.85; ctx.translate(A.x, A.y); ctx.rotate(Math.atan2(dy * sinal, dx * sinal)); ctx.scale(sx, 1);
+      ctx.drawImage(tub, -dw * 0.45, -dh * 0.55, dw, dh);
+      ctx.restore();
+    });
   }
   // uma-dois: a cada ~4,5 s a bola vai do planeta ao satélite e volta
   const ciclo = 4500, f = (ms % ciclo) / ciclo;

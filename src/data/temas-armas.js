@@ -47,7 +47,7 @@ export const TEMAS_ARMAS = {
   arauto_vigilante: { cor: [40, 225, 190], forma: 'brasa', mov: 'cai', radar: true },
   // Vândalo Duelista: respingos de tinta (grafite de rua) caindo em laranja claro e, de tempos em tempos, uma espada (imagem) que cai e se crava no chão.
   vandalo_duelista: { cor: [255, 175, 85], forma: 'respingo', mov: 'cai', espadas: { cadaSegundos: [4, 9], imagem: '/assets/temas/espada-3.png' } },
-  // Esqualo Sideral (Kurona): um tubarão rosa e roxo circulando o sistema solar, com um planeta rosa percorrendo sua órbita e um satélite roxo; a bola faz "uma-dois" entre os dois. Estrelas ao fundo.
+  // Esqualo Sideral (Kurona): um cardume de tubarões rosa e roxos circulando o planeta rosa (que anda na sua órbita) junto com um satélite roxo; a bola faz "uma-dois" entre os dois. Estrelas ao fundo.
   esqualo_sideral: { cor: [236, 72, 200], forma: 'brasa', mov: 'flutua', planeta: { tubarao: '/assets/temas/tubarao.png' } },
   // Karasu (Corvo Pejorativo): penas roxas caindo e balançando, e o corvo da aura dele surgindo ao fundo.
   corvo_pejorativo: { cor: [150, 85, 240], forma: 'pena', mov: 'cai', monstro: { imagem: '/assets/temas/corvo-corvo.png', cadaSegundos: [5, 12], duracaoSegundos: [6, 9], opacidade: 0.7 } },
