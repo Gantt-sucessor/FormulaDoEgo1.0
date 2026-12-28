@@ -56,11 +56,11 @@ export const OTICAS = [
     nome: 'Visão Monstruosa',
     tema: '"Haha trollei!" — mil possibilidades de zoar seus alvos.',
     niveis: [
-      'Rainbow flick: ao lhe declararem um passe, pode recepcioná-lo driblando alvos adjacentes. Benefício adicional: ao driblar um alvo com Rainbow flick, anda 2 m adicionais.',
-      'Melhora do Rainbow flick: com apenas um alvo adjacente, o drible de recepção é garantido. Benefício adicional: 2 m → 3 m.',
-      'Habilidade de nível 3 (Transformei minha maldição em benção!).',
+      'Rainbow flick: sempre que lhe declararem um passe, pode recepcioná-lo driblando alvos adjacentes.',
+      'Benefício adicional: caso drible um alvo com “Rainbow flick”, pode andar 2 m adicionais.',
+      'Melhora do Rainbow flick: caso possua apenas um alvo adjacente, o drible de recepção é garantido. Aumento do benefício adicional: 2 m → 3 m. Libera também a habilidade de nível 3 (Transformei minha maldição em benção!).',
     ],
-    habilidade_nv3: { nome: 'Transformei minha maldição em benção!', esf: '+3 PdE', dis: 'pessoal', dur: 'Criatividade+1 turnos', tda: 'Ação egoísta', gex: '1 PdS', texto: 'Perícias com 3+ pontos ganham 1 vantagem.' },
+    habilidade_nv3: { nome: 'Transformei minha maldição em benção!', frase: 'O monstro não para de falar, vou dar uma chance para ele.', esf: '+3 PdE', dis: 'pessoal', dur: 'criatividade + 1 turnos', tda: 'Ação egoísta', gex: '1 PdS', texto: 'Por criatividade + 1 turnos, todas as suas perícias que tenham 3+ pontos distribuídos recebem 1 vantagem.' },
     catalisadores: 'Ginga OU Euforia.',
   },
   {
