@@ -7,7 +7,10 @@ export function FluxoMesa({ f, atualizar, registrar, toast }) {
   const fl = f.fluxo;
   const aura = TIPOS_AURA.find((t) => t.id === fl.auraTipo);
   const todas = Object.values(MARCAS_DESPERTAR).flat();
-  const atual = calcularPercentualFluxoComUsos(fl.marcasConhecidas, fl.marcasUsos);
+  const calculado = calcularPercentualFluxoComUsos(fl.marcasConhecidas, fl.marcasUsos);
+  const anotado = typeof fl.percentualAnotado === 'number' ? fl.percentualAnotado : null; // anotado na mão tem prioridade sobre o cálculo das marcas
+  const atual = anotado ?? calculado;
+  const anotar = (v) => atualizar({ fluxo: { ...fl, percentualAnotado: v === null ? null : Math.max(0, Math.min(999, Math.round(v))) } });
   const necessario = aura ? aura.percentual_necessario : null;
   const pronto = aura && atual >= necessario;
 
@@ -36,6 +39,19 @@ export function FluxoMesa({ f, atualizar, registrar, toast }) {
           <div className="barra mb-4"><i style={{ width: `${Math.min(100, (atual / necessario) * 100)}%` }} /></div>
         </>
       )}
+      <div className="mb-4 rounded border border-linha p-3">
+        <div className="legenda mb-1">Anotar % de Fluxo na mão</div>
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" className="btn btn-mini" onClick={() => anotar(atual - 10)}>−10</button>
+          <button type="button" className="btn btn-mini" onClick={() => anotar(atual - 5)}>−5</button>
+          <input type="number" inputMode="numeric" min="0" className="entrada !w-24 !py-1.5" aria-label="Porcentagem de Fluxo" value={anotado ?? ''} placeholder={String(calculado)} onChange={(e) => anotar(e.target.value === '' ? null : Number(e.target.value))} />
+          <span className="text-[14px] text-suave">%</span>
+          <button type="button" className="btn btn-mini" onClick={() => anotar(atual + 5)}>+5</button>
+          <button type="button" className="btn btn-mini" onClick={() => anotar(atual + 10)}>+10</button>
+          {anotado !== null && <button type="button" className="btn btn-mini btn-fantasma" onClick={() => anotar(null)}>usar o cálculo das marcas ({calculado}%)</button>}
+        </div>
+        <p className="mt-1 text-[12px] text-mudo">{anotado !== null ? 'Valor anotado por você; vale no lugar do cálculo das marcas.' : 'Sem anotação: o número vem das marcas usadas. Escreva aqui para anotar à mão.'}</p>
+      </div>
       {fl.marcasConhecidas.length === 0 ? (
         <p className="mb-3 text-[15px] text-mudo">Marque as marcas de despertar que você conhece na aba Talentos &amp; Fluxo.</p>
       ) : (

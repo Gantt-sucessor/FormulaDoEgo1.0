@@ -12,7 +12,7 @@ import { CartaoJogador } from './CartaoJogador.jsx';
 import { buscarEfeito } from '../regras/efeitos.js';
 import { listarHabilidadesAtivas } from '../lib/habilidadesAtivas.js';
 import {
-  fichaDoBanco, folegoMaximo, pdsMaximo, iniciativa, distanciaChute, distanciaPasse, oticaDe, tendenciaPrincipalDe, tendenciaSecundariaDe, categoriaDe, nivelCategoria,
+  fichaDoBanco, chamasDisponiveis, chamasGanhas, folegoMaximo, pdsMaximo, iniciativa, distanciaChute, distanciaPasse, oticaDe, tendenciaPrincipalDe, tendenciaSecundariaDe, categoriaDe, nivelCategoria,
 } from '../lib/ficha.js';
 
 function Stat({ rotulo, valor, max }) {
@@ -58,7 +58,7 @@ export function FichaLeitura({ row }) {
           <Stat rotulo="Fôlego" valor={Math.min(f.folego ?? 0, folegoMaximo(f))} max={folegoMaximo(f)} />
           <Stat rotulo="PdE" valor={f.pde} max={8} />
           <Stat rotulo="PdS" valor={f.pds} max={pdsMaximo()} />
-          <Stat rotulo="Chama" valor={f.chama} />
+          <Stat rotulo="Chama" valor={chamasGanhas(f) === null ? '—' : `${chamasDisponiveis(f)}/${chamasGanhas(f)}`} />
           <Stat rotulo="Iniciativa" valor={iniciativa(f)} />
           <Stat rotulo="DdC / DdP" valor={`${distanciaChute(f)} / ${distanciaPasse(f)}`} />
         </div>

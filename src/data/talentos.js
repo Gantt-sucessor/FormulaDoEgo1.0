@@ -118,9 +118,3 @@ export function custoTalento(id, nivel = 1) {
   if (TALENTOS_COMPLEXOS.some((t) => t.id === id)) return 3;
   return 0;
 }
-
-/** Pontos de Chama ganhos até o nível 5 (livro): Gênio +2 nos níveis 2, 4 e 5. Outras categorias: null (não calculado). */
-export function chamasTotais(categoriaId, nivel) {
-  if (categoriaId !== 'genio' || nivel > 5) return null;
-  return (nivel >= 2 ? 2 : 0) + (nivel >= 4 ? 2 : 0) + (nivel >= 5 ? 2 : 0);
-}

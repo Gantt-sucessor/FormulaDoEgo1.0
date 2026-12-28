@@ -17,6 +17,7 @@ import {
   NIVEL_MAXIMO, categoriaDe, catalisadoresDaOtica, limiteHabilidadesCategoria, nivelCategoria, oticaDe,
   pontosPericiaMaximos, pontosPericiaUsados, tendenciaPrincipalDe, tendenciaSecundariaDe,
 } from '../lib/ficha.js';
+import { BeneficiosPorNivel } from './BeneficiosPorNivel.jsx';
 import { NIVEL_MINIMO_CATALISADOR, NIVEL_MINIMO_VISAO_3, NIVEL_MINIMO_RECOMPENSA_6 } from '../data/fluxo.js';
 import { armasDisponiveis, habilidadesModulares, nomeSuplemento } from '../lib/suplementos.js';
 import { HabilidadeModular } from './HabilidadeModular.jsx';
@@ -107,6 +108,7 @@ export function AbaPersonagem({ ficha, toast, criarFicha }) {
           <div>
             <span className="campo-label">Nível</span>
             <Contador valor={f.nivel} min={1} max={NIVEL_MAXIMO} rotulo="Nível" onMenos={() => mudarNivel(f.nivel - 1)} onMais={() => mudarNivel(f.nivel + 1)} />
+            <BeneficiosPorNivel nivel={f.nivel} categoriaId={f.categoriaId} />
           </div>
           <Campo rotulo="Posição principal">
             <Selecao valor={f.posicao} onChange={(v) => atualizar({ posicao: v })} vazio="— não definida —" opcoes={[

@@ -53,3 +53,16 @@ test('Tanque Neurótico: fôlegos máximos usam Músculos no lugar de Constânci
   assert.equal(folegoMaximo({ ...base, armaId: 'tanque_neurotico' }), 10);
   assert.equal(folegoMaximo({ ...base, armaId: 'outra' }), 7);
 });
+
+test('Pontos de Chama: vêm da categoria, por nível de categoria, e descontam os talentos guardados', async () => {
+  const { chamasGanhas, chamasDisponiveis } = await import('../src/lib/ficha.js');
+  assert.equal(chamasGanhas({ categoriaId: '', nivel: 8 }), null);
+  assert.equal(chamasGanhas({ categoriaId: 'genio', nivel: 1 }), 0);
+  assert.equal(chamasGanhas({ categoriaId: 'genio', nivel: 4 }), 2); // categoria nível 2: +2
+  assert.equal(chamasGanhas({ categoriaId: 'genio', nivel: 5 }), 2); // categoria nível 3: sem chama
+  assert.equal(chamasGanhas({ categoriaId: 'genio', nivel: 6 }), 4);
+  assert.equal(chamasGanhas({ categoriaId: 'genio', nivel: 8 }), 6);
+  assert.equal(chamasGanhas({ categoriaId: 'aprendiz', nivel: 8 }), 0);
+  const f = { categoriaId: 'genio', nivel: 8, talentos: ['judas'], talentosNiveis: {} };
+  assert.equal(chamasDisponiveis(f), 6 - 1); // Move it! custa 1 chama (talento simples)
+});

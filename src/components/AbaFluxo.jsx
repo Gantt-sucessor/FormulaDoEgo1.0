@@ -4,7 +4,8 @@ import {
   TIPOS_AURA, EFEITOS_AURA, MARCAS_DESPERTAR, limiteMarcasDespertar, podeMarcarDificuldade, custoAtributoComplexo, custoTotalComplexo,
   CUSTO_POR_VANTAGEM_COMPLEXO, MAX_VANTAGENS_COMPLEXO, MAX_BONUS_COMPLEXO, NIVEL_MINIMO_FLUXO_COMPLEXO,
 } from '../data/fluxo.js';
-import { TALENTOS_EVOLUTIVOS, TALENTOS_SIMPLES, TALENTOS_RAZOAVEIS, TALENTOS_COMPLEXOS, MAX_SLOTS_TALENTOS, custoTalento, chamasTotais } from '../data/talentos.js';
+import { TALENTOS_EVOLUTIVOS, TALENTOS_SIMPLES, TALENTOS_RAZOAVEIS, TALENTOS_COMPLEXOS, MAX_SLOTS_TALENTOS, custoTalento } from '../data/talentos.js';
+import { chamasGanhas } from '../lib/ficha.js';
 import { Secao, Passo, Campo, Selecao, Contador } from './ui.jsx';
 import { StatLinha, TextoLivro } from './Habilidade.jsx';
 
@@ -31,7 +32,7 @@ export function AbaFluxo({ ficha, toast }) {
   const custoComplexo = custoTotalComplexo(fl.apiceComplexo);
 
   const chamasGastas = f.talentos.reduce((soma, id) => soma + custoTalento(id, f.talentosNiveis[id] || 1), 0);
-  const chamasMax = chamasTotais(f.categoriaId, f.nivel);
+  const chamasMax = chamasGanhas(f);
   const textoChamas = chamasMax === null ? `${chamasGastas} chamas gastas` : `${chamasGastas}/${chamasMax} chamas`;
 
   const alternarTalento = (id) => {

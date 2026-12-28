@@ -4,6 +4,8 @@ import { OTICAS } from '../data/oticas.js';
 import { CATALISADORES } from '../data/catalisadores.js';
 import { PERICIAS } from '../data/pericias.js';
 import { ATRIBUTOS } from '../data/atributos.js';
+import { chamasGanhasNoNivel, NIVEIS_QUE_SOBEM_CATEGORIA } from '../data/niveis.js';
+import { custoTalento } from '../data/talentos.js';
 import { calcularFolegos, calcularIniciativa, calcularDdC, calcularDdP, MAX_PDS_PADRAO } from '../regras/calculos.js';
 import { acoesVazias, normalizarAcoes, modificadorFolegoMaximo } from '../regras/habilidades.js';
 import { modDistancia } from '../regras/modificadores.js';
@@ -66,7 +68,7 @@ export function fichaDoBanco(r) {
     turno: extras.turno || 0,
     rodada: extras.rodada || 1,
     fluxo: { ...fluxoVazio(), ...(r.fluxo || {}) },
-    catalisador: { id: cat.id || '', potencial: cat.potencial || 0 },
+    catalisador: { id: cat.id || '', potencial: cat.potencial || 0, ...(cat.nota ? { nota: cat.nota } : {}) },
     periciaChute: cat.periciaChute || 'precisao',
     periciaPasse: cat.periciaPasse || 'visao_de_jogo',
     suplementos: r.suplementos || [],
@@ -132,6 +134,19 @@ export function nivelCategoria(nivel) {
   let n = 1;
   [4, 5, 6, 8].forEach((x) => { if (nivel >= x) n += 1; });
   return Math.min(5, n);
+}
+
+/** Pontos de Chama ganhos pela categoria até o nível do personagem (null se ainda não escolheu categoria). */
+export function chamasGanhas(f) {
+  const cat = CATEGORIAS.find((c) => c.id === f.categoriaId);
+  if (!cat) return null;
+  return NIVEIS_QUE_SOBEM_CATEGORIA.filter((n) => f.nivel >= n).reduce((soma, n) => soma + chamasGanhasNoNivel(cat, n), 0);
+}
+export const chamasGastas = (f) => (f.talentos || []).reduce((soma, id) => soma + custoTalento(id, f.talentosNiveis?.[id] || 1), 0);
+/** Chamas que ainda sobram para gastar em talentos (null sem categoria). */
+export function chamasDisponiveis(f) {
+  const ganhas = chamasGanhas(f);
+  return ganhas === null ? null : ganhas - chamasGastas(f);
 }
 
 export const categoriaDe = (f) => CATEGORIAS.find((c) => c.id === f.categoriaId) || null;
