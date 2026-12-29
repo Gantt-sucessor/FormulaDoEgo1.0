@@ -44,6 +44,7 @@ export const PATCHES = [
     data: '2026-12-21',
     titulo: 'Dribles conforme o livro e Cópia 99%',
     itens: [
+      { tipo: 'novo', texto: 'Quem usa um suplemento com habilidade modular na arma agora pode marcar "Abrir mão das habilidades modulares" (na aba Personagem, na seção da arma): as modulares somem e o personagem ganha os +2 Pontos de Chama da regra de quem não tem modular. Sem modular disponível, os +2 já vêm sozinhos.' },
       { tipo: 'correcao', texto: 'Marcas de despertar: faltava a marca que o personagem ganha já no nível 1. Agora são +1 nos níveis 1, 4, 5 e 8 (o limite no Fluxo já conta isso).' },
       { tipo: 'novo', texto: 'Botão "Benefícios por nível" ao lado do nível, na aba Personagem: uma telinha com o que cada nível de 1 a 8 libera (perícias, categoria, Pontos de Chama, marcas de despertar, zona dourada, fluxo, catalisador e recompensas, como na tabela do livro), destacando o seu nível e somando as suas chamas.' },
       { tipo: 'novo', texto: 'Pontos de Chama automáticos: o site soma as chamas do nível (nível 2: +2, nível 4: +1, nível 7: +2), as da categoria e +2 para quem não tem nenhuma habilidade modular, desconta as dos talentos guardados e mostra "sobram / ganhas" na barra de recursos, na ficha de leitura e na aba de Talentos. Antes o limite usava o nível do personagem como se fosse o da categoria.' },

@@ -19,7 +19,7 @@ import {
 } from '../lib/ficha.js';
 import { BeneficiosPorNivel } from './BeneficiosPorNivel.jsx';
 import { NIVEL_MINIMO_CATALISADOR, NIVEL_MINIMO_VISAO_3, NIVEL_MINIMO_RECOMPENSA_6 } from '../data/fluxo.js';
-import { armasDisponiveis, habilidadesModulares, nomeSuplemento } from '../lib/suplementos.js';
+import { armasDisponiveis, habilidadesModulares, modularesDisponiveis, nomeSuplemento } from '../lib/suplementos.js';
 import { HabilidadeModular } from './HabilidadeModular.jsx';
 
 // As etapas, na ordem em que o personagem é montado. "oque" é a frase que explica o que decidir ali.
@@ -47,6 +47,7 @@ export function AbaPersonagem({ ficha, toast, criarFicha }) {
   const arma = ARMAS.find((a) => a.id === f.armaId);
   const armasEscolha = armasDisponiveis(f);
   const modulares = habilidadesModulares(arma, f);
+  const temModularDisponivel = modularesDisponiveis(arma, f).length > 0;
   const otica = oticaDe(f);
   const principal = tendenciaPrincipalDe(f);
   const secundaria = tendenciaSecundariaDe(f);
@@ -148,6 +149,12 @@ export function AbaPersonagem({ ficha, toast, criarFicha }) {
             <summary className="cursor-pointer text-[15px] font-semibold text-placar">Ver detalhes da arma: capacidade, efeito e habilidades</summary>
             <div className="mt-3"><ArmaDetalhe arma={arma} /></div>
           </details>
+        )}
+        {temModularDisponivel && (
+          <label className="mt-4 flex cursor-pointer items-start gap-2 rounded border border-linha p-3 text-[14px] text-suave">
+            <input type="checkbox" className="mt-1" checked={!!f.abrirMaoModulares} onChange={(e) => atualizar({ abrirMaoModulares: e.target.checked })} />
+            <span><strong className="text-texto">Abrir mão das habilidades modulares</strong> — sem elas, o personagem ganha +2 Pontos de Chama extra. Marque se não quer usar a modular da sua arma.</span>
+          </label>
         )}
         {modulares.length > 0 && (
           <div className="mt-4">

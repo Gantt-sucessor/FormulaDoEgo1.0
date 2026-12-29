@@ -28,7 +28,7 @@ export function fichaVazia() {
     efeitos: [], acoes: acoesVazias(), comBola: true, usadasFluxo: [], turno: 0, rodada: 1,
     fluxo: fluxoVazio(), catalisador: { id: '', potencial: 0 },
     periciaChute: 'precisao', periciaPasse: 'visao_de_jogo',
-    suplementos: [], fotoCard: '',
+    suplementos: [], fotoCard: '', abrirMaoModulares: false,
   };
 }
 
@@ -71,6 +71,7 @@ export function fichaDoBanco(r) {
     rodada: extras.rodada || 1,
     fluxo: { ...fluxoVazio(), ...(r.fluxo || {}) },
     catalisador: { id: cat.id || '', potencial: cat.potencial || 0, ...(cat.nota ? { nota: cat.nota } : {}) },
+    abrirMaoModulares: !!cat.abrirMaoModulares,
     periciaChute: cat.periciaChute || 'precisao',
     periciaPasse: cat.periciaPasse || 'visao_de_jogo',
     suplementos: r.suplementos || [],
@@ -107,7 +108,8 @@ export function camposParaBanco(f) {
     efeitos_ativos: f.efeitos,
     acoes_gastas: { ...f.acoes, comBola: f.comBola, usadasFluxo: f.usadasFluxo, turno: f.turno, rodada: f.rodada },
     fluxo: f.fluxo,
-    catalisador: { ...f.catalisador, periciaChute: f.periciaChute, periciaPasse: f.periciaPasse },
+    // (guardado dentro do jsonb do catalisador, que já leva outros ajustes da ficha; só aparece quando ligado)
+    catalisador: { ...f.catalisador, periciaChute: f.periciaChute, periciaPasse: f.periciaPasse, ...(f.abrirMaoModulares ? { abrirMaoModulares: true } : {}) },
     suplementos: f.suplementos || [],
   };
 }

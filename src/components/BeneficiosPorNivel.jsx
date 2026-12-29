@@ -31,7 +31,7 @@ export function BeneficiosPorNivel({ f }) {
             <div className="mb-3 rounded border border-ouro/40 bg-ouro/5 p-3 text-[14px] text-suave">
               <div className="legenda mb-1 !text-ouro">Seus Pontos de Chama (automático)</div>
               <p>{ch.doNivel} do nível + {ch.daCategoria} da categoria{ch.semModulares ? ` + ${ch.semModulares} por não ter habilidade modular` : ''} = <strong className="text-texto">{ch.total}</strong> · gastas nos talentos: {chamasGastas(f)} · <strong className="text-texto">sobram {chamasDisponiveis(f)}</strong></p>
-              <p className="mt-1 text-[13px] text-mudo">Regra especial: personagem sem nenhuma habilidade modular recebe +{CHAMAS_SEM_MODULARES} Pontos de Chama extra.</p>
+              <p className="mt-1 text-[13px] text-mudo">Regra especial: personagem sem nenhuma habilidade modular (arma sem modular, ou quem abre mão dela na seção da arma) recebe +{CHAMAS_SEM_MODULARES} Pontos de Chama extra.</p>
             </div>
             <div className="max-h-[60vh] space-y-2 overflow-y-auto pr-1">
               {linhas.map((l) => (

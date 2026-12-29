@@ -71,3 +71,16 @@ test('Pontos de Chama: nível + categoria + regra de quem não tem habilidade mo
   assert.equal(chamasGanhas(comModular), 0);
   assert.equal(chamasDisponiveis({ ...base, categoriaId: 'genio', nivel: 8, talentos: ['judas'] }), 13 - 1); // Move it! custa 1 chama
 });
+
+test('Pontos de Chama: quem abre mão da modular ganha os +2 (e perde a modular)', async () => {
+  const { chamasGanhas } = await import('../src/lib/ficha.js');
+  const { habilidadesModulares, modularesDisponiveis } = await import('../src/lib/suplementos.js');
+  const { ARMAS } = await import('../src/data/armas.js');
+  const arma = ARMAS.find((a) => a.id === 'camaleao_mimetico');
+  const f = { armaId: 'camaleao_mimetico', suplementos: ['apice_da_mente'], categoriaId: '', nivel: 1, talentos: [], talentosNiveis: {} };
+  assert.ok(modularesDisponiveis(arma, f).length > 0);
+  assert.equal(chamasGanhas(f), 0);
+  const aberto = { ...f, abrirMaoModulares: true };
+  assert.equal(habilidadesModulares(arma, aberto).length, 0);
+  assert.equal(chamasGanhas(aberto), 2);
+});
