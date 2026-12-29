@@ -54,15 +54,20 @@ test('Tanque Neurótico: fôlegos máximos usam Músculos no lugar de Constânci
   assert.equal(folegoMaximo({ ...base, armaId: 'outra' }), 7);
 });
 
-test('Pontos de Chama: vêm da categoria, por nível de categoria, e descontam os talentos guardados', async () => {
-  const { chamasGanhas, chamasDisponiveis } = await import('../src/lib/ficha.js');
-  assert.equal(chamasGanhas({ categoriaId: '', nivel: 8 }), null);
-  assert.equal(chamasGanhas({ categoriaId: 'genio', nivel: 1 }), 0);
-  assert.equal(chamasGanhas({ categoriaId: 'genio', nivel: 4 }), 2); // categoria nível 2: +2
-  assert.equal(chamasGanhas({ categoriaId: 'genio', nivel: 5 }), 2); // categoria nível 3: sem chama
-  assert.equal(chamasGanhas({ categoriaId: 'genio', nivel: 6 }), 4);
-  assert.equal(chamasGanhas({ categoriaId: 'genio', nivel: 8 }), 6);
-  assert.equal(chamasGanhas({ categoriaId: 'aprendiz', nivel: 8 }), 0);
-  const f = { categoriaId: 'genio', nivel: 8, talentos: ['judas'], talentosNiveis: {} };
-  assert.equal(chamasDisponiveis(f), 6 - 1); // Move it! custa 1 chama (talento simples)
+test('Pontos de Chama: nível + categoria + regra de quem não tem habilidade modular, menos os talentos guardados', async () => {
+  const { chamasGanhas, chamasDisponiveis, detalheChamas } = await import('../src/lib/ficha.js');
+  const base = { armaId: 'indomito_mutavel', suplementos: [], talentos: [], talentosNiveis: {} };
+  // sem categoria: só o nível (+2 da regra de não ter modular)
+  assert.equal(chamasGanhas({ ...base, categoriaId: '', nivel: 1 }), 2);
+  assert.equal(chamasGanhas({ ...base, categoriaId: '', nivel: 2 }), 2 + 2);
+  assert.equal(chamasGanhas({ ...base, categoriaId: '', nivel: 7 }), 2 + 2 + 1 + 2);
+  // Gênio: nível (2:+2, 4:+1, 7:+2) + categoria (níveis 4, 6 e 8: +2 cada)
+  assert.equal(chamasGanhas({ ...base, categoriaId: 'genio', nivel: 4 }), 2 + 2 + 1 + 2);
+  assert.equal(chamasGanhas({ ...base, categoriaId: 'genio', nivel: 8 }), 2 + (2 + 1 + 2) + (2 + 2 + 2));
+  assert.equal(chamasGanhas({ ...base, categoriaId: 'aprendiz', nivel: 8 }), 2 + 5);
+  assert.deepEqual(detalheChamas({ ...base, categoriaId: 'genio', nivel: 8 }), { doNivel: 5, daCategoria: 6, semModulares: 2, total: 13 });
+  // com habilidade modular (suplemento ativo e arma que recebe uma), a regra especial não vale
+  const comModular = { ...base, armaId: 'camaleao_mimetico', suplementos: ['apice_da_mente'], categoriaId: '', nivel: 1 };
+  assert.equal(chamasGanhas(comModular), 0);
+  assert.equal(chamasDisponiveis({ ...base, categoriaId: 'genio', nivel: 8, talentos: ['judas'] }), 13 - 1); // Move it! custa 1 chama
 });

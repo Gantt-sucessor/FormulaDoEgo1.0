@@ -33,13 +33,13 @@ export function AbaFluxo({ ficha, toast }) {
 
   const chamasGastas = f.talentos.reduce((soma, id) => soma + custoTalento(id, f.talentosNiveis[id] || 1), 0);
   const chamasMax = chamasGanhas(f);
-  const textoChamas = chamasMax === null ? `${chamasGastas} chamas gastas` : `${chamasGastas}/${chamasMax} chamas`;
+  const textoChamas = `${chamasGastas}/${chamasMax} chamas`;
 
   const alternarTalento = (id) => {
     if (f.talentos.includes(id)) return atualizar({ talentos: f.talentos.filter((x) => x !== id) });
     if (f.talentos.length >= MAX_SLOTS_TALENTOS) return toast(`Você já preencheu os ${MAX_SLOTS_TALENTOS} espaços de talentos impetuosos.`, 'erro');
     const novoGasto = chamasGastas + custoTalento(id, f.talentosNiveis[id] || 1);
-    if (chamasMax !== null && novoGasto > chamasMax) toast(`Atenção: isso passa das ${chamasMax} chamas do seu nível (ficaria em ${novoGasto}).`, 'erro');
+    if (novoGasto > chamasMax) toast(`Atenção: isso passa das ${chamasMax} chamas do seu nível (ficaria em ${novoGasto}).`, 'erro');
     return atualizar({ talentos: [...f.talentos, id] });
   };
 

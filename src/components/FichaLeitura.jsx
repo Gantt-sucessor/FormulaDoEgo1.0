@@ -58,7 +58,7 @@ export function FichaLeitura({ row }) {
           <Stat rotulo="Fôlego" valor={Math.min(f.folego ?? 0, folegoMaximo(f))} max={folegoMaximo(f)} />
           <Stat rotulo="PdE" valor={f.pde} max={8} />
           <Stat rotulo="PdS" valor={f.pds} max={pdsMaximo()} />
-          <Stat rotulo="Chama" valor={chamasGanhas(f) === null ? '—' : `${chamasDisponiveis(f)}/${chamasGanhas(f)}`} />
+          <Stat rotulo="Chama" valor={`${chamasDisponiveis(f)}/${chamasGanhas(f)}`} />
           <Stat rotulo="Iniciativa" valor={iniciativa(f)} />
           <Stat rotulo="DdC / DdP" valor={`${distanciaChute(f)} / ${distanciaPasse(f)}`} />
         </div>

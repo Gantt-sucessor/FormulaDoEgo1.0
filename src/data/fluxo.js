@@ -123,15 +123,11 @@ export function calcularPercentualFluxoComUsos(marcasConhecidas, marcasUsos) {
 /**
  * Quantas marcas de despertar você pode conhecer, de acordo com o nível e o tipo de Aura.
  * Da tabela de progressão de nível do livro: você ganha +1 marca no nível 4, +1 no nível 5,
- * e +1 no nível 8 (total de 3 marcas só por nível, até o nível 8). A Aura soma um bônus em cima disso.
+ * +1 no nível 8 e +1 já na criação, no nível 1 (total de 4 marcas só por nível, até o nível 8). A Aura soma um bônus em cima disso.
  */
 export function limiteMarcasDespertar(nivel, auraId) {
   const bonusPorAura = { primitiva: 3, demonstrativa: 2, contida: 1 };
-  let marcasDoNivel = 0;
-  if (nivel >= 4) marcasDoNivel += 1;
-  if (nivel >= 5) marcasDoNivel += 1;
-  if (nivel >= 8) marcasDoNivel += 1;
-  return marcasDoNivel + (bonusPorAura[auraId] || 0);
+  return marcasLivresPorNivel(nivel) + (bonusPorAura[auraId] || 0);
 }
 
 export const NIVEL_MINIMO_FLUXO_COMPLEXO = 4;
@@ -141,9 +137,13 @@ export const NIVEL_MINIMO_HABILIDADE_CATALISADOR = 7;
 export const NIVEL_MINIMO_VISAO_3 = 6;
 export const NIVEL_MINIMO_RECOMPENSA_6 = 6;
 
-/** Quantas marcas "livres" (qualquer dificuldade) você ganha só por nível — nível 4, 5 e 8. */
+/** Níveis em que você ganha +1 marca de despertar (livro): 1 (criação), 4, 5 e 8. */
+export const NIVEIS_COM_MARCA = [1, 4, 5, 8];
+
+/** Quantas marcas "livres" (qualquer dificuldade) você ganha só por nível — níveis 1, 4, 5 e 8. */
 export function marcasLivresPorNivel(nivel) {
   let livres = 0;
+  if (nivel >= 1) livres += 1;
   if (nivel >= 4) livres += 1;
   if (nivel >= 5) livres += 1;
   if (nivel >= 8) livres += 1;

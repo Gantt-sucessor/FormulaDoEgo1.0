@@ -108,7 +108,7 @@ export function AbaPersonagem({ ficha, toast, criarFicha }) {
           <div>
             <span className="campo-label">Nível</span>
             <Contador valor={f.nivel} min={1} max={NIVEL_MAXIMO} rotulo="Nível" onMenos={() => mudarNivel(f.nivel - 1)} onMais={() => mudarNivel(f.nivel + 1)} />
-            <BeneficiosPorNivel nivel={f.nivel} categoriaId={f.categoriaId} />
+            <BeneficiosPorNivel f={f} />
           </div>
           <Campo rotulo="Posição principal">
             <Selecao valor={f.posicao} onChange={(v) => atualizar({ posicao: v })} vazio="— não definida —" opcoes={[

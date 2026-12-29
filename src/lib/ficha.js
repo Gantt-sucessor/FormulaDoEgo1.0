@@ -4,7 +4,9 @@ import { OTICAS } from '../data/oticas.js';
 import { CATALISADORES } from '../data/catalisadores.js';
 import { PERICIAS } from '../data/pericias.js';
 import { ATRIBUTOS } from '../data/atributos.js';
-import { chamasGanhasNoNivel, NIVEIS_QUE_SOBEM_CATEGORIA } from '../data/niveis.js';
+import { chamasGanhasNoNivel, CHAMAS_POR_NIVEL, CHAMAS_SEM_MODULARES, NIVEIS_QUE_SOBEM_CATEGORIA } from '../data/niveis.js';
+import { ARMAS } from '../data/armas.js';
+import { habilidadesModulares } from './suplementos.js';
 import { custoTalento } from '../data/talentos.js';
 import { calcularFolegos, calcularIniciativa, calcularDdC, calcularDdP, MAX_PDS_PADRAO } from '../regras/calculos.js';
 import { acoesVazias, normalizarAcoes, modificadorFolegoMaximo } from '../regras/habilidades.js';
@@ -136,17 +138,25 @@ export function nivelCategoria(nivel) {
   return Math.min(5, n);
 }
 
-/** Pontos de Chama ganhos pela categoria até o nível do personagem (null se ainda não escolheu categoria). */
-export function chamasGanhas(f) {
+/**
+ * Pontos de Chama ganhos até o nível do personagem, separados por origem:
+ * pelo nível (2: +2, 4: +1, 7: +2), pela categoria (Gênio: +2 nos níveis de categoria 2, 4 e 5) e
+ * +2 se o personagem não tem nenhuma habilidade modular (regra especial).
+ */
+export function detalheChamas(f) {
   const cat = CATEGORIAS.find((c) => c.id === f.categoriaId);
-  if (!cat) return null;
-  return NIVEIS_QUE_SOBEM_CATEGORIA.filter((n) => f.nivel >= n).reduce((soma, n) => soma + chamasGanhasNoNivel(cat, n), 0);
+  const nivel = f.nivel || 1;
+  const doNivel = Object.entries(CHAMAS_POR_NIVEL).filter(([n]) => nivel >= Number(n)).reduce((soma, [, v]) => soma + v, 0);
+  const daCategoria = cat ? NIVEIS_QUE_SOBEM_CATEGORIA.filter((n) => nivel >= n).reduce((soma, n) => soma + chamasGanhasNoNivel(cat, n), 0) : 0;
+  const arma = ARMAS.find((a) => a.id === f.armaId);
+  const semModulares = habilidadesModulares(arma, f).length === 0 ? CHAMAS_SEM_MODULARES : 0;
+  return { doNivel, daCategoria, semModulares, total: doNivel + daCategoria + semModulares };
 }
+export const chamasGanhas = (f) => detalheChamas(f).total;
 export const chamasGastas = (f) => (f.talentos || []).reduce((soma, id) => soma + custoTalento(id, f.talentosNiveis?.[id] || 1), 0);
-/** Chamas que ainda sobram para gastar em talentos (null sem categoria). */
+/** Chamas que ainda sobram para gastar em talentos. */
 export function chamasDisponiveis(f) {
-  const ganhas = chamasGanhas(f);
-  return ganhas === null ? null : ganhas - chamasGastas(f);
+  return chamasGanhas(f) - chamasGastas(f);
 }
 
 export const categoriaDe = (f) => CATEGORIAS.find((c) => c.id === f.categoriaId) || null;
