@@ -3,6 +3,7 @@ import { AuthProvider, useAuth } from './lib/auth.jsx';
 import { RouterProvider, casar, useRouter } from './lib/router.jsx';
 import { ToastProvider } from './lib/toast.jsx';
 import Login from './pages/Login.jsx';
+import NovaSenha from './pages/NovaSenha.jsx';
 import Home from './pages/Home.jsx';
 import Fichas from './pages/Fichas.jsx';
 import Ficha from './pages/Ficha.jsx';
@@ -13,7 +14,7 @@ import Abertura, { deveAbrirAbertura } from './components/Abertura.jsx';
 
 function Rotas() {
   const { caminho } = useRouter();
-  const { usuario, carregando } = useAuth();
+  const { usuario, carregando, recuperando } = useAuth();
 
   // A ficha compartilhada abre sem login
   const publica = casar('/publica/:id', caminho);
@@ -21,6 +22,7 @@ function Rotas() {
 
   if (carregando) return <p className="py-24 text-center text-mudo">Carregando…</p>;
   if (!usuario) return <Login />;
+  if (recuperando) return <NovaSenha />;
 
   let p;
   if (caminho === '/') return <Home />;
