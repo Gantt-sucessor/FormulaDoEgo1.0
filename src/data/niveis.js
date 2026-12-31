@@ -7,25 +7,10 @@ import { NIVEL_MINIMO_VISAO_3, NIVEIS_COM_MARCA } from './fluxo.js';
 export const NIVEIS_QUE_SOBEM_CATEGORIA = [4, 5, 6, 8];
 /** Níveis do personagem que dão +1 ponto de perícia. */
 export const NIVEIS_COM_PONTO_DE_PERICIA = [2, 3, 6, 7];
-/** Pontos de Chama que o próprio nível dá (livro): nível 2: +2, nível 4: +1, nível 7: +2. */
-export const CHAMAS_POR_NIVEL = { 2: 2, 4: 1, 7: 2 };
-/** Regra especial: personagem sem nenhuma habilidade modular recebe +2 Pontos de Chama. */
-export const CHAMAS_SEM_MODULARES = 2;
-
 /** Nível de categoria (1 a 5) que o personagem tem em cada nível. */
 export function nivelDeCategoria(nivel) {
   return 1 + NIVEIS_QUE_SOBEM_CATEGORIA.filter((n) => nivel >= n).length;
 }
-
-/** Pontos de Chama que a categoria dá quando o personagem chega a esse nível (0 se não sobe de categoria nele). */
-export function chamasGanhasNoNivel(categoria, nivel) {
-  if (!categoria || !NIVEIS_QUE_SOBEM_CATEGORIA.includes(nivel)) return 0;
-  const ev = categoria.evolucao.find((e) => e.nivel === nivelDeCategoria(nivel));
-  const m = ev?.ganhos.match(/\+\s*(\d+)\s*Pontos? de Chama/i);
-  return m ? Number(m[1]) : 0;
-}
-
-const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 
 /** Linhas da tabela: [{ nivel, itens: [{ rotulo, texto }] }]. Com categoria, só a dela aparece; sem, as duas. */
 export function beneficiosPorNivel(categoriaId) {
@@ -34,7 +19,6 @@ export function beneficiosPorNivel(categoriaId) {
   for (let nivel = 1; nivel <= 8; nivel += 1) {
     const itens = [];
     if (nivel === 1) itens.push({ rotulo: 'Criação', texto: 'Criação de personagem (mais informações no Guia do zero, pág. 78): 10 pontos de perícia, atributos 4/3/2/1/0/−1.' });
-    if (CHAMAS_POR_NIVEL[nivel]) itens.push({ rotulo: 'Pontos de Chama', texto: `+${plural(CHAMAS_POR_NIVEL[nivel], 'ponto', 'pontos')} de chama (do nível).` });
     if (NIVEIS_COM_PONTO_DE_PERICIA.includes(nivel)) itens.push({ rotulo: 'Perícia', texto: '+1 ponto de perícia.' });
     if (nivel === 3) itens.push({ rotulo: 'Zona dourada', texto: 'Liberação da sua zona dourada.' });
     if (nivel === 1 || NIVEIS_QUE_SOBEM_CATEGORIA.includes(nivel)) {

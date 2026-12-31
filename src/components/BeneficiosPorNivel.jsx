@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { beneficiosPorNivel, CHAMAS_SEM_MODULARES } from '../data/niveis.js';
-import { chamasDisponiveis, chamasGastas, detalheChamas } from '../lib/ficha.js';
+import { beneficiosPorNivel } from '../data/niveis.js';
 
 /** Botão + telinha com o que cada nível libera. Destaca o nível atual da ficha e usa a categoria dela (ou mostra as duas). */
 export function BeneficiosPorNivel({ f }) {
   const { nivel, categoriaId } = f;
-  const ch = detalheChamas(f);
   const [aberto, setAberto] = useState(false);
   useEffect(() => {
     if (!aberto) return undefined;
@@ -28,11 +26,7 @@ export function BeneficiosPorNivel({ f }) {
               </div>
               <button type="button" className="btn btn-mini btn-fantasma" onClick={() => setAberto(false)} aria-label="Fechar">✕ Fechar</button>
             </div>
-            <div className="mb-3 rounded border border-ouro/40 bg-ouro/5 p-3 text-[14px] text-suave">
-              <div className="legenda mb-1 !text-ouro">Seus Pontos de Chama (automático)</div>
-              <p>{ch.doNivel} do nível + {ch.daCategoria} da categoria{ch.semModulares ? ` + ${ch.semModulares} por não ter habilidade modular` : ''} = <strong className="text-texto">{ch.total}</strong> · gastas nos talentos: {chamasGastas(f)} · <strong className="text-texto">sobram {chamasDisponiveis(f)}</strong></p>
-              <p className="mt-1 text-[13px] text-mudo">Regra especial: personagem sem nenhuma habilidade modular (arma sem modular, ou quem abre mão dela na seção da arma) recebe +{CHAMAS_SEM_MODULARES} Pontos de Chama extra.</p>
-            </div>
+            <p className="mb-3 rounded border border-linha p-2 text-[13px] text-mudo">Pontos de Chama não são automáticos: nas mesas que usam, o mestre dá os pontos pelo painel ao vivo.</p>
             <div className="max-h-[60vh] space-y-2 overflow-y-auto pr-1">
               {linhas.map((l) => (
                 <article key={l.nivel} className={`rounded border p-3 ${l.nivel === nivel ? 'border-placar bg-placar/5' : l.nivel < nivel ? 'border-linha opacity-70' : 'border-linha'}`}>

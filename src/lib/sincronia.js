@@ -2,7 +2,7 @@
 // Sem isso, a ficha do jogador guardava a lista antiga e, no próximo salvamento, "desfazia" o que o mestre fez.
 
 // Campos do banco que o mestre também mexe durante a partida.
-export const CAMPOS_AO_VIVO = ['folego_atual', 'pde_atual', 'pontos_sorte', 'efeitos_ativos', 'acoes_gastas'];
+export const CAMPOS_AO_VIVO = ['folego_atual', 'pde_atual', 'pontos_sorte', 'pontos_chama', 'efeitos_ativos', 'acoes_gastas'];
 
 /** JSON com as chaves em ordem fixa (o banco guarda jsonb, que reordena as chaves). */
 export function chaveEstavel(valor) {

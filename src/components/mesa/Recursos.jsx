@@ -1,6 +1,6 @@
 import { Contador } from '../ui.jsx';
 import { Termo } from '../Termo.jsx';
-import { folegoMaximo, pdsMaximo, distanciaChute, distanciaPasse, iniciativa, chamasDisponiveis, chamasGanhas, detalheChamas } from '../../lib/ficha.js';
+import { folegoMaximo, pdsMaximo, distanciaChute, distanciaPasse, iniciativa, chamasDisponiveis, chamasGanhas } from '../../lib/ficha.js';
 import { LIMITE_PDE } from '../../regras/habilidades.js';
 import { fontesDeDistancia } from '../../regras/modificadores.js';
 
@@ -26,7 +26,7 @@ export function BarraRecursos({ f, atualizar }) {
       {item('Sorte', 'pds', (
         <span className="flex items-center gap-2"><Contador valor={f.pds} max={pdsMax} rotulo="PdS" onMenos={() => atualizar({ pds: f.pds - 1 })} onMais={() => atualizar({ pds: f.pds + 1 })} /><span className="text-[13px] text-mudo">/{pdsMax}</span></span>
       ), (f.pds / pdsMax) * 100)}
-      {item('Chama', 'chama', <span title={`Calculado sozinho: ${detalheChamas(f).doNivel} do nível + ${detalheChamas(f).daCategoria} da categoria + ${detalheChamas(f).semModulares} por não ter habilidade modular, menos as dos talentos guardados`} className="text-xl font-bold">{chamasDisponiveis(f)}<span className="text-sm text-mudo"> / {chamasGanhas(f)} sobram</span></span>)}
+      {item('Chama', 'chama', <span title="Quem dá os Pontos de Chama é o mestre (depois de gastar nos talentos, sobra isto)" className="text-xl font-bold">{chamasDisponiveis(f)}<span className="text-sm text-mudo"> / {chamasGanhas(f)} do mestre</span></span>)}
     </div>
   );
 }

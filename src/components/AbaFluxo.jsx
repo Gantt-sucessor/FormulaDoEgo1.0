@@ -39,7 +39,7 @@ export function AbaFluxo({ ficha, toast }) {
     if (f.talentos.includes(id)) return atualizar({ talentos: f.talentos.filter((x) => x !== id) });
     if (f.talentos.length >= MAX_SLOTS_TALENTOS) return toast(`Você já preencheu os ${MAX_SLOTS_TALENTOS} espaços de talentos impetuosos.`, 'erro');
     const novoGasto = chamasGastas + custoTalento(id, f.talentosNiveis[id] || 1);
-    if (novoGasto > chamasMax) toast(`Atenção: isso passa das ${chamasMax} chamas do seu nível (ficaria em ${novoGasto}).`, 'erro');
+    if (novoGasto > chamasMax) toast(`Atenção: isso passa das ${chamasMax} chamas que o mestre deu (ficaria em ${novoGasto}).`, 'erro');
     return atualizar({ talentos: [...f.talentos, id] });
   };
 

@@ -114,7 +114,7 @@ export function useFicha(idOuNova, usuario) {
       if (enviados.current.includes(chave) || chave === chaveAoVivo(camposParaBanco(fRef.current))) return; // eco do que nós mesmos salvamos
       const doBanco = fichaDoBanco(nova_);
       const vivos = {
-        efeitos: doBanco.efeitos, pde: doBanco.pde, folego: doBanco.folego, pds: doBanco.pds, acoes: doBanco.acoes,
+        efeitos: doBanco.efeitos, pde: doBanco.pde, folego: doBanco.folego, pds: doBanco.pds, chama: doBanco.chama, acoes: doBanco.acoes,
         comBola: doBanco.comBola, usadasFluxo: doBanco.usadasFluxo, turno: doBanco.turno, rodada: doBanco.rodada,
       };
       // o que o banco tem agora = o que sabíamos dele, com os campos "ao vivo" trocados pelos novos (assim só edições nossas ainda não salvas geram salvamento)

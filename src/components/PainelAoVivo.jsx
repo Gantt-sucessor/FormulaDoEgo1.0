@@ -9,7 +9,7 @@ import { CATALOGO_EFEITOS, CATALOGO_EFEITOS_CLASSE, aplicarEfeito, buscarEfeito,
 import { novaRodada, passarTurno, LIMITE_PDE } from '../regras/habilidades.js';
 import { som } from '../lib/som.js';
 import { resolverJogada } from '../regras/dados.js';
-import { aplicarEstadoDoMotor, camposParaBanco, estadoDoMotor, fichaDoBanco, folegoMaximo, pdsMaximo } from '../lib/ficha.js';
+import { aplicarEstadoDoMotor, camposParaBanco, estadoDoMotor, fichaDoBanco, chamasDisponiveis, chamasGanhas, folegoMaximo, pdsMaximo } from '../lib/ficha.js';
 import { useToast } from '../lib/toast.jsx';
 import { GoleiroBot } from './GoleiroBot.jsx';
 import { CampoMestre, OrdemIniciativa, useCampo } from './CampoMestre.jsx';
@@ -47,6 +47,7 @@ function CartaoJogador({ row, mestre, aberto, aoAbrir, aoSalvar }) {
         <Pilula rotulo="Fôlego" valor={folego} max={fMax} />
         <Pilula rotulo="PdE" valor={f.pde} max={LIMITE_PDE} cor={f.pde >= LIMITE_PDE - 1 ? 'text-laranja' : 'text-texto'} />
         <Pilula rotulo="PdS" valor={f.pds} max={pdsMaximo()} />
+        <Pilula rotulo="Chama" valor={`${chamasDisponiveis(f)}/${chamasGanhas(f)}`} />
         <Pilula rotulo="Ações" valor={`${gastas} usadas`} />
         <Pilula rotulo="Rodada" valor={f.rodada} />
         <span className="text-[13px] text-suave">{f.comBola ? '● com bola' : '○ sem bola'}</span>
@@ -70,6 +71,7 @@ function CartaoJogador({ row, mestre, aberto, aoAbrir, aoSalvar }) {
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-[14px]">
             <span className="flex items-center gap-2">Fôlego <Contador valor={folego} max={fMax} rotulo="Fôlego" onMenos={() => ajustar('folego', -1, fMax)} onMais={() => ajustar('folego', 1, fMax)} /></span>
             <span className="flex items-center gap-2">PdE <Contador valor={f.pde} rotulo="PdE" onMenos={() => ajustar('pde', -1)} onMais={() => ajustar('pde', 1)} /></span>
+            <span className="flex items-center gap-2" title="Pontos de Chama que você deu a este jogador (o total, antes de ele gastar nos talentos)">Chama dada <Contador valor={f.chama} rotulo="Chama" onMenos={() => ajustar('chama', -1)} onMais={() => ajustar('chama', 1)} /></span>
             <span className="flex items-center gap-2">PdS <Contador valor={f.pds} max={pdsMaximo()} rotulo="PdS" onMenos={() => ajustar('pds', -1, pdsMaximo())} onMais={() => ajustar('pds', 1, pdsMaximo())} /></span>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -154,7 +156,7 @@ export function PainelAoVivo({ campanha, mestre = false }) {
   const salvarComoMestre = async (row, novo) => {
     const campos = camposParaBanco(novo);
     const parcial = {
-      folego_atual: campos.folego_atual, pde_atual: campos.pde_atual, pontos_sorte: campos.pontos_sorte,
+      folego_atual: campos.folego_atual, pde_atual: campos.pde_atual, pontos_sorte: campos.pontos_sorte, pontos_chama: campos.pontos_chama,
       efeitos_ativos: campos.efeitos_ativos, acoes_gastas: campos.acoes_gastas,
     };
     setFichas((l) => l.map((x) => (x.id === row.id ? { ...x, ...parcial } : x))); // otimista
@@ -169,6 +171,14 @@ export function PainelAoVivo({ campanha, mestre = false }) {
     }));
     som.tocar(tipo === 'rodada' ? 'rodada' : 'turno');
     toast(tipo === 'rodada' ? 'Nova rodada para todos.' : 'Turno passado para todos.');
+  };
+
+  const [chamaParaTodos, setChamaParaTodos] = useState(1);
+  const darChama = async () => {
+    const n = Math.round(Number(chamaParaTodos));
+    if (!n) return;
+    await Promise.all(fichas.map((row) => { const f = fichaDoBanco(row); return salvarComoMestre(row, { ...f, chama: Math.max(0, (f.chama || 0) + n) }); }));
+    toast(`${n > 0 ? 'Deu' : 'Tirou'} ${Math.abs(n)} ponto${Math.abs(n) === 1 ? '' : 's'} de Chama ${n > 0 ? 'para' : 'de'} todos da mesa.`);
   };
 
   const nomes = useMemo(() => [...new Set(fichas.map((f) => f.nome_personagem))], [fichas]);
@@ -187,6 +197,14 @@ export function PainelAoVivo({ campanha, mestre = false }) {
             </div>
           )}
         </div>
+        {mestre && fichas.length > 0 && (
+          <div className="mb-3 flex flex-wrap items-center gap-2 rounded border border-ouro/30 bg-black/30 p-2 text-[14px] text-suave">
+            <strong className="text-ouro">Pontos de Chama</strong>
+            <input type="number" inputMode="numeric" className="entrada !w-20 !py-1 !text-[14px]" value={chamaParaTodos} onChange={(e) => setChamaParaTodos(e.target.value)} aria-label="Quantos pontos de Chama" />
+            <button type="button" className="btn btn-mini btn-ouro" onClick={darChama}>Dar a todos da mesa</button>
+            <span className="text-[13px] text-mudo">Para um só jogador, abra a ficha dele e use "Chama dada".</span>
+          </div>
+        )}
         {mestre && fichas.length > 0 && <CampoMestre campo={campo} aoSalvar={salvarComoMestre} fichas={fichas} abertaId={aberta} aoAbrir={(id) => setAberta(aberta === id ? null : id)} />}
         {fichas.length === 0 ? <p className="painel text-center text-mudo">Ninguém entrou ainda. Passe o código da sala.</p> : (
           <div className="space-y-3">
