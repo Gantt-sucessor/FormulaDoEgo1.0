@@ -8,7 +8,7 @@ import { chamasGanhasNoNivel, CHAMAS_POR_NIVEL, CHAMAS_SEM_MODULARES, NIVEIS_QUE
 import { ARMAS } from '../data/armas.js';
 import { habilidadesModulares } from './suplementos.js';
 import { custoTalento } from '../data/talentos.js';
-import { calcularFolegos, calcularIniciativa, calcularDdC, calcularDdP, MAX_PDS_PADRAO } from '../regras/calculos.js';
+import { calcularFolegos, calcularIniciativa, calcularDdC, calcularDdP, tamanhoZonaDourada, MAX_PDS_PADRAO } from '../regras/calculos.js';
 import { acoesVazias, normalizarAcoes, modificadorFolegoMaximo } from '../regras/habilidades.js';
 import { modDistancia } from '../regras/modificadores.js';
 
@@ -207,10 +207,16 @@ export function catalisadoresDaOtica(f) {
   return CATALISADORES.filter((c) => texto.includes(c.nome.toLowerCase()));
 }
 
+/** Zona dourada da ficha. Visão soberana (nv. 1): a distância é calculada com o Ego uma patente acima. */
+export function zonaDouradaDaFicha(f) {
+  const soberana = f.oticaId === 'soberana';
+  return { ...tamanhoZonaDourada(f.atributos?.ego || 0, soberana ? 1 : 0), soberana };
+}
+
 export function valorPericiaDaJogada(f, jogada) {
   if (jogada.pericias_compostas) {
     const soma = jogada.pericias_compostas.reduce((acc, id) => acc + (f.pericias?.[id] || 0), 0);
-    return Math.ceil(soma / jogada.divisor); // livro: resultado com vírgula arredonda para cima
+    return Math.ceil(soma / jogada.divisor) + (jogada.bonus_pericia || 0); // livro: resultado com vírgula arredonda para cima; bonus_pericia ex.: Bicicleta (−3)
   }
   const def = PERICIAS.find((p) => p.id === jogada.pericia);
   return def ? (f.pericias?.[def.id] || 0) : 0;

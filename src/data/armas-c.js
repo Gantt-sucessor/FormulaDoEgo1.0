@@ -36,7 +36,7 @@ export const ARMAS_C = [
     tema: 'A imprevisibilidade de suas jogadas é algo difícil, diria até impossível, de acompanhar. O verdadeiro objetivo de se jogar não é ganhar: é EXPLODIR!',
     desbloqueia: 'Desbloqueia a jogada “Bicicleta” dessa classe.',
     mecanica_especial: { nome: 'Big bang drive', texto: 'Desbloqueia a jogada “Bicicleta” dessa classe.' },
-    jogada: { id: 'bicicleta', nome: 'Bicicleta', pericia: 'instintos + precisão', pericias_compostas: ['instintos', 'precisao'], divisor: 1, atributo: 'potencia', dj: 'J vs G', distancia: 'DdC - 3 m', acao: '3 reações',
+    jogada: { id: 'bicicleta', nome: 'Bicicleta', pericia: 'instintos + precisão − 3', pericias_compostas: ['instintos', 'precisao'], divisor: 1, bonus_pericia: -3, atributo: 'potencia', dj: 'J vs G', distancia: 'DdC - 3 m', acao: '3 reações',
       anormalidade: 'cálculo: instintos + precisão − 3. Apenas como reação de um passe aliado. Deve-se gastar +1 reação para parar uma bicicleta. Ganha 2 desvantagens caso não esteja no ar.' },
     passiva: null,
     habilidades: [
@@ -94,7 +94,7 @@ export const ARMAS_C = [
         texto: 'Ao declararem um domínio/voleio com um passe seu, pode ativar essa habilidade gastando as reações necessárias. Com a ativação de tal, o aliado alvo faz um teste de determinação ou emocional com dj 16:\n• Caso ele ganhe: recebe inspirado x2 por seu posicionamento + 2 turnos.\n• Caso ele perca: recebe estressado x2 por seu posicionamento + 2 turnos.' },
       { nome: 'Palm breaker', tipo: 'com bola', simbolo: '❖', frase: 'Ei, não me toque, eu não te dei intimidade...', condicao: 'Apenas pode ser utilizada com a bola',
         esf: '+2 PdE [+1 PdE por reação adicional]', dis: 'variável', dur: 'instantâneo', tda: 'Reação [+]',
-        texto: 'Ao estar adjacente a um alvo, pode ativar essa habilidade em seu turno. Com a ativação de tal, gasta reações em sequência [pare quando desejar]:\n• 1ª reação: empurra o alvo 2 m para trás, parando o roubo [não cancela habilidades].\n• 2ª reação: faz uma investida.\n• 3ª reação: faz um passe com +3 m de DdP e 1 vantagem e o alvo ganha +2 pontos de humilhado.' },
+        texto: 'Ao estar adjacente a um alvo, pode ativar essa habilidade em seu turno. Com a ativação de tal, gasta reações em sequência [pare quando desejar]:\n• 1ª reação: empurra o alvo 2 m para trás.\n• 2ª reação: faz uma investida.\n• 3ª reação: faz um passe com +3 m de DdP e 1 vantagem e o alvo ganha +2 pontos de humilhado.' },
       { nome: 'Botar na coleira', tipo: 'variante', frase: 'P#rra demônio, que cê pensa que eu sou? Apenas avance que eu faço a magia!', condicao: 'Variante',
         esf: '+5 PdE', dis: 'pessoal', dur: '2 rodadas', tda: 'Ação egoísta',
         requisito: 'o aliado alvo ter ao menos 2 efeitos positivos e você já ter distribuído 5+ pontos de humilhado',

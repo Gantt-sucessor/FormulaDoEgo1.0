@@ -21,7 +21,8 @@ export function calcularDdP(pericia, bonus = 0) {
 }
 
 /** Tamanho da zona dourada de acordo com o valor final de Ego */
-export function tamanhoZonaDourada(valorEgo) {
+export function tamanhoZonaDourada(valorEgoBase, patentesAcima = 0) {
+  const valorEgo = valorEgoBase + patentesAcima; // Visão soberana: Ego conta como uma patente acima
   if (valorEgo >= 4) return { tamanho: '3x3', ativa: true };
   if (valorEgo === 3) return { tamanho: '2x2', ativa: true };
   if (valorEgo >= 1) return { tamanho: '1x1', ativa: true };

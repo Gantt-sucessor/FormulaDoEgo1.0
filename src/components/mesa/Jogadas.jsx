@@ -13,7 +13,7 @@ import { modsAtivos, modsParaJogada, consumirEfeitos, descreverMod } from '../..
 const GRUPOS = { chutes: 'Chutes', passes: 'Passes', dribles: 'Dribles', defesa: 'Defesa', goleiro: 'Goleiro', outras: 'Outras' };
 
 function rotuloPericiaComposta(j) {
-  return `${j.pericias_compostas.map((id) => PERICIAS.find((p) => p.id === id)?.nome || id).join(' + ')}${j.divisor > 1 ? ` ÷ ${j.divisor}` : ''}`;
+  return `${j.pericias_compostas.map((id) => PERICIAS.find((p) => p.id === id)?.nome || id).join(' + ')}${j.divisor > 1 ? ` ÷ ${j.divisor}` : ''}${j.bonus_pericia ? ` ${j.bonus_pericia < 0 ? '−' : '+'} ${Math.abs(j.bonus_pericia)}` : ''}`;
 }
 
 const rotuloPericia = (j) => (j.pericias_compostas

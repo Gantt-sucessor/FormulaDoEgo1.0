@@ -14,7 +14,7 @@ import { Escolha } from './Escolha.jsx';
 import { ResumoMovel, ResumoLateral } from './ResumoPersonagem.jsx';
 import { CartaoJogador } from './CartaoJogador.jsx';
 import {
-  NIVEL_MAXIMO, categoriaDe, catalisadoresDaOtica, limiteHabilidadesCategoria, nivelCategoria, oticaDe,
+  NIVEL_MAXIMO, categoriaDe, catalisadoresDaOtica, zonaDouradaDaFicha, limiteHabilidadesCategoria, nivelCategoria, oticaDe,
   pontosPericiaMaximos, pontosPericiaUsados, tendenciaPrincipalDe, tendenciaSecundariaDe,
 } from '../lib/ficha.js';
 import { BeneficiosPorNivel } from './BeneficiosPorNivel.jsx';
@@ -55,6 +55,7 @@ export function AbaPersonagem({ ficha, toast, criarFicha }) {
   const arquetipo = cat?.arquetipos.find((a) => a.id === f.arquetipoId);
   const nc = nivelCategoria(f.nivel);
   const limiteCat = limiteHabilidadesCategoria(f);
+  const zona = zonaDouradaDaFicha(f);
   const habilidadesCat = HABILIDADES_DE_CATEGORIA.filter((h) => h.arquetipos.includes(f.arquetipoId));
   const catalisadores = catalisadoresDaOtica(f);
   const usados = pontosPericiaUsados(f);
@@ -128,6 +129,7 @@ export function AbaPersonagem({ ficha, toast, criarFicha }) {
       <Secao id="sec-atributos" titulo="Atributos">
         {oque('sec-atributos')}
         <Hexagono lado={modo === 'passo'} atributos={f.atributos} onChange={(atributos) => atualizar({ atributos })} />
+        {f.nivel >= 3 && zona.ativa && <p className="mt-3 text-[14px] text-suave">Zona dourada: <strong className="text-placar">{zona.tamanho}</strong>{zona.soberana ? ' (Visão soberana: Ego conta como uma patente acima)' : ''}</p>}
       </Secao>
     ),
 
