@@ -48,9 +48,11 @@ export function FluxoMesa({ f, atualizar, registrar, toast }) {
           <span className="text-[14px] text-suave">%</span>
           <button type="button" className="btn btn-mini" onClick={() => anotar(atual + 5)}>+5</button>
           <button type="button" className="btn btn-mini" onClick={() => anotar(atual + 10)}>+10</button>
+          <button type="button" className="btn btn-mini" title="Sem marcas: todo o time recebe +10% de fluxo quando um aliado marca gol" onClick={() => anotar(atual + 10)}>Gol do time +10%</button>
+          <button type="button" className="btn btn-mini" title="Sem marcas: quem teve participação no gol recebe +5% adicional" onClick={() => anotar(atual + 5)}>Participei do gol +5%</button>
           {anotado !== null && <button type="button" className="btn btn-mini btn-fantasma" onClick={() => anotar(null)}>usar o cálculo das marcas ({calculado}%)</button>}
         </div>
-        <p className="mt-1 text-[12px] text-mudo">{anotado !== null ? 'Valor anotado por você; vale no lugar do cálculo das marcas.' : 'Sem anotação: o número vem das marcas usadas. Escreva aqui para anotar à mão.'}</p>
+        <p className="mt-1 text-[12px] text-mudo">{anotado !== null ? 'Valor anotado por você; vale no lugar do cálculo das marcas.' : 'Sem anotação: o número vem das marcas usadas. Escreva aqui para anotar à mão.'} Fluxo sem marcas: todo o time ganha +10% quando um aliado marca gol, e quem participou do gol ganha +5% a mais.</p>
       </div>
       {fl.marcasConhecidas.length === 0 ? (
         <p className="mb-3 text-[15px] text-mudo">Marque as marcas de despertar que você conhece na aba Talentos &amp; Fluxo.</p>

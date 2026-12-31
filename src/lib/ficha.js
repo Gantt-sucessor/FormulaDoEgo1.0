@@ -8,7 +8,7 @@ import { chamasGanhasNoNivel, CHAMAS_POR_NIVEL, CHAMAS_SEM_MODULARES, NIVEIS_QUE
 import { ARMAS } from '../data/armas.js';
 import { habilidadesModulares } from './suplementos.js';
 import { custoTalento } from '../data/talentos.js';
-import { calcularFolegos, calcularIniciativa, calcularDdC, calcularDdP, tamanhoZonaDourada, MAX_PDS_PADRAO } from '../regras/calculos.js';
+import { calcularFolegos, calcularIniciativa, calcularDdC, calcularDdP, MAX_PDS_PADRAO } from '../regras/calculos.js';
 import { acoesVazias, normalizarAcoes, modificadorFolegoMaximo } from '../regras/habilidades.js';
 import { modDistancia } from '../regras/modificadores.js';
 
@@ -205,12 +205,6 @@ export function catalisadoresDaOtica(f) {
   const texto = otica.catalisadores.toLowerCase();
   if (texto.includes('qualquer um')) return CATALISADORES;
   return CATALISADORES.filter((c) => texto.includes(c.nome.toLowerCase()));
-}
-
-/** Zona dourada da ficha. Visão soberana (nv. 1): a distância é calculada com o Ego uma patente acima. */
-export function zonaDouradaDaFicha(f) {
-  const soberana = f.oticaId === 'soberana';
-  return { ...tamanhoZonaDourada(f.atributos?.ego || 0, soberana ? 1 : 0), soberana };
 }
 
 export function valorPericiaDaJogada(f, jogada) {

@@ -65,9 +65,7 @@ test('dica da perícia lista as jogadas que a usam', async () => {
   assert.match(dicaDaPericia('elastico_inexistente'), /^$/);
 });
 
-test('1.15: Visão soberana sobe a zona dourada uma patente e Bicicleta soma −3', async () => {
-  const { zonaDouradaDaFicha, valorPericiaDaJogada } = await import('../src/lib/ficha.js');
-  assert.equal(zonaDouradaDaFicha({ atributos: { ego: 2 }, oticaId: 'soberana' }).tamanho, '2x2');
-  assert.equal(zonaDouradaDaFicha({ atributos: { ego: 2 }, oticaId: 'neutra' }).tamanho, '1x1');
+test('1.15: Bicicleta soma −3', async () => {
+  const { valorPericiaDaJogada } = await import('../src/lib/ficha.js');
   assert.equal(valorPericiaDaJogada({ pericias: { instintos: 3, precisao: 2 } }, { pericias_compostas: ['instintos', 'precisao'], divisor: 1, bonus_pericia: -3 }), 2);
 });

@@ -25,6 +25,7 @@ export const PATCHES = [
       { tipo: 'melhoria', texto: 'Óticas: Visão neutra ativa no início do seu turno; Visão soberana reformulada (zona dourada uma patente acima) e Hizamazuke refeito.' },
       { tipo: 'melhoria', texto: 'Armas ajustadas: Carrasco sintético, Arauto vigilante, Corvo pejorativo, Trem sônico, Graça ascendente, Ímpio lascivo, Amálgamo lúgubre, Regente inefável, Serpente sentinela, Soberano virtuoso, Bruxo dissidente, Nêmesis cadavérico e Baluarte primitivo. Talentos: Finta imprevisível, Ganância do polvo e Topo da cadeia.' },
       { tipo: 'melhoria', texto: 'Fluxo complexo: 2º e 3º atributos custam 2 pontos de ápice. Marcas Sanguessuga, Quebrando limites e Centro da órbita reescritas. Reação química: a variante não pode ser reativada durante ela.' },
+      { tipo: 'novo', texto: 'Fluxo sem marcas: botões de +10% (gol do time) e +5% (participação no gol) na aba de fluxo da mesa. Glossário com as regras de ações reativas.' },
     ],
   },
   {
