@@ -54,6 +54,13 @@ test('Tanque Neurótico: fôlegos máximos usam Músculos no lugar de Constânci
   assert.equal(folegoMaximo({ ...base, armaId: 'outra' }), 7);
 });
 
+test('Incansável como tendência secundária: +2 fôlegos máximos (Katchau!)', async () => {
+  const { folegoMaximo } = await import('../src/lib/ficha.js');
+  const base = { pericias: { constancia: 1 }, nivel: 1, efeitos: [] };
+  assert.equal(folegoMaximo({ ...base, tendSecundaria: 'incansavel' }), folegoMaximo(base) + 2);
+  assert.equal(folegoMaximo({ ...base, tendPrincipal: 'incansavel', tendSecundaria: 'maestro' }), folegoMaximo(base));
+});
+
 test('Pontos de Chama: nível + categoria + regra de quem não tem habilidade modular, menos os talentos guardados', async () => {
   const { chamasGanhas, chamasDisponiveis, detalheChamas } = await import('../src/lib/ficha.js');
   const base = { armaId: 'indomito_mutavel', suplementos: [], talentos: [], talentosNiveis: {} };
