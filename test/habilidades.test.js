@@ -183,7 +183,7 @@ test('durações que o motor não entende (devem ser poucas e conhecidas)', () =
   }
   // Textos do livro que dependem de leitura da mesa: o app mostra o texto e o jogador conta à mão.
   assert.deepEqual(manuais, [
-    'abelha_anarquica/1001 possibilidades: "Controle x d2 turnos"',
+    'abelha_anarquica/1001 possibilidades: "Controle x d4 turnos"',
     'regente_inefavel/Elevar o nível: "posiciona. x 2"',
     'nemesis_cadaverico/IT’S MINE NOW!: "valor + 2 turnos"', // depende do "valor" do alvo, contado na mesa
     'perito_medicinal/Maca: "reação química"', // já estava assim antes da 1.1
