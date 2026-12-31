@@ -217,7 +217,7 @@ export const ARMAS_B = [
       { nome: 'Defesas glam!', tipo: 'sem bola', simbolo: '✪', frase: 'Que vibe nostálgica, lembrei de casa!', condicao: 'Apenas pode ser utilizada sem a bola',
         esf: '+4 PdE', dis: '3 m', dur: '4 turnos', tda: 'Ação egoísta + reação',
         aplica: [{ efeito: 'enaltecido', duracao: '4 turnos', rotulo: 'Enaltecido (você e o receptor) se o cabeceio tiver sucesso' }],
-        texto: 'Ao um passe [podendo ser um passe alto]/chute voar em até 3 m de você, pode ativar essa habilidade gastando as reações necessárias. Com a ativação de tal, avança até a trajetória da bola e faz um cabeceio [defensivo] com +1 m e você fica enaltecido. Caso tenha sucesso, o passe feito através do cabeceio será um passe alto onde o receptor e você recebem enaltecido por 4 turnos.' },
+        texto: 'Ao um passe [podendo ser um passe alto]/chute voar em até 3 m de você, pode ativar essa habilidade gastando as reações necessárias. Com a ativação de tal, avança até a trajetória da bola e faz um cabeceio [defensivo] com +1 m e você fica enaltecido. Caso tenha sucesso, o passe feito através do cabeceio será um passe alto onde o receptor e você têm enaltecido por 4 turnos.' },
       { nome: 'Pose glam!', tipo: 'com bola', frase: 'Living the golden experience! My life too lit, it’s delirious!', condicao: 'Apenas pode ser utilizada com a bola',
         esf: '+3 PdE', dis: '5x5 m', dur: '1 rodada', tda: 'Ação egoísta + ação de movimento',
         aplica: [{ efeito: 'enaltecido', duracao: '1 rodada', rotulo: 'Enaltecido enquanto dentro da área' }],
