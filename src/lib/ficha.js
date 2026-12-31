@@ -151,7 +151,8 @@ export function detalheChamas(f) {
   const doNivel = Object.entries(CHAMAS_POR_NIVEL).filter(([n]) => nivel >= Number(n)).reduce((soma, [, v]) => soma + v, 0);
   const daCategoria = cat ? NIVEIS_QUE_SOBEM_CATEGORIA.filter((n) => nivel >= n).reduce((soma, n) => soma + chamasGanhasNoNivel(cat, n), 0) : 0;
   const arma = ARMAS.find((a) => a.id === f.armaId);
-  const semModulares = habilidadesModulares(arma, f).length === 0 ? CHAMAS_SEM_MODULARES : 0;
+  // A regra dos +2 só vale depois de escolher a arma: ficha sem arma começa com 0.
+  const semModulares = arma && habilidadesModulares(arma, f).length === 0 ? CHAMAS_SEM_MODULARES : 0;
   return { doNivel, daCategoria, semModulares, total: doNivel + daCategoria + semModulares };
 }
 export const chamasGanhas = (f) => detalheChamas(f).total;

@@ -77,6 +77,8 @@ test('Pontos de Chama: nível + categoria + regra de quem não tem habilidade mo
   const comModular = { ...base, armaId: 'camaleao_mimetico', suplementos: ['apice_da_mente'], categoriaId: '', nivel: 1 };
   assert.equal(chamasGanhas(comModular), 0);
   assert.equal(chamasDisponiveis({ ...base, categoriaId: 'genio', nivel: 8, talentos: ['judas'] }), 13 - 1); // Move it! custa 1 chama
+  // ficha em branco (sem arma escolhida) começa com 0
+  assert.equal(chamasGanhas({ ...base, armaId: '', categoriaId: '', nivel: 1 }), 0);
 });
 
 test('Pontos de Chama: quem abre mão da modular ganha os +2 (e perde a modular)', async () => {

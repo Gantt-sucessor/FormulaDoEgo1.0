@@ -20,6 +20,7 @@ export const PATCHES = [
     data: '2026-12-31',
     titulo: 'Livro 1.15',
     itens: [
+      { tipo: 'correcao', texto: 'Ficha nova agora começa com 0 Pontos de Chama: os +2 de quem não tem habilidade modular só valem depois de escolher a arma.' },
       { tipo: 'correcao', texto: 'Incansável como tendência secundária (Katchau!) agora soma +2 fôlegos máximos de verdade na ficha.' },
       { tipo: 'melhoria', texto: 'Ações agora recuperam ao final do seu próprio turno (fôlegos continuam por rodada). Passe antecipado: quem está em 3 m do final pode reagir. Ego inflado tira -1 PdE extra por vez atingido.' },
       { tipo: 'melhoria', texto: 'Gênio: habilidade de categoria no nível 2 e 3, perícias no nível 3. Incansável secundário, Incendiando Roma (Antagonista), Compleição desgastante, Magnetismo imprevisível, Percepção espacial, Máquina inumana e Improvisação ajustados.' },
