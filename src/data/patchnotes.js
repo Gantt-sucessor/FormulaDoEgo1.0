@@ -15,6 +15,19 @@ export const TIPOS_PATCH = {
 
 export const PATCHES = [
   {
+    id: '2026-12-31-livro-1-15',
+    versao: '2.18',
+    data: '2026-12-31',
+    titulo: 'Livro 1.15',
+    itens: [
+      { tipo: 'melhoria', texto: 'Ações agora recuperam ao final do seu próprio turno (fôlegos continuam por rodada). Passe antecipado: quem está em 3 m do final pode reagir. Ego inflado tira -1 PdE extra por vez atingido.' },
+      { tipo: 'melhoria', texto: 'Gênio: habilidade de categoria no nível 2 e 3, perícias no nível 3. Incansável secundário, Incendiando Roma (Antagonista), Compleição desgastante, Magnetismo imprevisível, Percepção espacial, Máquina inumana e Improvisação ajustados.' },
+      { tipo: 'melhoria', texto: 'Óticas: Visão neutra ativa no início do seu turno; Visão soberana reformulada (zona dourada uma patente acima) e Hizamazuke refeito.' },
+      { tipo: 'melhoria', texto: 'Armas ajustadas: Carrasco sintético, Arauto vigilante, Corvo pejorativo, Trem sônico, Graça ascendente, Ímpio lascivo, Amálgamo lúgubre, Regente inefável, Serpente sentinela, Soberano virtuoso, Bruxo dissidente, Nêmesis cadavérico e Baluarte primitivo. Talentos: Finta imprevisível, Ganância do polvo e Topo da cadeia.' },
+      { tipo: 'melhoria', texto: 'Fluxo complexo: 2º e 3º atributos custam 2 pontos de ápice. Marcas Sanguessuga, Quebrando limites e Centro da órbita reescritas. Reação química: a variante não pode ser reativada durante ela.' },
+    ],
+  },
+  {
     id: '2026-12-23-apice-da-mente',
     versao: '2.17',
     data: '2026-12-23',

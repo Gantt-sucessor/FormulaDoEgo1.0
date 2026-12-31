@@ -8,7 +8,7 @@ export const OTICAS = [
     nome: 'Visão Neutra',
     tema: 'Olhos versáteis, sem nenhuma habilidade incomum — mas versáteis até demais.',
     niveis: [
-      'Início de rodada: +1 em todas as perícias por 1 turno.',
+      'Sempre ao início de seu turno, +1 em todas as perícias por 1 turno.',
       '+2 de bônus por 2 turnos.',
       '+3 de bônus por 3 turnos, +1 fôlego adicional durante o benefício.',
     ],
@@ -80,11 +80,11 @@ export const OTICAS = [
     nome: 'Visão Soberana',
     tema: '"Eu sou absoluto" — enxerga o motivo de você ter nascido: para imperar.',
     niveis: [
-      'Sempre que fizer qualquer jogada dentro da sua zona dourada, pode trocar a perícia pedida pela sua maior.',
+      'Sua zona dourada tem a distância calculada como se seu atributo de Ego fosse uma patente acima [ex: +2 de Ego é considerado +3].',
       'Sempre que entrar na sua zona dourada, retira 1 efeito negativo por 2 turnos.',
-      'Entrar na zona dourada retira todos os seus efeitos negativos por 3 turnos; em "Eu sou absoluto", pode usar seu maior atributo junto da sua maior perícia.',
+      'Aumento geral do benefício adicional: retira todos os seus efeitos negativos (em vez de 1) por 3 turnos (em vez de 2). Melhora de "Eu sou absoluto": recebe +2 de bônus em qualquer teste ao estar no centro de sua zona.',
     ],
-    habilidade_nv3: { nome: 'Hizamazuke', esf: '+3 PdE', dis: 'pessoal', dur: 'Momento+1 turnos', tda: 'Ação egoísta', gex: '1 PdS', texto: 'Por Momento + 1 turnos, sempre que ganhar de um alvo numa jogada J vs J por diferença de 5+ no resultado (ex: 25 > 20), ele se ajoelha no chão, ficando caído por 2 turnos.' },
+    habilidade_nv3: { nome: 'Hizamazuke', esf: '+1 PdE', dis: 'pessoal', dur: '2 turnos', tda: 'Reação', texto: 'Ao ganhar de um alvo em uma jogada J vs J por uma diferença de 3+ números no resultado (ex: 23 > 20), pode ativar essa habilidade, deixando ele caído por 2 turnos.' },
     catalisadores: 'Metavisão OU Olhos de predador.',
   },
   {

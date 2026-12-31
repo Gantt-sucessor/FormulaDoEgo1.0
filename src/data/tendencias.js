@@ -56,7 +56,7 @@ export const TENDENCIAS = [
     pericia_adicional: ['constancia', 'musculos', 'especializacao'],
     passiva_secundaria: {
       nome: 'Katchau!',
-      texto: '+1 fôlego adicional quando na lateral ou meio-campo.',
+      texto: 'Recebe +2 fôlegos máximos permanentemente.',
     },
   },
   {
@@ -93,7 +93,7 @@ export const TENDENCIAS = [
     tema: 'Se eles querem ser heróis, você é o vilão.',
     dom: {
       nome: 'Incendiando Roma',
-      texto: 'Ao devorar aliado, +2 PdE pra escolher: inspirado, +1 ação egoísta, +3 fôlegos ou +2m DdC.',
+      texto: 'Ao ganhar em um devorar, +2 PdE pra escolher: a) inspirado por consumir + 1 turnos; b) +1 ação egoísta adicional neste turno [uma vez por rodada]; c) +3 fôlegos nessa rodada; d) +2m de DdC por 1 rodada.',
     },
     pericia_adicional: ['consumir', 'especializacao', 'agressividade'],
     passiva_secundaria: {

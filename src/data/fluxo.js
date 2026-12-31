@@ -58,13 +58,13 @@ export const MARCAS_DESPERTAR = {
   ],
   media: [
     { id: 'pes_leves', nome: 'Pés leves', texto: 'Escape de uma marcação durante uma ação reativa sua.', recompensa: 20 },
-    { id: 'sanguessuga', nome: 'Sanguessuga', texto: 'Após um roubo bem-sucedido, use a ação tática recuperada pra testar contra o roubado e ganhe.', recompensa: 20 },
+    { id: 'sanguessuga', nome: 'Sanguessuga', texto: 'Após um roubo bem-sucedido, faça um teste contra o roubado e ganhe.', recompensa: 20 },
     { id: 'mosquito_insistente', nome: 'Mosquito insistente', texto: 'Ganhe em 2 testes J vs J/J vs G enquanto no ar, numa janela de 2 rodadas.', recompensa: 20 },
     { id: 'lobo_pidao', nome: 'Lobo pidão', texto: 'Recepcione 2 passes feitos pra você através de um pedir passe.', recompensa: 20 },
     { id: 'nigerundayo', nome: 'Nigerundayo!', texto: 'Escape de um flanqueamento utilizando uma investida.', recompensa: 20 },
-    { id: 'quebrando_limites', nome: 'Quebrando limites', texto: 'Faça um passe/chute bem-sucedido fora da sua devida distância.', recompensa: 20 },
+    { id: 'quebrando_limites', nome: 'Quebrando limites', texto: 'Faça um passe/chute bem-sucedido fora de sua distância base de perícia.', recompensa: 20 },
     { id: 'cacador_de_espacos', nome: 'Caçador de espaços', texto: 'Faça um passe/chute bem-sucedido onde 2+ alvos podem tentar ir contra a jogada.', recompensa: 20 },
-    { id: 'centro_da_orbita', nome: 'Centro da órbita', texto: 'Domine/intercepte 3 passes numa janela de 2 rodadas.', recompensa: 20 },
+    { id: 'centro_da_orbita', nome: 'Centro da órbita', texto: 'Recepcione/intercepte 3 passes em uma janela de tempo de 2 rodadas.', recompensa: 20 },
     { id: 'jackpot', nome: 'JACKPOT!', texto: 'Saia de 0 PdS e acumule até 3 PdS.', recompensa: 20 },
     { id: 'contar_vitoria', nome: 'Contar vitória', texto: 'Drible um alvo e, logo em seguida, faça um trash talk bem-sucedido contra ele.', recompensa: 20 },
   ],
@@ -187,7 +187,7 @@ export function podeMarcarDificuldade(dificuldade, marcasConhecidas, nivel, aura
 // 10 pontos de ápice ao todo. O 1º atributo incluído é grátis pra "desbloquear";
 // cada atributo adicional custa 3 pontos só pra ser incluído.
 // Depois de incluído, cada vantagem custa 2 pontos, e cada +2 de bônus custa 2 pontos.
-export const CUSTO_DESBLOQUEIO_ATRIBUTO_COMPLEXO = 3;
+export const CUSTO_DESBLOQUEIO_ATRIBUTO_COMPLEXO = 2;
 export const CUSTO_POR_VANTAGEM_COMPLEXO = 2;
 export const MAX_VANTAGENS_COMPLEXO = 4;
 export const MAX_BONUS_COMPLEXO = 8; // sobe de 2 em 2

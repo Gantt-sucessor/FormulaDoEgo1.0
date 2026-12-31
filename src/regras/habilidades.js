@@ -465,7 +465,7 @@ export function passarTurno(estado) {
   // Preparação concluída: agora o efeito da habilidade entra, com a duração cheia (ela começa a descontar só no próximo desconto).
   const iniciados = r.expirados.filter((e) => e.pendentes?.length);
   const efeitos = iniciados.reduce((lista, e) => aplicarOrdens(lista, e.pendentes), r.efeitos);
-  return { estado: { ...estado, efeitos, turno: (estado.turno || 0) + 1 }, expirados: r.expirados, iniciados };
+  return { estado: { ...estado, efeitos, turno: (estado.turno || 0) + 1, acoes: acoesVazias() }, expirados: r.expirados, iniciados };
 }
 
 /**

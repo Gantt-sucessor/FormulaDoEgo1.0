@@ -96,15 +96,15 @@ export const TALENTOS_SIMPLES = [
 ];
 
 export const TALENTOS_RAZOAVEIS = [
-  { id: 'finta_imprevisivel', nome: 'Finta imprevisível', frase: 'Eu te enganei gêniozinho!', esf: '+4 PdE', dis: 'pessoal', dur: 'instantâneo', tda: '2 reações', gex: '3 fôlegos', texto: 'Se declarar chute e alguém declarar interceptação, finta e faz novo chute/passe; interceptador fica com 2 desvantagens para interceptar naquele turno.' },
+  { id: 'finta_imprevisivel', nome: 'Finta imprevisível', frase: 'Eu te enganei gêniozinho!', esf: '+3 PdE', dis: 'pessoal', dur: 'instantâneo', tda: '2 reações', gex: '3 fôlegos', texto: 'Se declarar chute e alguém declarar interceptação, finta e faz novo chute/passe; interceptador fica com 2 desvantagens para interceptar naquele turno.' },
   { id: 'calcanhar_de_aquiles', nome: 'Calcanhar de Aquiles', frase: 'É GOL DO DRAGÃO!', esf: '+4 PdE', dis: 'DdC[-3m]', dur: 'instantâneo', tda: 'Ação egoísta + tática', texto: 'Com bola + ângulo cortado/flanqueado: remove um malefício da perna ruim; flanqueadores não interceptam.' },
   { id: 'pisar_na_bola', nome: 'Pisar na Bola', esf: '+4 PdE', dis: '4m/DdP', dur: 'instantâneo/3 turnos', tda: 'Ação de movimento', texto: 'Todos aliados avançam 4m; escolhe um na DdP e passa +3; se dominar, ganha inspirado por 3 turnos.', mods: [{ jogadas: ['passe_longo'], bonus: 3, consome: 'jogada' }] },
   { id: 'pegx_pegx', nome: 'PEGx PEGx', esf: '+4 PdE', dis: 'adjacente/4x4m', dur: '4 turnos', tda: 'Ação egoísta + tática', texto: 'Sem bola, adjacente a alvo: marcação com 2 vantagens na 1ª rodada; área 4x4m que te acompanha.', mods: [{ jogadas: ['marcacao'], vantagens: 2, consome: 'jogada' }] },
-  { id: 'ganancia_do_polvo', nome: 'Ganância do Polvo', esf: '+4 PdE', dis: 'pessoal', dur: '2 turnos', tda: 'Ação egoísta (+reação/alvo)', texto: 'Sem bola: escolhe aliados, dá +3 no próximo teste deles; se ganharem, você ganha bônus extra.' },
+  { id: 'ganancia_do_polvo', nome: 'Ganância do Polvo', esf: '+4 PdE', dis: 'pessoal', dur: '2+ turnos', tda: 'Ação egoísta (+reação/alvo)', texto: 'Sem bola: escolhe aliados, dá +3 no próximo teste deles; se ganharem, você ganha bônus extra.' },
 ];
 
 export const TALENTOS_COMPLEXOS = [
-  { id: 'topo_da_cadeia', nome: 'Topo da Cadeia', frase: 'Predador! Devorando todos tipo um egoísta!', esf: '+5 PdE', dis: 'pessoal', dur: 'Consumir+4 turnos', tda: 'Ação egoísta', gex: '1 PdS', texto: 'Sem bola: "devorar" pode ser feito contra inimigos também; devorar aliados nesse modo tem +3 bônus e retira +1 PdE aos alvos devorados.' },
+  { id: 'topo_da_cadeia', nome: 'Topo da Cadeia', frase: 'Predador! Devorando todos tipo um egoísta!', esf: '+5 PdE', dis: 'pessoal', dur: 'Consumir+4 turnos', tda: 'Ação egoísta', gex: '1 PdS', texto: 'Sem bola: "devorar" pode ser feito contra inimigos também; devorar aliados nesse modo tem +3 bônus e adiciona +1 PdE aos alvos devorados.' },
   { id: 'salto_de_conejito', nome: 'Salto de Conejito', esf: '+4 PdE', dis: 'pessoal/6x6m', dur: 'Precisão+3 turnos', tda: 'Ação egoísta + movimento', texto: 'Sem bola: fica no ar, alvos em 6x6m perdem 4 fôlegos; se receber passe, voleio +2 vantagens+2 bônus.', mods: [{ jogadas: ['voleio'], vantagens: 2, bonus: 2, consome: 'jogada' }] },
   { id: 'visoes_cruzadas', nome: 'Visões Cruzadas', esf: '+4 PdE', dis: '8m/5m', dur: 'Emocional+5 turnos', tda: 'Ação egoísta + 2 reações', texto: 'Aliado com bola a 8m: anda 5m, pede passe (+4 bônus); ao dominar, ambos andam e testam pra reação química.' },
   { id: 'ainda_ta_morno', nome: 'Ainda tá morno...', esf: '+4 PdE', dis: 'pessoal', dur: '2 rodadas', tda: 'Ação egoísta', gex: '2 PdS', texto: 'Ao ganhar J vs J, alvo testa Determinação; se falhar, tem que testar antes de qualquer chute/drible/passe por 2 rodadas.' },
