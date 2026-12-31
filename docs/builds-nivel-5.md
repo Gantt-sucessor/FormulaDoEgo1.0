@@ -433,18 +433,55 @@
 - **Onde se dá bem:** zaga contra atacantes isolados.
 - **Como counterar:** jogar dentro do setor dele; não entrar nele; ego.
 
-## 32. Paladino Cromático (4★, suplemento Cavalaria) — 0 ao 1
+## 32. Paladino Cromático (4★, suplemento Cavalaria) — 0 ao 1 — 3 builds de lateral
 
-- **Atributos:** Ego 4 · Cog 3 · Rob 2 · Des 1 · Ctl 0 · Pot −1
-- **Perícias (13):** Emocional 5 · Determinação 3 · Posicionamento 3 · Escudo 2
-- **Ótica / catalisador:** Neutra / Ego Ensandecido
-- **Tendência:** Idealista (principal, adicional Determinação) / secundária Apático
-- **Talento:** Ganância do Polvo · **Hab. de categoria:** Esforço arriscado
-- **Pontos fortes:** impõe jogadas a aliados (retiram PdE se ganharem); Marionete sem valor transforma ego em outros efeitos; 1 ao infinito aplica no time inteiro.
-- **Pontos fracos:** 4★; depende dos aliados executarem; Potência −1.
-- **Sinergias:** time com estrelas (ele limpa PdE deles).
-- **Onde se dá bem:** time sob pressão de PdE.
-- **Como counterar:** forçar falhas nas jogadas impostas; pressão contra os aliados.
+> Refeito com o **livro 1.15** e a opinião de um jogador da comunidade (as três fichas partem dos atributos dele). Nível 5, **Gênio**, sem plano de evoluir. Não testado em mesa.
+>
+> **Orçamento do Gênio no nível 5 (livro 1.15):** 16 pontos de perícia (10 + 1 do nível 2 + 1 do nível 3 + 2 da categoria + 2 da perícia adicional da tendência), **2 habilidades de categoria**, **5 Pontos de Chama** (3 do nível + 2 da categoria, mantendo a modular Excalibur; sem ela são 7), ótica nível 1, catalisador, fluxo complexo (10 pontos de ápice; o 2º e o 3º atributo custam 2 pontos para entrar).
+>
+> **Por que Gênio e não Aprendiz:** o Aprendiz tem 18 pontos de perícia (2 a mais), mas só 1 habilidade de categoria e 3 de Chama (5 sem a Excalibur). Como os talentos nível III custam 3 Chama cada, o Gênio consegue um III e mais um talento de 2 Chama sem perder a Excalibur. Sem evolução depois do 5, o Gênio rende mais.
+>
+> **Fluxo (livro 1.15, sem marcas):** o time todo ganha +10% quando um aliado faz gol e quem participou do gol ganha +5% a mais. A aura define a % necessária: Primitiva 110% (1 efeito), Demonstrativa 130% (2 efeitos), Contida 150% (3 efeitos). Se a mesa preferir as marcas de despertar, o site ainda tem as marcas.
+>
+> **Habilidades da arma (as mesmas nas três):** 0 ao 1 (1 reação, impõe uma jogada a um aliado com +2 de bônus), Marionete sem valor, Estocada (reação a desarme, teste de Momento), Reerguer soldado, 1 ao infinito (fluxo) e a modular Excalibur.
+
+### 32a. Lateral Defensivo (rouba com Algoz e dribla o goleiro)
+
+- **Atributos:** Controle 4 · Destreza 3 · Cognição 2 · Ego 1 · Robustez 0 · Potência −1
+- **Perícias (16):** Agilidade 5 · Criatividade 3 · Posse 3 · Momento 3 · Instintos 1 · Constância 1
+- **Tendência:** Algoz (principal, adicional Agilidade) / secundária Incansável (+2 fôlegos máximos; ajuda a pagar os 3 fôlegos da Ala Messi)
+- **Categoria:** Gênio, arquétipo Arquiteto · **Habilidades:** Magnetismo imprevisível e Percepção espacial (interceptar sem rebote em distância maior)
+- **Ótica / catalisador:** Monstruosa (recepciona passe driblando quem estiver colado) / Ginga (dribla com qualquer perícia de Controle)
+- **Talentos (5 Chama):** Ala Messi III (3) + Ganância do Polvo (2)
+- **Fluxo:** aura Primitiva (110%) com o efeito 999 km/h (+5 fôlegos, +2 reações). Ápice (10 pontos): Controle com 1 vantagem e +4 de bônus (6) + Destreza com 1 vantagem (4)
+- **Como joga:** o Algoz fica furtivo (+2 em roubos) e rouba com Agilidade 5; a Ala Messi III dá 2 vantagens e +3 de bônus em todo o Controle por Controle + 2 turnos (6 turnos); com a Ginga e a Monstruosa, ele leva a bola até o goleiro. Os inspirados do time (Excalibur, Marionete sem valor) somam.
+- **Pontos fracos:** Potência −1 (chuta mal), Robustez 0, Ego 1 (a Marionete sem valor depende de aliado ganhar ego alto).
+- **Se quiser a Excalibur fora:** +2 Chama dá para Zero Reset Turn (1) + À gasolina (1).
+
+### 32b. Lateral Ofensivo (One Shot)
+
+- **Atributos:** Controle 4 · Potência 3 · Cognição 2 · Ego 1 · Destreza 0 · Robustez −1
+- **Perícias (16):** Trajetória 5 · Precisão 5 · Criatividade 2 · Posse 2 · Momento 2
+- **Tendência:** Idealista (principal, adicional Trajetória; reroll com +3 de bônus ao falhar, por +2 PdE e 1 reação) / secundária Ambidestro (perna ruim não reduz distância)
+- **Categoria:** Gênio, arquétipo Genes abençoados · **Habilidades:** Forçando destino (usa a maior perícia no lugar de uma com 2 pontos ou menos, por exemplo no Chute de poder) e Esforço arriscado (jogada de Potência sem ação tática, mas fica lesionado)
+- **Ótica / catalisador:** Berserker / Olhos de Predador (duas "presas" não conseguem parar seus chutes)
+- **Talentos (5 Chama):** Oneshot III (3) + Finta imprevisível (2)
+- **Fluxo:** aura Demonstrativa (130%) com os efeitos Sniper (+4 m de DdC e DdP) e 999 km/h. Ápice: Potência com 2 vantagens e +2 de bônus (6) + Controle com 1 vantagem (4)
+- **Como joga:** Controle 4 passa pelos marcadores; DdC = 6 + Precisão 5 = 11 m, +2 m da Oneshot e +4 m da Sniper. A Oneshot III dá 2 vantagens e +3 de bônus em chute regular, curvo ou de poder. Perto do gol o chute precisa ser curvo, e curvo usa Trajetória 5.
+- **Pontos fracos:** Destreza 0 e Robustez −1 (quase não rouba nem segura), Especialização 0 (coberta pela Forçando destino).
+
+### 32c. Lateral Passador
+
+- **Atributos (sugestão):** Controle 4 · Cognição 3 · Destreza 2 · Ego 1 · Robustez 0 · Potência −1
+- **Atributos (como no print):** Controle 4 · Destreza 3 · Cognição 2 · Ego 1 · Robustez 0 · Potência −1 (mesmos do defensivo; Cognição 3 era opcional)
+- **Perícias (16):** Visão de jogo 5 · Momento 3 · Posse 3 · Agilidade 2 · Criatividade 1 · Constância 1 · Emocional 1
+- **Tendência:** Maestro (principal, adicional Visão de jogo; Roque: análise + 1 PdE faz aliados andarem 3 m e dá +5 no passe) / secundária Maestro (En Passant)
+- **Categoria:** Gênio, arquétipo Arquiteto · **Habilidades:** Plano: Marionete (obriga um aliado a chutar, passar ou driblar) e Percepção espacial (+2 m de DdP e qualquer perícia de Cognição em qualquer teste)
+- **Ótica / catalisador:** Fotográfica / Metavisão (analisar aliado: passes e domínios para ele ganham 2 vantagens)
+- **Talentos (5 Chama):** Passe Celestial 3 (3) + Pisar na Bola (2)
+- **Fluxo:** aura Demonstrativa (130%) com Quick Time Event (0 ao 1 e as ações reativas não gastam reação, e o oponente não reage) e Consistente (efeitos positivos externos duram o dobro). Ápice: Cognição com 2 vantagens e +6 de bônus (10)
+- **Como joga:** analisa, usa o Roque, e o Passe Celestial 3 passa a qualquer distância, garantido e por cima. O 0 ao 1 impõe a jogada ao aliado e o Quick Time Event faz isso sair de graça.
+- **Pontos fracos:** Potência −1 e Robustez 0; roubo e iniciativa mais fracos que no defensivo (Destreza 2).
 
 ## 33. Ferroso Denodado (1★, suplemento Cavalaria) — cabeceio metálico
 
