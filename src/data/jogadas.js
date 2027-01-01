@@ -45,10 +45,10 @@ export const JOGADAS = {
     { id: 'levantar_bola', nome: 'Levantar bola', pericia: null, efeito: 'levantar_bola', custoFolego: 3, dj: null, distancia: '1m', acao: '3 fôlegos', anormalidade: 'Joga a bola 1m em qualquer direção, avança até ela e faz voleio/cabeceio/domínio mesmo sem receber passe. Se a bola for interceptada, você faz um teste de Especialização contra.' },
     {
       id: 'cabeceio', nome: 'Cabeceio', pericia: null, dj: 'variável', distancia: 'Adjacente', acao: 'Reação',
-      anormalidade: 'Duas formas, perícia Agilidade nas duas. Ofensivo: no lugar de um voleio, com 1 desvantagem e −3 m na DdC; o goleiro só pode espalmar. Defensivo: no lugar de uma interceptação, com −3 de bônus e sem aumentar a distância com rebote; se interceptar, passe curto com +3 de bônus para o aliado mais próximo (sem aliado próximo, rebote de cabeceio obrigatório).',
+      anormalidade: 'Duas formas, perícia Agilidade nas duas. Ofensivo: no lugar de um voleio, com 1 desvantagem e −3 m na DdC; o goleiro só pode espalmar. Defensivo: no lugar de uma interceptação, com −3 de bônus e sem aumentar a distância com rebote; se interceptar, passe curto com +3 de bônus para o aliado mais próximo, feito com a mesma perícia e atributo do teste (Agilidade/Destreza), não com Momento (sem aliado próximo, rebote de cabeceio obrigatório).',
       variantes: [
         { id: 'ofensivo', nome: 'Ofensivo', pericia: 'agilidade', atributo: 'destreza', desvantagens: 1, bonus: 0, nota: 'Cabeceio ofensivo (no lugar de um voleio): 1 desvantagem e −3 m na DdC; o goleiro só pode espalmar.' },
-        { id: 'defensivo', nome: 'Defensivo', pericia: 'agilidade', atributo: 'destreza', desvantagens: 0, bonus: -3, nota: 'Cabeceio defensivo (no lugar de uma interceptação): −3 de bônus, sem aumentar a distância com rebote. Se interceptar: passe curto com +3 de bônus para o aliado mais próximo (sem aliado, rebote de cabeceio obrigatório).' },
+        { id: 'defensivo', nome: 'Defensivo', pericia: 'agilidade', atributo: 'destreza', desvantagens: 0, bonus: -3, nota: 'Cabeceio defensivo (no lugar de uma interceptação): −3 de bônus, sem aumentar a distância com rebote. Se interceptar: passe curto com +3 de bônus para o aliado mais próximo, feito com a mesma perícia e atributo do teste (Agilidade/Destreza), não com Momento (sem aliado, rebote de cabeceio obrigatório).' },
       ],
     },
     {
