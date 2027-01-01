@@ -11,6 +11,8 @@ import { som } from '../lib/som.js';
 import { resolverJogada } from '../regras/dados.js';
 import { aplicarEstadoDoMotor, camposParaBanco, estadoDoMotor, fichaDoBanco, chamasDisponiveis, chamasGanhas, folegoMaximo, pdsMaximo } from '../lib/ficha.js';
 import { useToast } from '../lib/toast.jsx';
+import { useAuth } from '../lib/auth.jsx';
+import { fichaVisivel } from '../lib/papeis.js';
 import { GoleiroBot } from './GoleiroBot.jsx';
 import { CampoMestre, OrdemIniciativa, useCampo } from './CampoMestre.jsx';
 
@@ -124,6 +126,7 @@ function ItemRolagem({ r, dj, destacar }) {
 /** Painel ao vivo da campanha: fichas, rolagens e (para o mestre) controles e teste de DJ. */
 export function PainelAoVivo({ campanha, mestre = false }) {
   const toast = useToast();
+  const { usuario } = useAuth();
   const [fichas, setFichas] = useState([]);
   const [rolagens, setRolagens] = useState([]);
   const [aberta, setAberta] = useState(null);
@@ -181,6 +184,9 @@ export function PainelAoVivo({ campanha, mestre = false }) {
     toast(`${n > 0 ? 'Deu' : 'Tirou'} ${Math.abs(n)} ponto${Math.abs(n) === 1 ? '' : 's'} de Chama ${n > 0 ? 'para' : 'de'} todos da mesa.`);
   };
 
+  // Com as fichas privadas, quem não é mestre nem staff só vê a própria.
+  const fichasDaTela = mestre ? fichas : fichas.filter((row) => fichaVisivel(campanha, usuario, row));
+
   const nomes = useMemo(() => [...new Set(fichas.map((f) => f.nome_personagem))], [fichas]);
   const lista = filtro ? rolagens.filter((r) => r.nome_personagem === filtro) : rolagens;
 
@@ -188,7 +194,7 @@ export function PainelAoVivo({ campanha, mestre = false }) {
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
       <section>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <Titulo>Fichas · {fichas.length}</Titulo>
+          <Titulo>Fichas · {fichasDaTela.length}</Titulo>
           {mestre && fichas.length > 0 && (
             <div className="flex gap-2">
               <label className="flex items-center gap-2 text-[14px] text-suave"><input type="checkbox" checked={aliviarTodos} onChange={(e) => setAliviarTodos(e.target.checked)} />−2 PdE na rodada</label>
@@ -206,9 +212,9 @@ export function PainelAoVivo({ campanha, mestre = false }) {
           </div>
         )}
         {mestre && fichas.length > 0 && <CampoMestre campo={campo} aoSalvar={salvarComoMestre} fichas={fichas} abertaId={aberta} aoAbrir={(id) => setAberta(aberta === id ? null : id)} />}
-        {fichas.length === 0 ? <p className="painel text-center text-mudo">Ninguém entrou ainda. Passe o código da sala.</p> : (
+        {fichasDaTela.length === 0 ? <p className="painel text-center text-mudo">{fichas.length > 0 ? 'As fichas desta mesa são privadas: você só vê a sua quando ela estiver ligada à mesa.' : 'Ninguém entrou ainda. Passe o código da sala.'}</p> : (
           <div className="space-y-3">
-            {fichas.map((row) => (
+            {fichasDaTela.map((row) => (
               <CartaoJogador key={row.id} row={row} mestre={mestre} aberto={aberta === row.id} aoAbrir={() => setAberta(aberta === row.id ? null : row.id)} aoSalvar={salvarComoMestre} />
             ))}
           </div>

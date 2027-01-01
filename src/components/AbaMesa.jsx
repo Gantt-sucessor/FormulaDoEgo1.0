@@ -12,6 +12,7 @@ import { FiltroMesa, SECOES_PADRAO } from './mesa/FiltroMesa.jsx';
 import { getSecoesMesa, setSecoesMesa } from '../lib/local.js';
 import { useState } from 'react';
 import { useAuth } from '../lib/auth.jsx';
+import { ehMestreOuStaff } from '../lib/papeis.js';
 
 /** Tudo que se usa durante a partida, na ordem em que acontece: turno → habilidades → efeitos → jogadas. */
 export function AbaMesa({ ficha, toast, abrirFita }) {
@@ -20,8 +21,8 @@ export function AbaMesa({ ficha, toast, abrirFita }) {
   const [visiveis, setVisiveis] = useState(() => getSecoesMesa() || SECOES_PADRAO);
   const escolher = (lista) => { setVisiveis(lista); setSecoesMesa(lista); };
   const ver = (id) => visiveis.includes(id);
-  // Em campanha, rodada e turno são do mestre (criador). Ficha solta (sem campanha) segue livre.
-  const somenteMestre = !!campanha && !(usuario?.id && campanha.criador_id === usuario.id);
+  // Em campanha, rodada e turno são do mestre (criador) e dos staffs dele. Ficha solta (sem campanha) segue livre.
+  const somenteMestre = !!campanha && !ehMestreOuStaff(campanha, usuario);
   return (
     <div className="space-y-4">
       {!existe && (

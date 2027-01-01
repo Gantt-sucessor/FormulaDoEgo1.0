@@ -4,7 +4,8 @@ import { useToast } from '../lib/toast.jsx';
 import { Link, useRouter } from '../lib/router.jsx';
 import { Pagina } from '../components/Layout.jsx';
 import { PainelAoVivo } from '../components/PainelAoVivo.jsx';
-import { entrarNaCampanha } from '../api/campanhas.js';
+import { entrarNaCampanha, escutarCampanha } from '../api/campanhas.js';
+import { ehMestreOuStaff } from '../lib/papeis.js';
 import { nomeSuplemento, suplementosDaCampanha } from '../lib/suplementos.js';
 import { getUltimoCodigoSalvo, setUltimoCodigoSalvo } from '../lib/local.js';
 
@@ -22,6 +23,12 @@ export default function Sala({ codigo }) {
     entrarNaCampanha(codigo).then((c) => { setCampanha(c); setUltimoCodigoSalvo(c.codigo); setErro(''); }).catch((e) => setErro(e.message));
   }, [codigo]);
 
+  // Privacidade e staffs podem mudar com a sala aberta: o jogador vê na hora.
+  useEffect(() => {
+    if (!campanha?.id) return undefined;
+    return escutarCampanha(campanha.id, (nova) => setCampanha((c) => (c ? { ...c, ...nova } : c)));
+  }, [campanha?.id]);
+
   if (!codigo || !campanha) {
     return (
       <Pagina>
@@ -38,13 +45,14 @@ export default function Sala({ codigo }) {
     );
   }
 
-  const souMestre = campanha.criador_id ? campanha.criador_id === usuario.id : false;
+  const souMestre = ehMestreOuStaff(campanha, usuario);
   return (
     <Pagina larga>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="legenda">Sala aberta</div>
           <h1 className="titulo-pagina">{campanha.nome}</h1>
+          {campanha.fichas_privadas && <div className="mt-1"><span className="chip">🔒 fichas privadas{souMestre ? '' : ': você só vê a sua'}</span></div>}
           {suplementosDaCampanha(campanha).length > 0 && (
             <div className="mt-1 flex flex-wrap gap-1.5">{suplementosDaCampanha(campanha).map((id) => <span key={id} className="chip">⚔ {nomeSuplemento(id)}</span>)}</div>
           )}

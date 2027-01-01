@@ -62,3 +62,19 @@ export async function definirSuplementosCampanha(campanhaId, suplementos) {
   if (error) throw error;
   return data;
 }
+
+/** Privacidade e staffs da mesa. Só o dono usa. Dá erro de coluna se supabase/migracao-mesa-privada.sql ainda não foi rodada. */
+export async function definirAcessoMesa(campanhaId, campos) {
+  const { data, error } = await supabase.from('campanhas').update(campos).eq('id', campanhaId).select().single();
+  if (error) throw error;
+  return data;
+}
+
+/** Escuta mudanças na própria mesa (privacidade, staffs, suplementos). Devolve a função que para de escutar. */
+export function escutarCampanha(campanhaId, aoMudar) {
+  const canal = supabase
+    .channel(`campanha-${campanhaId}`)
+    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'campanhas', filter: `id=eq.${campanhaId}` }, (p) => aoMudar(p.new))
+    .subscribe();
+  return () => supabase.removeChannel(canal);
+}
