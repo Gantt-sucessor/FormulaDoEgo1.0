@@ -4,6 +4,7 @@ import { IconeArma } from './ui.jsx';
 import { fichaDoBanco, folegoMaximo, iniciativa } from '../lib/ficha.js';
 import { CATALOGO_EFEITOS, CATALOGO_EFEITOS_CLASSE, aplicarEfeito, buscarEfeito, removerEfeito } from '../regras/efeitos.js';
 import { POSICOES, corDoCartao, overallDe, statsDoCartao } from '../lib/cartaoJogador.js';
+import { FORMACOES, avaliarFormacao, buscarFormacao } from '../data/formacoes.js';
 
 // Campo de futebol do mestre: um time em cima, outro embaixo, cada personagem como um mini card.
 // Quem está em qual time fica salvo só neste aparelho (localStorage), por campanha — não mexe no banco.
@@ -90,9 +91,48 @@ function Efeitos({ efeitos, mestre, aoAplicar, aoRemover }) {
 
 const chave = (campanhaId) => `fde-campo-${campanhaId}`;
 const lerEstado = (campanhaId) => {
-  try { const e = JSON.parse(localStorage.getItem(chave(campanhaId)) || 'null'); if (e && e.times) return { nomes: { A: 'Time A', B: 'Time B', ...e.nomes }, times: e.times, pos: e.pos || {} }; } catch { /* sem dados */ }
-  return { nomes: { A: 'Time A', B: 'Time B' }, times: {}, pos: {} };
+  try { const e = JSON.parse(localStorage.getItem(chave(campanhaId)) || 'null'); if (e && e.times) return { nomes: { A: 'Time A', B: 'Time B', ...e.nomes }, times: e.times, pos: e.pos || {}, formacoes: e.formacoes || {}, capitaes: e.capitaes || {} }; } catch { /* sem dados */ }
+  return { nomes: { A: 'Time A', B: 'Time B' }, times: {}, pos: {}, formacoes: {}, capitaes: {} };
 };
+
+/** Formação do time: o mestre escolhe a formação e o capitão; o site confere as condições do livro e mostra a habilidade de capitão. */
+function FormacaoDoTime({ formacaoId, capitaoId, jogadores, mestre, aoMudarFormacao, aoMudarCapitao }) {
+  const formacao = buscarFormacao(formacaoId);
+  const condicoes = avaliarFormacao(formacao, jogadores, capitaoId);
+  const valida = formacao && condicoes.every((c) => c.ok === true);
+  const [r, g, b] = formacao?.cor || [255, 255, 255];
+  return (
+    <div className="mb-2 max-w-[420px] rounded border bg-black/55 p-2 text-[13px]" style={{ borderColor: `rgba(${r},${g},${b},0.6)` }}>
+      <div className="flex flex-wrap items-center gap-2">
+        <label className="flex items-center gap-1 text-suave">Formação
+          <select className="rounded border border-linha bg-black/60 px-1 py-0.5 text-[12px] text-texto" value={formacaoId || ''} disabled={!mestre} onChange={(e) => aoMudarFormacao(e.target.value)} aria-label="Formação do time">
+            <option value="">Nenhuma</option>
+            {FORMACOES.map((f) => <option key={f.id} value={f.id}>{f.nome}</option>)}
+          </select>
+        </label>
+        {formacao && (
+          <label className="flex items-center gap-1 text-suave">Capitão
+            <select className="max-w-[140px] rounded border border-linha bg-black/60 px-1 py-0.5 text-[12px] text-texto" value={capitaoId || ''} disabled={!mestre} onChange={(e) => aoMudarCapitao(e.target.value)} aria-label="Capitão do time">
+              <option value="">escolha…</option>
+              {jogadores.map((j) => <option key={j.id} value={j.id}>{j.nome}</option>)}
+            </select>
+          </label>
+        )}
+        {formacao && <span className={`rounded px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] ${valida ? 'bg-ok/20 text-ok' : 'bg-laranja/20 text-laranja'}`}>{valida ? 'formação válida' : 'condições não cumpridas'}</span>}
+      </div>
+      {formacao && (
+        <details className="mt-1.5" open={!valida}>
+          <summary className="cursor-pointer font-bold" style={{ color: `rgb(${r},${g},${b})` }}>Capitão: {formacao.capitao.nome}</summary>
+          <p className="mt-1 italic text-mudo">{formacao.frase}</p>
+          <p className="mt-1 text-suave"><strong className="text-texto">{formacao.capitao.quando}.</strong> {formacao.capitao.texto}</p>
+          <ul className="mt-1 space-y-0.5">
+            {condicoes.map((c, i) => <li key={i} className={c.ok === true ? 'text-ok' : c.ok === false ? 'text-laranja' : 'text-mudo'}>{c.ok === true ? '✓' : c.ok === false ? '✗' : '•'} {c.texto}{c.ok === null ? ' (escolha o capitão)' : ''}</li>)}
+          </ul>
+        </details>
+      )}
+    </div>
+  );
+}
 
 function MiniCard({ row, selecionado, aoClicar, mestre, aoMover, valorAtual, nomes, aoSalvar }) {
   const timeDele = valorAtual ? nomes[valorAtual.split(':')[0]] : 'Sem time';
@@ -193,6 +233,8 @@ export function CampoMestre({ campo, fichas, abertaId, aoAbrir, aoSalvar, mestre
     if (valor) { const [t, p] = valor.split(':'); times[id] = t; pos[id] = p; } else { delete times[id]; delete pos[id]; }
     guardar({ ...estado, times, pos });
   };
+  const definirFormacao = (t, id) => guardar({ ...estado, formacoes: { ...estado.formacoes, [t]: id }, capitaes: { ...estado.capitaes, [t]: '' } });
+  const definirCapitao = (t, id) => guardar({ ...estado, capitaes: { ...estado.capitaes, [t]: id } });
   const renomear = (t, nome) => guardar({ ...estado, nomes: { ...estado.nomes, [t]: nome } });
 
   const posDe = (row) => { // posição no campo: a escolhida pelo mestre, ou a da ficha, ou meio-campo
@@ -214,6 +256,9 @@ export function CampoMestre({ campo, fichas, abertaId, aoAbrir, aoSalvar, mestre
           className="mb-1 w-full max-w-[240px] rounded border border-white/10 bg-black/40 px-2 py-1 text-[13px] font-bold uppercase tracking-[0.14em] text-texto"
           value={estado.nomes[t]} onChange={(e) => renomear(t, e.target.value)} aria-label={`Nome do time ${t}`} readOnly={!mestre}
         />
+        <FormacaoDoTime formacaoId={estado.formacoes[t]} capitaoId={doTime.some((x) => x.id === estado.capitaes[t]) ? estado.capitaes[t] : ''} mestre={mestre}
+          jogadores={doTime.map((x) => ({ id: x.id, nome: fichaDoBanco(x).nome, pos: posDe(x), ego: fichaDoBanco(x).atributos?.ego }))}
+          aoMudarFormacao={(id) => definirFormacao(t, id)} aoMudarCapitao={(id) => definirCapitao(t, id)} />
         <div className="flex flex-1 flex-col justify-around gap-2">
           {linhas.map((l) => {
             const na = doTime.filter((x) => l.pos.includes(posDe(x)));
