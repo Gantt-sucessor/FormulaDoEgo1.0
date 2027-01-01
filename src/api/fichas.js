@@ -43,6 +43,11 @@ export async function vincularFichaACampanha(fichaId, campanhaId) {
   return atualizarFicha(fichaId, { campanha_id: campanhaId });
 }
 
+/** Tira a ficha da campanha: ela continua existindo, só fica solta (sem mesa). */
+export async function tirarFichaDaCampanha(fichaId) {
+  return atualizarFicha(fichaId, { campanha_id: null });
+}
+
 export async function apagarFicha(id) {
   const { data, error } = await supabase.from('fichas').delete().eq('id', id).select();
   if (error) throw error;

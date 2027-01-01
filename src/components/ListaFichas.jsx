@@ -2,7 +2,7 @@ import { ARMAS } from '../data/armas.js';
 import { IconeArma } from './ui.jsx';
 import { Link } from '../lib/router.jsx';
 
-export function ListaFichas({ fichas, aoApagar, aoAdicionar, mostrarCampanha = true }) {
+export function ListaFichas({ fichas, aoApagar, aoAdicionar, aoTirar, mostrarCampanha = true }) {
   if (!fichas.length) return <p className="py-4 text-[15px] text-mudo">Nenhuma ficha aqui ainda.</p>;
   return (
     <ul className="space-y-2">
@@ -20,6 +20,7 @@ export function ListaFichas({ fichas, aoApagar, aoAdicionar, mostrarCampanha = t
               </span>
             </Link>
             {aoAdicionar && <button type="button" className="btn btn-mini shrink-0" onClick={() => aoAdicionar(f)}>Adicionar</button>}
+            {aoTirar && f.campanha_id && <button type="button" className="btn btn-mini shrink-0" title="A ficha continua sua, só deixa de fazer parte da campanha" onClick={() => aoTirar(f)}>Tirar da campanha</button>}
             {aoApagar && <button type="button" className="btn btn-mini btn-perigo shrink-0" aria-label={`Apagar ${f.nome_personagem}`} onClick={() => aoApagar(f)}>✕</button>}
           </li>
         );

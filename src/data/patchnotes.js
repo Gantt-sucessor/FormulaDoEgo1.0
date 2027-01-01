@@ -20,6 +20,7 @@ export const PATCHES = [
     data: '2026-12-31',
     titulo: 'Livro 1.15',
     itens: [
+      { tipo: 'novo', texto: 'Fichas: botão "Tirar da campanha" na lista de fichas. A ficha continua sua e fica solta; dá para adicioná-la de novo depois.' },
       { tipo: 'novo', texto: 'Campo do mestre: cada time pode ter uma formação (Berserk, Britânia, Azure, Coelho, Adepta ou Império) e um capitão. O site mostra a habilidade de capitão e confere as condições do livro (capitão e quantos de cada posição).' },
       { tipo: 'correcao', texto: 'Cabeceio defensivo: o passe curto depois de interceptar usa a mesma perícia e atributo do teste (Agilidade/Destreza), não Momento.' },
       { tipo: 'novo', texto: 'Mesa: o mestre pode deixar as fichas privadas (cada jogador só vê a sua) e escolher staffs, que veem tudo e usam o painel do mestre (turno, efeitos, PdE, Chama…). Precisa rodar supabase/migracao-mesa-privada.sql no Supabase.' },

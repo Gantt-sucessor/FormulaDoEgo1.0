@@ -5,7 +5,7 @@ import { Link, useRouter } from '../lib/router.jsx';
 import { Pagina } from '../components/Layout.jsx';
 import { ListaFichas } from '../components/ListaFichas.jsx';
 import { Confirmar } from '../components/ui.jsx';
-import { apagarFicha, listarTodasFichasDoJogador, vincularFichaACampanha } from '../api/fichas.js';
+import { apagarFicha, listarTodasFichasDoJogador, tirarFichaDaCampanha, vincularFichaACampanha } from '../api/fichas.js';
 import { criarCampanha, entrarNaCampanha } from '../api/campanhas.js';
 import { nomeSuplemento, suplementosDaCampanha, suplementosFaltando } from '../lib/suplementos.js';
 import { getNomeSalvo, getUltimoCodigoSalvo, setNomeSalvo, setUltimoCodigoSalvo } from '../lib/local.js';
@@ -57,6 +57,11 @@ export default function Fichas() {
     if (!Confirmar(`Apagar a ficha "${f.nome_personagem}" de vez? Essa ação não pode ser desfeita.`)) return;
     try { await apagarFicha(f.id); toast('Ficha apagada.'); carregar(); } catch (e) { toast(e.message, 'erro'); }
   };
+  const tirar = async (f) => {
+    const nomeMesa = f.campanhas?.nome ? `"${f.campanhas.nome}"` : 'a campanha';
+    if (!Confirmar(`Tirar "${f.nome_personagem}" de ${nomeMesa}? A ficha continua sua (fica solta) e o mestre deixa de vê-la. Você pode adicioná-la de novo depois.`)) return;
+    try { await tirarFichaDaCampanha(f.id); toast('Ficha tirada da campanha.'); carregar(); } catch (e) { toast(e.message, 'erro'); }
+  };
   const adicionar = async (f) => {
     const faltando = suplementosFaltando(f.suplementos, campanha);
     if (faltando.length) {
@@ -107,7 +112,7 @@ export default function Fichas() {
           <span className="titulo-caixa">{campanha ? 'Minhas fichas nesta campanha' : 'Fichas soltas'}</span>
           {!campanha && <Link para="/ficha/nova" className="btn btn-mini btn-primario">+ Nova ficha</Link>}
         </div>
-        <ListaFichas fichas={campanha ? daCampanha : soltas} aoApagar={apagar} mostrarCampanha={false} />
+        <ListaFichas fichas={campanha ? daCampanha : soltas} aoApagar={apagar} aoTirar={tirar} mostrarCampanha={false} />
       </section>
       {campanha && soltas.length > 0 && (
         <section className="painel mt-4">
@@ -116,7 +121,7 @@ export default function Fichas() {
         </section>
       )}
       {outras.length > 0 && (
-        <section className="painel mt-4"><span className="titulo-caixa mb-3 inline-block">Em outras campanhas</span><ListaFichas fichas={outras} aoApagar={apagar} /></section>
+        <section className="painel mt-4"><span className="titulo-caixa mb-3 inline-block">Em outras campanhas</span><ListaFichas fichas={outras} aoApagar={apagar} aoTirar={tirar} /></section>
       )}
     </Pagina>
   );
