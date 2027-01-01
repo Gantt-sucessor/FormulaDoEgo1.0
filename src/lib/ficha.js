@@ -4,6 +4,9 @@ import { OTICAS } from '../data/oticas.js';
 import { CATALISADORES } from '../data/catalisadores.js';
 import { PERICIAS } from '../data/pericias.js';
 import { ATRIBUTOS } from '../data/atributos.js';
+import { chamasGanhasNoNivel, CHAMAS_POR_NIVEL, CHAMAS_SEM_MODULARES, NIVEIS_QUE_SOBEM_CATEGORIA } from '../data/niveis.js';
+import { ARMAS } from '../data/armas.js';
+import { habilidadesModulares } from './suplementos.js';
 import { custoTalento } from '../data/talentos.js';
 import { calcularFolegos, calcularIniciativa, calcularDdC, calcularDdP, MAX_PDS_PADRAO } from '../regras/calculos.js';
 import { acoesVazias, normalizarAcoes, modificadorFolegoMaximo } from '../regras/habilidades.js';
@@ -25,7 +28,7 @@ export function fichaVazia() {
     efeitos: [], acoes: acoesVazias(), comBola: true, usadasFluxo: [], turno: 0, rodada: 1,
     fluxo: fluxoVazio(), catalisador: { id: '', potencial: 0 },
     periciaChute: 'precisao', periciaPasse: 'visao_de_jogo',
-    suplementos: [], fotoCard: '',
+    suplementos: [], fotoCard: '', abrirMaoModulares: false,
   };
 }
 
@@ -68,6 +71,7 @@ export function fichaDoBanco(r) {
     rodada: extras.rodada || 1,
     fluxo: { ...fluxoVazio(), ...(r.fluxo || {}) },
     catalisador: { id: cat.id || '', potencial: cat.potencial || 0, ...(cat.nota ? { nota: cat.nota } : {}) },
+    abrirMaoModulares: !!cat.abrirMaoModulares,
     periciaChute: cat.periciaChute || 'precisao',
     periciaPasse: cat.periciaPasse || 'visao_de_jogo',
     suplementos: r.suplementos || [],
@@ -105,7 +109,7 @@ export function camposParaBanco(f) {
     acoes_gastas: { ...f.acoes, comBola: f.comBola, usadasFluxo: f.usadasFluxo, turno: f.turno, rodada: f.rodada },
     fluxo: f.fluxo,
     // (guardado dentro do jsonb do catalisador, que já leva outros ajustes da ficha; só aparece quando ligado)
-    catalisador: { ...f.catalisador, periciaChute: f.periciaChute, periciaPasse: f.periciaPasse },
+    catalisador: { ...f.catalisador, periciaChute: f.periciaChute, periciaPasse: f.periciaPasse, ...(f.abrirMaoModulares ? { abrirMaoModulares: true } : {}) },
     suplementos: f.suplementos || [],
   };
 }
@@ -136,8 +140,24 @@ export function nivelCategoria(nivel) {
   return Math.min(5, n);
 }
 
-/** Pontos de Chama: quem dá é o mestre (regra de algumas mesas). A ficha começa com 0 e o mestre soma pelo painel ao vivo. */
-export const chamasGanhas = (f) => Math.max(0, f.chama || 0);
+/**
+ * Pontos de Chama ganhos até o nível do personagem, separados por origem:
+ * pelo nível (2: +2, 4: +1, 7: +2), pela categoria (Gênio: +2 nos níveis de categoria 2, 4 e 5) e
+ * +2 se o personagem não tem nenhuma habilidade modular (regra especial) e, por cima, o ajuste do mestre
+ * (f.chama: pontos extras que ele deu, ou negativo para tirar), que o painel ao vivo grava e o jogador recebe na hora.
+ */
+export function detalheChamas(f) {
+  const cat = CATEGORIAS.find((c) => c.id === f.categoriaId);
+  const nivel = f.nivel || 1;
+  const doNivel = Object.entries(CHAMAS_POR_NIVEL).filter(([n]) => nivel >= Number(n)).reduce((soma, [, v]) => soma + v, 0);
+  const daCategoria = cat ? NIVEIS_QUE_SOBEM_CATEGORIA.filter((n) => nivel >= n).reduce((soma, n) => soma + chamasGanhasNoNivel(cat, n), 0) : 0;
+  const arma = ARMAS.find((a) => a.id === f.armaId);
+  // A regra dos +2 só vale depois de escolher a arma: ficha sem arma começa com 0.
+  const semModulares = arma && habilidadesModulares(arma, f).length === 0 ? CHAMAS_SEM_MODULARES : 0;
+  const doMestre = Math.round(f.chama || 0);
+  return { doNivel, daCategoria, semModulares, doMestre, total: Math.max(0, doNivel + daCategoria + semModulares + doMestre) };
+}
+export const chamasGanhas = (f) => detalheChamas(f).total;
 export const chamasGastas = (f) => (f.talentos || []).reduce((soma, id) => soma + custoTalento(id, f.talentosNiveis?.[id] || 1), 0);
 /** Chamas que ainda sobram para gastar em talentos. */
 export function chamasDisponiveis(f) {

@@ -25,7 +25,7 @@ export const PATCHES = [
       { tipo: 'correcao', texto: 'Cabeceio defensivo: o passe curto depois de interceptar usa a mesma perícia e atributo do teste (Agilidade/Destreza), não Momento.' },
       { tipo: 'novo', texto: 'Mesa: o mestre pode deixar as fichas privadas (cada jogador só vê a sua) e escolher staffs, que veem tudo e usam o painel do mestre (turno, efeitos, PdE, Chama…). Precisa rodar supabase/migracao-mesa-privada.sql no Supabase.' },
       { tipo: 'novo', texto: 'Esqueci minha senha: na tela de entrada, o botão manda um link por e-mail para criar uma senha nova.' },
-      { tipo: 'melhoria', texto: 'Pontos de Chama deixaram de ser automáticos (é regra de algumas mesas): a ficha começa com 0 e o mestre dá os pontos pelo painel ao vivo, para todos da mesa de uma vez ou para um jogador só. Saiu a opção de abrir mão das habilidades modulares.' },
+      { tipo: 'melhoria', texto: 'Pontos de Chama: continuam automáticos (nível, categoria e regra das modulares), e o mestre pode dar ou tirar pontos extras por jogador ou para toda a mesa no painel ao vivo.' },
       { tipo: 'correcao', texto: 'Incansável como tendência secundária (Katchau!) agora soma +2 fôlegos máximos de verdade na ficha.' },
       { tipo: 'melhoria', texto: 'Ações agora recuperam ao final do seu próprio turno (fôlegos continuam por rodada). Passe antecipado: quem está em 3 m do final pode reagir. Ego inflado tira -1 PdE extra por vez atingido.' },
       { tipo: 'melhoria', texto: 'Gênio: habilidade de categoria no nível 2 e 3, perícias no nível 3. Incansável secundário, Incendiando Roma (Antagonista), Compleição desgastante, Magnetismo imprevisível, Percepção espacial, Máquina inumana e Improvisação ajustados.' },

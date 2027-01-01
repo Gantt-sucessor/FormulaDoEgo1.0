@@ -73,7 +73,7 @@ function CartaoJogador({ row, mestre, aberto, aoAbrir, aoSalvar }) {
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-[14px]">
             <span className="flex items-center gap-2">Fôlego <Contador valor={folego} max={fMax} rotulo="Fôlego" onMenos={() => ajustar('folego', -1, fMax)} onMais={() => ajustar('folego', 1, fMax)} /></span>
             <span className="flex items-center gap-2">PdE <Contador valor={f.pde} rotulo="PdE" onMenos={() => ajustar('pde', -1)} onMais={() => ajustar('pde', 1)} /></span>
-            <span className="flex items-center gap-2" title="Pontos de Chama que você deu a este jogador (o total, antes de ele gastar nos talentos)">Chama dada <Contador valor={f.chama} rotulo="Chama" onMenos={() => ajustar('chama', -1)} onMais={() => ajustar('chama', 1)} /></span>
+            <span className="flex items-center gap-2" title="Pontos de Chama extras que você dá a este jogador, por cima dos automáticos do livro (negativo tira)">Chama extra <Contador valor={f.chama || 0} min={-99} rotulo="Chama extra" onMenos={() => salvar({ ...f, chama: (f.chama || 0) - 1 })} onMais={() => salvar({ ...f, chama: (f.chama || 0) + 1 })} /></span>
             <span className="flex items-center gap-2">PdS <Contador valor={f.pds} max={pdsMaximo()} rotulo="PdS" onMenos={() => ajustar('pds', -1, pdsMaximo())} onMais={() => ajustar('pds', 1, pdsMaximo())} /></span>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -180,8 +180,8 @@ export function PainelAoVivo({ campanha, mestre = false }) {
   const darChama = async () => {
     const n = Math.round(Number(chamaParaTodos));
     if (!n) return;
-    await Promise.all(fichas.map((row) => { const f = fichaDoBanco(row); return salvarComoMestre(row, { ...f, chama: Math.max(0, (f.chama || 0) + n) }); }));
-    toast(`${n > 0 ? 'Deu' : 'Tirou'} ${Math.abs(n)} ponto${Math.abs(n) === 1 ? '' : 's'} de Chama ${n > 0 ? 'para' : 'de'} todos da mesa.`);
+    await Promise.all(fichas.map((row) => { const f = fichaDoBanco(row); return salvarComoMestre(row, { ...f, chama: (f.chama || 0) + n }); }));
+    toast(`${n > 0 ? 'Deu' : 'Tirou'} ${Math.abs(n)} ponto${Math.abs(n) === 1 ? '' : 's'} de Chama extra ${n > 0 ? 'para' : 'de'} todos da mesa.`);
   };
 
   // Com as fichas privadas, quem não é mestre nem staff só vê a própria.
@@ -205,10 +205,10 @@ export function PainelAoVivo({ campanha, mestre = false }) {
         </div>
         {mestre && fichas.length > 0 && (
           <div className="mb-3 flex flex-wrap items-center gap-2 rounded border border-ouro/30 bg-black/30 p-2 text-[14px] text-suave">
-            <strong className="text-ouro">Pontos de Chama</strong>
+            <strong className="text-ouro">Chama extra</strong>
             <input type="number" inputMode="numeric" className="entrada !w-20 !py-1 !text-[14px]" value={chamaParaTodos} onChange={(e) => setChamaParaTodos(e.target.value)} aria-label="Quantos pontos de Chama" />
             <button type="button" className="btn btn-mini btn-ouro" onClick={darChama}>Dar a todos da mesa</button>
-            <span className="text-[13px] text-mudo">Para um só jogador, abra a ficha dele e use "Chama dada".</span>
+            <span className="text-[13px] text-mudo">A Chama do livro (nível, categoria) já vem automática; aqui você soma ou tira pontos extras (número negativo tira). Para um só jogador, abra a ficha dele e use "Chama extra".</span>
           </div>
         )}
         {mestre && fichas.length > 0 && <CampoMestre campo={campo} aoSalvar={salvarComoMestre} fichas={fichas} abertaId={aberta} aoAbrir={(id) => setAberta(aberta === id ? null : id)} />}

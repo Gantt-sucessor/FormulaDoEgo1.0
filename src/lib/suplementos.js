@@ -35,8 +35,8 @@ export const modularesDisponiveis = (arma, f) => {
   return suplementosAtivos(f).flatMap((id) => SUPLEMENTOS[id].modulares?.[arma.id] || []);
 };
 
-/** As habilidades modulares que valem na ficha. */
-export const habilidadesModulares = (arma, f) => modularesDisponiveis(arma, f);
+/** As que valem de fato: se o jogador abriu mão das modulares (para ganhar +2 Pontos de Chama), nenhuma vale. */
+export const habilidadesModulares = (arma, f) => (f?.abrirMaoModulares ? [] : modularesDisponiveis(arma, f));
 
 /** Arma + modulares ativas, na ordem em que devem aparecer. */
 export const habilidadesDaArma = (arma, f) => (arma ? [...(arma.habilidades || []), ...habilidadesModulares(arma, f)] : []);

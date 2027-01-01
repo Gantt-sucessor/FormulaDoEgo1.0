@@ -61,17 +61,46 @@ test('Incansável como tendência secundária: +2 fôlegos máximos (Katchau!)',
   assert.equal(folegoMaximo({ ...base, tendPrincipal: 'incansavel', tendSecundaria: 'maestro' }), folegoMaximo(base));
 });
 
-test('Pontos de Chama: quem dá é o mestre; a ficha começa com 0 e os talentos gastam dos pontos dados', async () => {
-  const { chamasGanhas, chamasGastas, chamasDisponiveis, fichaVazia, fichaDoBanco, camposParaBanco } = await import('../src/lib/ficha.js');
-  const vazia = fichaVazia();
-  assert.equal(chamasGanhas(vazia), 0);
-  // nível, categoria e arma não mudam nada: só o que o mestre deu
-  assert.equal(chamasGanhas({ ...vazia, nivel: 8, categoriaId: 'genio', armaId: 'indomito_mutavel' }), 0);
-  const f = { ...vazia, chama: 5, talentos: ['judas'], talentosNiveis: {} };
-  assert.equal(chamasGanhas(f), 5);
-  assert.equal(chamasGastas(f), 1); // Move it! custa 1 chama
-  assert.equal(chamasDisponiveis(f), 4);
-  // vai e volta do banco (coluna pontos_chama)
-  assert.equal(camposParaBanco(f).pontos_chama, 5);
-  assert.equal(fichaDoBanco({ ...camposParaBanco(f), id: 'x', pontos_chama: 3 }).chama, 3);
+test('Pontos de Chama: nível + categoria + regra de quem não tem habilidade modular, menos os talentos guardados', async () => {
+  const { chamasGanhas, chamasDisponiveis, detalheChamas } = await import('../src/lib/ficha.js');
+  const base = { armaId: 'indomito_mutavel', suplementos: [], talentos: [], talentosNiveis: {} };
+  // sem categoria: só o nível (+2 da regra de não ter modular)
+  assert.equal(chamasGanhas({ ...base, categoriaId: '', nivel: 1 }), 2);
+  assert.equal(chamasGanhas({ ...base, categoriaId: '', nivel: 2 }), 2 + 2);
+  assert.equal(chamasGanhas({ ...base, categoriaId: '', nivel: 7 }), 2 + 2 + 1 + 2);
+  // Gênio: nível (2:+2, 4:+1, 7:+2) + categoria (níveis 4, 6 e 8: +2 cada)
+  assert.equal(chamasGanhas({ ...base, categoriaId: 'genio', nivel: 4 }), 2 + 2 + 1 + 2);
+  assert.equal(chamasGanhas({ ...base, categoriaId: 'genio', nivel: 8 }), 2 + (2 + 1 + 2) + (2 + 2 + 2));
+  assert.equal(chamasGanhas({ ...base, categoriaId: 'aprendiz', nivel: 8 }), 2 + 5);
+  assert.deepEqual(detalheChamas({ ...base, categoriaId: 'genio', nivel: 8 }), { doNivel: 5, daCategoria: 6, semModulares: 2, doMestre: 0, total: 13 });
+  // com habilidade modular (suplemento ativo e arma que recebe uma), a regra especial não vale
+  const comModular = { ...base, armaId: 'camaleao_mimetico', suplementos: ['apice_da_mente'], categoriaId: '', nivel: 1 };
+  assert.equal(chamasGanhas(comModular), 0);
+  assert.equal(chamasDisponiveis({ ...base, categoriaId: 'genio', nivel: 8, talentos: ['judas'] }), 13 - 1); // Move it! custa 1 chama
+  // ficha em branco (sem arma escolhida) começa com 0
+  assert.equal(chamasGanhas({ ...base, armaId: '', categoriaId: '', nivel: 1 }), 0);
+});
+
+test('Pontos de Chama: quem abre mão da modular ganha os +2 (e perde a modular)', async () => {
+  const { chamasGanhas } = await import('../src/lib/ficha.js');
+  const { habilidadesModulares, modularesDisponiveis } = await import('../src/lib/suplementos.js');
+  const { ARMAS } = await import('../src/data/armas.js');
+  const arma = ARMAS.find((a) => a.id === 'camaleao_mimetico');
+  const f = { armaId: 'camaleao_mimetico', suplementos: ['apice_da_mente'], categoriaId: '', nivel: 1, talentos: [], talentosNiveis: {} };
+  assert.ok(modularesDisponiveis(arma, f).length > 0);
+  assert.equal(chamasGanhas(f), 0);
+  const aberto = { ...f, abrirMaoModulares: true };
+  assert.equal(habilidadesModulares(arma, aberto).length, 0);
+  assert.equal(chamasGanhas(aberto), 2);
+});
+
+test('Pontos de Chama: o mestre soma ou tira pontos extras por cima do automático', async () => {
+  const { chamasGanhas, chamasDisponiveis, detalheChamas } = await import('../src/lib/ficha.js');
+  const base = { armaId: 'indomito_mutavel', suplementos: [], categoriaId: 'genio', nivel: 4, talentos: [], talentosNiveis: {} };
+  const auto = chamasGanhas(base);
+  assert.equal(chamasGanhas({ ...base, chama: 3 }), auto + 3);
+  assert.equal(chamasGanhas({ ...base, chama: -2 }), auto - 2);
+  assert.equal(chamasGanhas({ ...base, chama: -999 }), 0, 'nunca fica negativo');
+  assert.equal(detalheChamas({ ...base, chama: 3 }).doMestre, 3);
+  assert.equal(chamasDisponiveis({ ...base, chama: 3, talentos: ['judas'] }), auto + 3 - 1);
 });
